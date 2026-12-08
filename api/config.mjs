@@ -12,4 +12,6 @@ export const config = {
   // USD per 1M tokens, for the cost log.
   priceIn: Number(process.env.LLM_PRICE_INPUT_PER_M ?? 0.3),
   priceOut: Number(process.env.LLM_PRICE_OUTPUT_PER_M ?? 1.2),
+  // Answer recordings older than this many days are deleted by cleanup.mjs (privacy policy: 30).
+  recordingDays: Number(process.env.RECORDING_DAYS ?? 30),
 };

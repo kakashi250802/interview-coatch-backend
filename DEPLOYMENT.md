@@ -8,6 +8,7 @@ don't touch the other Supabase instances on the machine.
 | Supabase (docker compose project `interviewcoach`) | `~/interviewcoach-supabase`, gateway on `127.0.0.1:18100`, Postgres `127.0.0.1:15433` |
 | Services started | `db auth rest storage imgproxy api-gw` only (no studio, realtime, functions, pooler) |
 | API (systemd `interviewcoach-api`) | `~/interviewcoach-api`, `127.0.0.1:8797`, env `/etc/interviewcoach-api.env` |
+| Recording cleanup (systemd `interviewcoach-cleanup.timer`) | `~/interviewcoach-api/cleanup.mjs`, daily 03:30 UTC, same env file |
 | HTTPS | Caddy: `interviewcoach-supabase.<domain>` → `/auth/v1/*`, `/rest/v1/*`, `/storage/v1/*` on :18100; `interviewcoach-api.<domain>` → :8797 |
 | DNS | Cloudflare, A records to the VPS, **DNS only** (grey cloud) so Caddy can issue certificates |
 
@@ -26,11 +27,27 @@ sudo docker exec interviewcoach-supabase-db psql -U postgres -c "notify pgrst, '
 API:
 
 ```sh
-rsync -a --exclude node_modules api/ <server>:~/interviewcoach-api/
+rsync -a --exclude node_modules --exclude '*.test.mjs' --exclude '.env*' api/ <server>:~/interviewcoach-api/
 # create /etc/interviewcoach-api.env from api/.env.example (ANON / SERVICE_ROLE keys from the Supabase .env), chmod 600
 sudo cp ~/interviewcoach-api/interviewcoach-api.service /etc/systemd/system/
 sudo systemctl daemon-reload && sudo systemctl enable --now interviewcoach-api
 curl -s 127.0.0.1:8797/health
+```
+
+Recording cleanup (privacy policy: answer recordings are kept 30 days). `api/cleanup.mjs` walks the private
+`recordings` bucket through the Storage list API, clears `attempts.audio_path` for objects created more than
+`RECORDING_DAYS` (default 30) days ago, then deletes them with the Storage API so the files go too. It logs
+counts only and exits non-zero on any failed request; a run that stops halfway is finished by the next one.
+
+```sh
+sudo cp ~/interviewcoach-api/interviewcoach-cleanup.{service,timer} /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now interviewcoach-cleanup.timer
+systemctl list-timers interviewcoach-cleanup.timer
+# run now / see the log
+sudo systemctl start interviewcoach-cleanup.service && journalctl -u interviewcoach-cleanup -n 20 -o cat
+# dry run with the service's environment (lists, changes nothing)
+sudo systemd-run --quiet --wait --pipe --collect -p User=ubuntu -p EnvironmentFile=/etc/interviewcoach-api.env \
+  /usr/bin/node /home/ubuntu/interviewcoach-api/cleanup.mjs --dry-run
 ```
 
 Caddy (`/etc/caddy/Caddyfile`), then `caddy validate` and `systemctl reload caddy`:
@@ -53,10 +70,61 @@ interviewcoach-api.<domain> {
 }
 ```
 
+## Public website
+
+`site/` is the public website at `https://interviewcoach.<domain>`: home (`/`), `/privacy`, `/terms`,
+`/support`. These URLs go in App Store Connect (privacy policy, support URL) and in the Google OAuth
+consent screen (Branding: home page, privacy policy, terms). Plain static HTML + `styles.css`: no
+JavaScript, no external fonts or trackers. Each page is `<name>/index.html`; Caddy's `try_files` serves
+it at `/<name>` without a trailing slash. Unknown paths get `404.html` with status 404.
+
+Redeploy after editing (from `backend/`):
+
+```sh
+rsync -a --delete --exclude .DS_Store site/ <server>:~/interviewcoach-site/
+ssh <server> 'sudo rsync -a --delete ~/interviewcoach-site/ /var/www/interviewcoach/ \
+  && sudo chown -R root:root /var/www/interviewcoach \
+  && sudo find /var/www/interviewcoach -type d -exec chmod 755 {} + \
+  && sudo find /var/www/interviewcoach -type f -exec chmod 644 {} +'
+for p in / /privacy /terms /support; do curl -s -o /dev/null -w "%{http_code} $p\n" https://interviewcoach.<domain>$p; done
+```
+
+No Caddy reload is needed for content changes. Pages are cached for 5 minutes (`Cache-Control`).
+When the policy or terms change, update the "Effective date" line on that page.
+
+Caddy block (appended once; backup `/etc/caddy/Caddyfile.bak-ic-site`):
+
+```
+interviewcoach.<domain> {
+	root * /var/www/interviewcoach
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Content-Security-Policy "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		Cache-Control "public, max-age=300"
+		-Server
+	}
+	try_files {path}/index.html {path}
+	file_server
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
+}
+```
+
+The CSP allows only same-origin CSS and images: adding a script, web font or external image needs a
+CSP change too.
+
 ## Status
 
 - Live: `https://interviewcoach-supabase.<domain>` (auth, rest, storage) and `https://interviewcoach-api.<domain>/health`.
   DNS records and Caddy blocks are in place; the Caddyfile backup is `/etc/caddy/Caddyfile.bak-interviewcoach`.
+- Live: public website `https://interviewcoach.<domain>` (`/`, `/privacy`, `/terms`, `/support`), effective date 8 December 2026.
 
 - Sign in (no guest mode): Apple and Google (native ID tokens), and email with a 6-digit code.
   Phone and anonymous are off.
@@ -80,4 +148,6 @@ interviewcoach-api.<domain> {
     The template (`api/email/code.html`) is served by the API. The code leads the subject and preview so
     it shows in mail notifications; Apple Mail also offers it above the keyboard.
 - AI: `LLM_API_KEY` is empty until the project's own CKEY key is added; endpoints answer `503 ai_not_configured`.
-- Not done yet: STT / pronunciation provider, RevenueCat webhook, 30-day recording cleanup job, question seed data.
+- Recordings: deleted after 30 days by `interviewcoach-cleanup.timer` (daily 03:30 UTC, up to 10 min random delay,
+  catches up after downtime).
+- Not done yet: STT / pronunciation provider, RevenueCat webhook, question seed data.

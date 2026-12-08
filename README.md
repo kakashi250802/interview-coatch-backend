@@ -12,7 +12,7 @@ iOS app ──► https://interviewcoach-supabase.<domain>  (auth, rest, storage
 | --- | --- |
 | `supabase/migrations` | Schema, row-level security, storage buckets. Apply in order. |
 | `supabase/prepare.py` | Turns a copy of Supabase's `docker/` folder into this isolated instance (ports, domain, providers). |
-| `api/` | `POST /v1/ai/{goal_check,jd,follow_up,score}`, `POST /v1/account/delete`, `GET /health`. No dependencies, Node 22+. |
+| `api/` | `POST /v1/ai/{goal_check,jd,follow_up,score}`, `POST /v1/account/delete`, `GET /health`; `cleanup.mjs` deletes recordings older than 30 days (daily timer). No dependencies, Node 22+. |
 
 ## Rules
 
