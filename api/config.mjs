@@ -12,6 +12,14 @@ export const config = {
   // USD per 1M tokens, for the cost log.
   priceIn: Number(process.env.LLM_PRICE_INPUT_PER_M ?? 0.3),
   priceOut: Number(process.env.LLM_PRICE_OUTPUT_PER_M ?? 1.2),
+  // Text-to-speech for Alex's generated lines (OpenAI-compatible /audio/speech on the CKEY gateway).
+  // Empty TTS_MODEL turns the endpoint off; the app then uses an on-device voice.
+  ttsUrl: process.env.TTS_URL ?? 'https://api.xah.io/v1/audio/speech',
+  ttsModel: process.env.TTS_MODEL ?? '',
+  ttsVoice: process.env.TTS_VOICE ?? 'nova',
+  // Voices the app may ask for (comma-separated); anything else falls back to TTS_VOICE.
+  ttsVoices: (process.env.TTS_VOICES ?? '').split(',').map((v) => v.trim()).filter(Boolean),
+  ttsPricePer1kChars: Number(process.env.TTS_PRICE_PER_1K_CHARS ?? 0.015),
   // Answer recordings older than this many days are deleted by cleanup.mjs (privacy policy: 30).
   recordingDays: Number(process.env.RECORDING_DAYS ?? 30),
 };

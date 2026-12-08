@@ -86,6 +86,36 @@ async function aiRoute(req, res, kind) {
   }
 }
 
+/** POST /v1/ai/speech {text, voice?} — Alex's voice for a generated line (mp3). Counts against the AI quota. */
+async function speechRoute(req, res) {
+  if (!config.llmKey || !config.ttsModel) return json(res, 503, { error: 'speech_not_configured' });
+  const user = await currentUser(req.headers.authorization);
+  if (!user?.id) return json(res, 401, { error: 'unauthorized' });
+  const { text, voice } = await readBody(req);
+  const input = typeof text === 'string' ? text.trim() : '';
+  if (!input) return json(res, 400, { error: 'empty' });
+  if (input.length > 400) return json(res, 413, { error: 'too_large' });
+  if (!(await reserve(user.id))) return json(res, 429, { error: 'limit_reached' });
+  const chosen = voice && config.ttsVoices.includes(voice) ? voice : config.ttsVoice;
+  try {
+    const r = await fetch(config.ttsUrl, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${config.llmKey}` },
+      signal: AbortSignal.timeout(20_000),
+      body: JSON.stringify({ model: config.ttsModel, voice: chosen, input, response_format: 'mp3' }),
+    });
+    if (!r.ok) throw Object.assign(Error('provider_error'), { status: 502 });
+    const audio = Buffer.from(await r.arrayBuffer());
+    logCall({ user_id: user.id, kind: 'speech', model: config.ttsModel, input_tokens: input.length,
+              cost_usd: (input.length / 1000) * config.ttsPricePer1kChars, ok: true });
+    res.writeHead(200, { 'content-type': r.headers.get('content-type') ?? 'audio/mpeg', 'cache-control': 'no-store', 'content-length': audio.length });
+    return res.end(audio);
+  } catch (error) {
+    logCall({ user_id: user.id, kind: 'speech', model: config.ttsModel, ok: false });
+    return json(res, error.status ?? 502, { error: 'provider_error' });
+  }
+}
+
 /** POST /v1/account/delete — removes the user and (by cascade) all their rows and recordings. */
 async function deleteAccount(req, res) {
   const user = await currentUser(req.headers.authorization);
@@ -100,11 +130,12 @@ async function deleteAccount(req, res) {
 export async function handler(req, res) {
   const url = new URL(req.url, 'http://local');
   try {
-    if (req.method === 'GET' && url.pathname === '/health') return json(res, 200, { ok: true, ai: Boolean(config.llmKey) });
+    if (req.method === 'GET' && url.pathname === '/health') return json(res, 200, { ok: true, ai: Boolean(config.llmKey), speech: Boolean(config.llmKey && config.ttsModel) });
     if (req.method === 'GET' && url.pathname === '/email/code.html') {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' });
       return res.end(codeEmail);
     }
+    if (req.method === 'POST' && url.pathname === '/v1/ai/speech') return await speechRoute(req, res);
     const ai = url.pathname.match(/^\/v1\/ai\/([a-z_]+)$/);
     if (req.method === 'POST' && ai) return await aiRoute(req, res, ai[1]);
     if (req.method === 'POST' && url.pathname === '/v1/account/delete') return await deleteAccount(req, res);
