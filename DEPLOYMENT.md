@@ -60,6 +60,10 @@ interviewcoach-api.<domain> {
 
 - Sign in (no guest mode): Apple and Google (native ID tokens), and email with a 6-digit code.
   Phone and anonymous are off.
+  - One email = one account: identities with the same verified email join automatically.
+    `GOTRUE_SECURITY_MANUAL_LINKING_ENABLED: "true"` (compose) lets a signed-in person connect Apple /
+    Google in Settings → Personal info (`link_identity` on the ID-token grant), for Apple "Hide My Email"
+    or a Google account with another address.
   - Apple: client id = the app's bundle id.
   - Google: Google Cloud project "Interview Coach", iOS OAuth client; the consent screen is in **Testing**
     (only listed test users) until Branding has a privacy policy and home page and the app is published.
