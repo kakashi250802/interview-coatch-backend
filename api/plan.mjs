@@ -1,0 +1,297 @@
+// AI preparation plan: POST /v1/plans starts a build, GET /v1/plans/:id reports progress and the result.
+// Pipeline (docs/plan-content.md): ① brief → ② topics → ③ questions (parallel batches of 2 topics) and ④ lessons
+// (parallel batches, started together with ③) → ④ cheat sheet → ⑤ roadmap (code). `plans.step` is the
+// number of finished steps (0–5) so the app can show progress.
+import { config } from './config.mjs';
+import { briefPrompt, topicsPrompt, questionsPrompt, lessonsPrompt, cheatSheetPrompt } from './plan-prompts.mjs';
+import { KINDS, checkBrief, checkTopics, checkQuestions, checkLessons, checkCheatSheet, validatePlanContent } from './plan-schema.mjs';
+import { buildRoadmap, planDays, seedFrom, daysBetween } from './roadmap.mjs';
+
+export const LIMITS = { sourceText: 20_000, profileText: 15_000, assessment: 4_000, body: 160_000 };
+const QUESTIONS_PER_TOPIC = 5;
+const TOPICS_PER_QUESTION_CALL = 2;
+const STALE_MS = 15 * 60_000;
+
+export class PlanError extends Error {
+  constructor(message, { fatal = false } = {}) { super(message); this.fatal = fatal; }
+}
+
+// Request ------------------------------------------------------------------------------------------------
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const validDay = (s) => typeof s === 'string' && DAY.test(s) && !Number.isNaN(Date.parse(`${s}T00:00:00Z`));
+const text = (v) => (typeof v === 'string' ? v.trim() : '');
+
+/** Checks and normalizes the POST body. Returns { input } or { error, status }. */
+export function parsePlanRequest(body, now = new Date()) {
+  const bad = (error, status = 400) => ({ error, status });
+  if (!body || typeof body !== 'object') return bad('bad_request');
+  const kind = body.kind ?? 'job';
+  if (!KINDS.includes(kind)) return bad('bad_kind');
+  const g = body.goal && typeof body.goal === 'object' ? body.goal : {};
+  const title = text(g.title);
+  if (!title || title.length > 120) return bad('bad_title');
+  const organization = text(g.organization) || null;
+  if (organization && organization.length > 120) return bad('bad_organization');
+  const round = text(g.round) || null;
+  if (round && round.length > 80) return bad('bad_round');
+  const level = text(g.level) || null;
+  if (level && level.length > 80) return bad('bad_level');
+  const minutesPerDay = g.minutesPerDay == null ? 15 : Math.round(Number(g.minutesPerDay));
+  if (!Number.isFinite(minutesPerDay) || minutesPerDay < 5 || minutesPerDay > 60) return bad('bad_minutes');
+  const utcToday = now.toISOString().slice(0, 10);
+  // The phone's local date, when it is within a day of UTC (time zones); otherwise UTC.
+  const today = validDay(body.today) && Math.abs(daysBetween(utcToday, body.today)) <= 1 ? body.today : utcToday;
+  let date = g.date ?? null;
+  if (date !== null && !validDay(date)) return bad('bad_date');
+  if (date && daysBetween(today, date) < 0) date = null;          // in the past: plan as if no date
+  const sourceText = text(body.sourceText);
+  const profileText = text(body.profileText);
+  if (sourceText.length > LIMITS.sourceText || profileText.length > LIMITS.profileText) return bad('too_large', 413);
+  const assessment = body.assessment && typeof body.assessment === 'object' && !Array.isArray(body.assessment) ? body.assessment : {};
+  if (JSON.stringify(assessment).length > LIMITS.assessment) return bad('too_large', 413);
+  const language = typeof body.language === 'string' && /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8}){0,2}$/.test(body.language) ? body.language : 'en';
+  return {
+    input: {
+      kind, language, today, sourceText, profileText, assessment,
+      goal: { title, organization, date, round, minutesPerDay, level },
+    },
+  };
+}
+
+// Steps ----------------------------------------------------------------------------------------------------
+const soft = (e) => /translation is empty/i.test(e);
+
+/**
+ * One LLM step: ask → check → on failure one repair attempt with the problems listed → else PlanError.
+ * Errors that only concern missing translations are accepted as they are.
+ */
+export async function runStep(ask, kind, prompt, check) {
+  const messages = [{ role: 'system', content: prompt.system }, { role: 'user', content: prompt.user }];
+  let problems = [];
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let parsed;
+    try {
+      ({ parsed } = await ask(kind, messages));
+    } catch (error) {
+      if (error.fatal) throw error;
+      problems = [error.message];
+      continue;                                                     // provider / JSON error: ask again
+    }
+    const { value, errors } = check(parsed);
+    if (value && errors.every(soft)) return value;
+    problems = [...errors.filter((e) => !soft(e)), ...errors.filter(soft)];
+    if (attempt === 0) {
+      messages.push(
+        { role: 'assistant', content: JSON.stringify(parsed).slice(0, 40_000) },
+        { role: 'user', content: `Your JSON has these problems:\n- ${problems.slice(0, 20).join('\n- ')}\nReturn the complete corrected JSON object only, in the same format.` },
+      );
+    }
+  }
+  const step = { plan_brief: 'analysing the description', plan_topics: 'choosing topics', plan_questions: 'writing questions', plan_lessons: 'writing lessons', plan_cheatsheet: 'writing the cheat sheet' }[kind] ?? kind;
+  throw new PlanError(`Something went wrong while ${step} (${problems.slice(0, 2).join('; ').slice(0, 300)}). Please try again.`);
+}
+
+/** Splits topics into `count` groups of similar size, spreading the priorities. */
+export function groupTopics(topics, count) {
+  const groups = Array.from({ length: Math.min(count, topics.length) }, () => []);
+  [...topics].sort((a, b) => b.priority - a.priority).forEach((t, i) => groups[i % groups.length].push(t));
+  return groups.map((g) => topics.filter((t) => g.includes(t)));       // keep the original order inside a group
+}
+
+/**
+ * Runs steps ①–⑤ and returns PlanContent. `ask(kind, messages)` → { parsed, usage } is injected (fake in tests).
+ * `onStep(n)` is called after each finished step.
+ */
+export async function buildPlanContent(input, { ask, onStep = async () => {}, now = new Date(), seed = 1 }) {
+  const { language } = input;
+  const brief = await runStep(ask, 'plan_brief', briefPrompt(input), (x) => checkBrief(x, language));
+  if (!brief.organization && input.goal.organization) brief.organization = input.goal.organization;
+  await onStep(1);
+
+  const hasAssessment = Object.keys(input.assessment ?? {}).length > 0;
+  const topics = await runStep(ask, 'plan_topics', topicsPrompt(input, brief), (x) => {
+    const r = checkTopics(x, language, { hasAssessment });
+    if (!hasAssessment) r.value.forEach((t) => { t.mastery = 40; });
+    return r;
+  });
+  await onStep(2);
+  const topicIds = topics.map((t) => t.id);
+
+  // Two topics (~10 questions, ~4–5k output tokens with translations) per call: a 25-question batch needs ~11k
+  // tokens and takes longer than the timeout at the provider's speed, so more, smaller calls run in parallel.
+  const questionGroups = groupTopics(topics, Math.ceil(topics.length / TOPICS_PER_QUESTION_CALL));
+  const lessonGroups = groupTopics(topics, Math.ceil(topics.length / 4));
+  const lessonsDone = Promise.all(lessonGroups.map((group) => runStep(ask, 'plan_lessons', lessonsPrompt(input, brief, group),
+    (x) => checkLessons(x, language, group.map((t) => t.id)))));
+  lessonsDone.catch(() => {});                                       // awaited below; avoid an unhandled rejection
+  const batches = await Promise.all(questionGroups.map((group) => {
+    const count = group.length * QUESTIONS_PER_TOPIC;
+    return runStep(ask, 'plan_questions', questionsPrompt(input, brief, group, count), (x) => {
+      const r = checkQuestions(x, language, group.map((t) => t.id), { min: Math.ceil(count * 0.7) });
+      return { value: r.value, errors: r.value.length >= Math.ceil(count * 0.7) ? [] : r.errors };
+    });
+  }));
+  // Merge in topic order, drop near-duplicates across batches, number q1…
+  const merged = topicIds.flatMap((id) => batches.flat().filter((q) => q.topic === id));
+  const questions = checkQuestions(merged, language, topicIds).value.slice(0, 80);
+  if (questions.length < 30) throw new PlanError('Not enough good questions were written. Please try again.');
+  await onStep(3);
+
+  const [lessonBatches, cheatSheet] = await Promise.all([
+    lessonsDone,
+    runStep(ask, 'plan_cheatsheet', cheatSheetPrompt(input, brief, topics, questions), (x) => checkCheatSheet(x, language, questions.map((q) => q.id))),
+  ]);
+  const lessons = topicIds.map((id) => lessonBatches.flat().find((l) => l.topic === id));
+  await onStep(4);
+
+  const content = assemblePlan({ input, brief, topics, questions, lessons, cheatSheet, createdAt: now.toISOString(), seed });
+  const errors = validatePlanContent(content).filter((e) => !soft(e));
+  if (errors.length) throw new PlanError(`The plan did not pass its final check (${errors[0]}). Please try again.`);
+  await onStep(5);
+  return content;
+}
+
+/** PlanContent from the parts plus the roadmap (shared with scripts/build-sample-plan.mjs). */
+export function assemblePlan({ input, brief, topics, questions, lessons, cheatSheet, createdAt, seed = 1, sample = false }) {
+  const roadmap = buildRoadmap({
+    today: input.today, interviewDate: input.goal.date, minutesPerDay: input.goal.minutesPerDay,
+    topics, questions, lessons, seed,
+  });
+  return {
+    version: 1, kind: input.kind, language: input.language, ...(sample ? { sample: true } : {}), createdAt,
+    brief, topics, questions, lessons, cheatSheet, roadmap,
+  };
+}
+
+// LLM ------------------------------------------------------------------------------------------------------
+/**
+ * The real `ask` for one plan: reserves AI quota per call (the first call may be reserved already), calls the
+ * OpenAI-compatible endpoint with the plan token/time limits, logs tokens and cost in ai_calls.
+ */
+export function makeAsk({ userId, reserve, logCall, reserved = 0, fetchImpl = fetch, stats = { calls: 0, input: 0, output: 0, cost: 0 } }) {
+  let free = reserved;
+  const ask = async (kind, messages) => {
+    if (free > 0) free--;
+    else if (!(await reserve(userId))) throw new PlanError('You have reached today’s AI limit. Please try again tomorrow.', { fatal: true });
+    stats.calls++;
+    let usage = {};
+    try {
+      const r = await fetchImpl(config.llmUrl, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${config.llmKey}` },
+        signal: AbortSignal.timeout(config.planTimeoutMs),
+        body: JSON.stringify({
+          model: config.model, temperature: 0.4, max_tokens: config.planMaxTokens,
+          response_format: { type: 'json_object' }, messages,
+        }),
+      });
+      if (!r.ok) throw new Error(`AI provider answered ${r.status}`);
+      const data = await r.json();
+      usage = data.usage ?? {};
+      const cost = ((usage.prompt_tokens ?? 0) * config.priceIn + (usage.completion_tokens ?? 0) * config.priceOut) / 1e6;
+      stats.input += usage.prompt_tokens ?? 0; stats.output += usage.completion_tokens ?? 0; stats.cost += cost;
+      const choice = data.choices?.[0];
+      let parsed = null; let problem = null;
+      if (choice?.finish_reason === 'length') problem = 'the reply was cut off';
+      else {
+        try { parsed = JSON.parse(String(choice?.message?.content ?? '').replace(/^\s*```(json)?|```\s*$/g, '').trim()); }
+        catch { problem = 'the reply was not valid JSON'; }
+      }
+      await logCall({ user_id: userId, kind, model: config.model, input_tokens: usage.prompt_tokens, output_tokens: usage.completion_tokens, cost_usd: cost, ok: !problem });
+      if (problem) throw new Error(problem);
+      return { parsed, usage };
+    } catch (error) {
+      if (!usage.prompt_tokens) await logCall({ user_id: userId, kind, model: config.model, ok: false });
+      throw error.name === 'TimeoutError' ? new Error('the AI took too long') : error;
+    }
+  };
+  ask.stats = stats;
+  return ask;
+}
+
+// Routes ---------------------------------------------------------------------------------------------------
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** deps: { json, readBody, currentUser, reserve, logCall, service } from server.mjs. */
+export function planRoutes(deps) {
+  const { json, readBody, currentUser, reserve, logCall, service } = deps;
+  const rest = async (path, init) => {
+    const r = await service(path, init);
+    if (!r.ok) throw Object.assign(new Error(`${init?.method ?? 'GET'} ${path.split('?')[0]} → ${r.status} ${(await r.text()).slice(0, 200)}`), { status: 502 });
+    return r.status === 204 ? null : r.json();
+  };
+  const patchPlan = (id, body) => rest(`/rest/v1/plans?id=eq.${id}`, { method: 'PATCH', headers: { prefer: 'return=minimal' }, body: JSON.stringify(body) })
+    .catch((error) => console.error('plan update', id, error.message));
+
+  /** POST /v1/plans */
+  async function create(req, res) {
+    if (!config.llmKey) return json(res, 503, { error: 'ai_not_configured' });
+    const user = await currentUser(req.headers.authorization);
+    if (!user?.id) return json(res, 401, { error: 'unauthorized' });
+    const parsed = parsePlanRequest(await readBody(req, LIMITS.body));
+    if (parsed.error) return json(res, parsed.status, { error: parsed.error });
+    const { input } = parsed;
+
+    const since = `${new Date().toISOString().slice(0, 10)}T00:00:00Z`;
+    const todays = await rest(`/rest/v1/plans?select=id&user_id=eq.${user.id}&created_at=gte.${since}`);
+    if (todays.length >= config.maxPlansPerUserDay) return json(res, 429, { error: 'plan_limit_reached' });
+    if (!(await reserve(user.id))) return json(res, 429, { error: 'limit_reached' });   // the first LLM call
+
+    await rest(`/rest/v1/goals?user_id=eq.${user.id}&active=eq.true`, { method: 'PATCH', headers: { prefer: 'return=minimal' }, body: JSON.stringify({ active: false }) });
+    const [goal] = await rest('/rest/v1/goals?select=id', {
+      method: 'POST', headers: { prefer: 'return=representation' },
+      body: JSON.stringify({
+        user_id: user.id, role: input.goal.title, company: input.goal.organization, interview_date: input.goal.date,
+        round: input.goal.round, minutes_per_day: input.goal.minutesPerDay, kind: input.kind, language: input.language,
+        source_text: input.sourceText || null, profile_text: input.profileText || null, active: true,
+      }),
+    });
+    const days = planDays(input.today, input.goal.date);
+    const [plan] = await rest('/rest/v1/plans?select=id', {
+      method: 'POST', headers: { prefer: 'return=representation' },
+      body: JSON.stringify({ user_id: user.id, goal_id: goal.id, start_date: input.today, total_days: days.n, sprint: days.sprint, kind: input.kind, status: 'building', step: 0 }),
+    });
+    json(res, 202, { id: plan.id });
+
+    const ask = makeAsk({ userId: user.id, reserve, logCall, reserved: 1 });
+    const started = Date.now();
+    buildPlanContent(input, { ask, seed: seedFrom(plan.id), onStep: (step) => (step < 5 ? patchPlan(plan.id, { step }) : null) })
+      .then((content) => patchPlan(plan.id, {
+        status: 'ready', step: 5, error: null, content,
+        start_date: content.roadmap.start, total_days: content.roadmap.days.length, sprint: days.sprint,
+      }))
+      .catch((error) => {
+        if (!(error instanceof PlanError)) console.error('plan build', plan.id, error.message);
+        return patchPlan(plan.id, { status: 'failed', error: error instanceof PlanError ? error.message : 'Something went wrong while building your plan. Please try again.' });
+      })
+      .finally(() => {
+        const s = ask.stats;
+        console.log(`plan ${plan.id} ${input.kind}/${input.language}: ${s.calls} calls, ${s.input}+${s.output} tokens, $${s.cost.toFixed(4)}, ${((Date.now() - started) / 1000).toFixed(0)} s`);
+      });
+  }
+
+  /** GET /v1/plans/:id */
+  async function get(req, res, id) {
+    const user = await currentUser(req.headers.authorization);
+    if (!user?.id) return json(res, 401, { error: 'unauthorized' });
+    if (!UUID.test(id)) return json(res, 404, { error: 'not_found' });
+    const [row] = await rest(`/rest/v1/plans?select=id,status,step,error,content,updated_at&id=eq.${id}&user_id=eq.${user.id}`);
+    if (!row) return json(res, 404, { error: 'not_found' });
+    if (row.status === 'building' && Date.now() - Date.parse(row.updated_at) > STALE_MS) {
+      row.status = 'failed'; row.error = 'Building your plan was interrupted. Please try again.';
+      await patchPlan(id, { status: row.status, error: row.error });
+    }
+    return json(res, 200, { id: row.id, status: row.status, step: row.step, error: row.error ?? null, content: row.status === 'ready' ? row.content : null });
+  }
+
+  /** On start: builds run inside this process, so any plan still "building" was cut off by a restart. */
+  async function interrupted() {
+    try {
+      await rest('/rest/v1/plans?status=eq.building', { method: 'PATCH', headers: { prefer: 'return=minimal' },
+        body: JSON.stringify({ status: 'failed', error: 'Building your plan was interrupted. Please try again.' }) });
+    } catch (error) { console.error('plan sweep', error.message); }
+  }
+
+  return { create, get, interrupted };
+}
+

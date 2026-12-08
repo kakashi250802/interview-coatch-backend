@@ -34,6 +34,50 @@ sudo systemctl daemon-reload && sudo systemctl enable --now interviewcoach-api
 curl -s 127.0.0.1:8797/health
 ```
 
+Schema changes later: copy the new file to `~/interviewcoach-supabase/migrations/`, apply it the same way
+(`psql -v ON_ERROR_STOP=1 < file`), then `notify pgrst, 'reload schema'`. Applied: `001`–`004`.
+
+## AI preparation plan
+
+`POST /v1/plans` builds the person's plan (`docs/plan-content.md`, PlanContent v1) in the background inside the
+API process; the app polls `GET /v1/plans/:id`.
+
+| Endpoint | Request | Response |
+| --- | --- | --- |
+| `POST /v1/plans` | `{kind, goal: {title, organization?, date?: "YYYY-MM-DD", round?, minutesPerDay?: 5–60, level?}, sourceText?: ≤ 20000 chars, profileText?: ≤ 15000, assessment?: {scores, notes} ≤ 4000 chars JSON, language?: BCP-47, today?: "YYYY-MM-DD"}` | `202 {id}`; `503 ai_not_configured` (nothing stored, the app shows its bundled sample), `401`, `400 bad_*`, `413 too_large`, `429 plan_limit_reached` (3 builds a day) / `limit_reached` (AI quota) |
+| `GET /v1/plans/:id` | owner only | `{id, status: building\|ready\|failed, step: 0–5, error, content}`; `content` only when ready |
+| `POST /v1/extract-link` | `{url}` | `{text ≤ 20000 chars, title}`; `400 bad_url / blocked_address`, `415 unsupported_type`, `422 no_text`, `502 fetch_failed / too_many_redirects`, `504 timeout`, `429` over 30 links an hour |
+
+Pipeline (`api/plan.mjs`, prompts in `api/plan-prompts.mjs`, validators in `api/plan-schema.mjs`):
+① brief → ② topics (8–12) → ③ questions, 5 per topic, in parallel calls of 2 topics, while ④ lessons run in
+parallel calls of up to 4 topics → ④ cheat sheet → ⑤ roadmap (`api/roadmap.mjs`, code, deterministic, seeded by the plan id).
+`plans.step` is the number of finished steps. Each reply is checked against the contract; a bad reply is sent
+back once with the problems listed ("repair"), then the plan fails with a readable `error`. Questions with an
+unknown topic and near-duplicates are dropped. A restart marks plans still `building` as failed; a plan
+building for over 15 minutes is reported failed too.
+
+Limits: 3 plan builds per user per UTC day (`MAX_PLANS_PER_USER_DAY`), and every LLM call (including repairs)
+reserves one request of the normal AI quota (`ic_reserve_ai_request`), so a plan uses about 12 of the 60 a day.
+Calls use `PLAN_MAX_TOKENS` (8000) and `PLAN_TIMEOUT_MS` (90 s). Every call is logged in `ai_calls` as
+`plan_brief`, `plan_topics`, `plan_questions`, `plan_lessons` or `plan_cheatsheet` with tokens and cost.
+
+Measured on `deepseek-v4.1-flash` (job, Vietnamese, with CV, 12 topics / 60 questions): 12 calls, ~17k input +
+~47k output tokens, ~$0.06, 66 s. A 25-question call needed over 8000 output tokens and was cut off, which is why
+questions go 2 topics per call.
+
+`goals` keeps `kind`, `source_text`, `profile_text` and `language`; the API deactivates the previous active goal
+and inserts the new one. `plans` is readable by its owner and written only by the service role (`004_plans.sql`).
+
+`/v1/extract-link` reads a public page server-side: http(s) on ports 80/443/8080/8443 only, no credentials in the
+URL; every address the name resolves to must be public (private, loopback, link-local/metadata, CGNAT,
+multicast, reserved, IPv6 ULA/link-local and IPv4-mapped forms are refused), checked in the socket's own DNS
+lookup; at most 3 redirects, each checked again; 10 s, 2 MB, `text/html` or `text/plain`.
+
+The bundled sample plan (used by the app without AI) is built from hand-written parts:
+`node api/scripts/build-sample-plan.mjs` reads `api/fixtures/sample-plan-parts.json`, adds the roadmap, validates,
+and writes `api/fixtures/sample-plan.json` and the iOS copy `ios/InterviewCoach/Resources/SamplePlan/sample-plan.json`.
+`node --test` fails if the fixture is out of date.
+
 Recording cleanup (privacy policy: answer recordings are kept 30 days). `api/cleanup.mjs` walks the private
 `recordings` bucket through the Storage list API, clears `attempts.audio_path` for objects created more than
 `RECORDING_DAYS` (default 30) days ago, then deletes them with the Storage API so the files go too. It logs
@@ -147,7 +191,8 @@ CSP change too.
     ```
     The template (`api/email/code.html`) is served by the API. The code leads the subject and preview so
     it shows in mail notifications; Apple Mail also offers it above the keyboard.
-- AI: `LLM_API_KEY` is empty until the project's own CKEY key is added; endpoints answer `503 ai_not_configured`.
+- AI: `LLM_API_KEY` is set (`/health` → `ai: true`). Without it, the AI endpoints and `POST /v1/plans` answer `503 ai_not_configured`.
+- Plans: live (migration `004_plans.sql` applied 8 December 2026); one real build verified end to end.
 - Recordings: deleted after 30 days by `interviewcoach-cleanup.timer` (daily 03:30 UTC, up to 10 min random delay,
   catches up after downtime).
 - Not done yet: STT / pronunciation provider, RevenueCat webhook, question seed data.

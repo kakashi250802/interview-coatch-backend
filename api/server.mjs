@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import { config } from './config.mjs';
 import { prompts } from './prompts.mjs';
 import { fluency } from './fluency.mjs';
+import { planRoutes } from './plan.mjs';
+import { extractLink, ExtractError } from './extract.mjs';
 
 const MAX_BODY = 40_000;
 const limits = { goal_check: 2_000, jd: 12_000, follow_up: 6_000, score: 8_000 };
@@ -15,9 +17,9 @@ function json(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
-async function readBody(req) {
+async function readBody(req, max = MAX_BODY) {
   let size = 0; const chunks = [];
-  for await (const chunk of req) { size += chunk.length; if (size > MAX_BODY) throw Object.assign(Error('too_large'), { status: 413 }); chunks.push(chunk); }
+  for await (const chunk of req) { size += chunk.length; if (size > max) throw Object.assign(Error('too_large'), { status: 413 }); chunks.push(chunk); }
   try { return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'); }
   catch { throw Object.assign(Error('bad_json'), { status: 400 }); }
 }
@@ -116,6 +118,29 @@ async function speechRoute(req, res) {
   }
 }
 
+const plans = planRoutes({ json, readBody, currentUser, reserve, logCall, service });
+
+/** POST /v1/extract-link {url} → {text, title}. Signed-in users only, 30 links an hour each. */
+const extractUse = new Map();
+async function extractRoute(req, res) {
+  const user = await currentUser(req.headers.authorization);
+  if (!user?.id) return json(res, 401, { error: 'unauthorized' });
+  const { url } = await readBody(req, 4_000);
+  const hour = Math.floor(Date.now() / 3_600_000);
+  const use = extractUse.get(user.id);
+  const count = use?.hour === hour ? use.count + 1 : 1;
+  if (extractUse.size > 10_000) extractUse.clear();
+  extractUse.set(user.id, { hour, count });
+  if (count > 30) return json(res, 429, { error: 'limit_reached' });
+  try {
+    const { text, title } = await extractLink(url);
+    return json(res, 200, { text, title });
+  } catch (error) {
+    if (error instanceof ExtractError) return json(res, error.status, { error: error.code });
+    throw error;
+  }
+}
+
 /** POST /v1/account/delete — removes the user and (by cascade) all their rows and recordings. */
 async function deleteAccount(req, res) {
   const user = await currentUser(req.headers.authorization);
@@ -139,6 +164,10 @@ export async function handler(req, res) {
     const ai = url.pathname.match(/^\/v1\/ai\/([a-z_]+)$/);
     if (req.method === 'POST' && ai) return await aiRoute(req, res, ai[1]);
     if (req.method === 'POST' && url.pathname === '/v1/account/delete') return await deleteAccount(req, res);
+    if (req.method === 'POST' && url.pathname === '/v1/plans') return await plans.create(req, res);
+    const plan = url.pathname.match(/^\/v1\/plans\/([^/]+)$/);
+    if (req.method === 'GET' && plan) return await plans.get(req, res, plan[1]);
+    if (req.method === 'POST' && url.pathname === '/v1/extract-link') return await extractRoute(req, res);
     return json(res, 404, { error: 'not_found' });
   } catch (error) {
     if (!error.status) console.error(req.method, url.pathname, error.message);
@@ -149,4 +178,6 @@ export async function handler(req, res) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   for (const key of ['supabase', 'anon', 'service']) if (!config[key]) { console.error(`missing config: ${key}`); process.exit(1); }
   createServer(handler).listen(config.port, '127.0.0.1', () => console.log(`interview-coach-api on 127.0.0.1:${config.port}`));
+  plans.interrupted();      // plans still "building" were cut off by this restart
+
 }

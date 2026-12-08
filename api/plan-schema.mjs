@@ -1,0 +1,285 @@
+// Validators for PlanContent v1 (docs/plan-content.md). No dependencies.
+// Each `check*` normalizes what is safe to fix (trim, clamp, drop extras, force empty translations for
+// English speakers) and returns { value, errors }. Errors are short readable strings that are sent back to
+// the model in a repair attempt, so they name the path and what is wrong.
+
+export const KINDS = ['job', 'internship', 'scholarship', 'admission', 'competition', 'visa', 'other'];
+export const TOPIC_CATEGORIES = ['behavioral', 'role', 'industry', 'motivation', 'organization', 'communication', 'closing'];
+export const QUESTION_TYPES = ['behavioral', 'situational', 'technical', 'motivation', 'organization', 'closing', 'pitch'];
+export const TASK_KINDS = ['lesson', 'practice', 'review', 'mock', 'rehearsal', 'cheatsheet', 'dayof'];
+
+export const isEnglish = (language) => /^en\b/i.test(String(language ?? 'en'));
+
+const str = (v, max = 2000) => (typeof v === 'string' ? v.trim().replace(/\s+\n/g, '\n').slice(0, max) : '');
+const int = (v, lo, hi, fallback) => {
+  const n = Math.round(Number(v));
+  return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : fallback;
+};
+const arr = (v) => (Array.isArray(v) ? v : []);
+
+export function slug(text) {
+  return String(text ?? '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
+}
+
+/** Context shared by all checks: whether translations are wanted. */
+function ctx(language) {
+  const en = isEnglish(language);
+  return { en, tr: (v, max) => (en ? '' : str(v, max)) };
+}
+
+function items(list, c, path, errors, { min = 0, max = 12, need = true } = {}) {
+  const out = arr(list).map((it) => (typeof it === 'string' ? { text: it, translation: '' } : it))
+    .filter((it) => it && str(it.text))
+    .slice(0, max)
+    .map((it) => ({ text: str(it.text, 400), translation: c.tr(it.translation, 600) }));
+  if (need && out.length < min) errors.push(`${path}: needs at least ${min} items of {text, translation}`);
+  if (!c.en) out.forEach((it, i) => { if (!it.translation) errors.push(`${path}[${i}].translation is empty`); });
+  return out;
+}
+
+// ① Brief -------------------------------------------------------------------------------------------
+export function checkBrief(x, language) {
+  const c = ctx(language); const errors = [];
+  if (!x || typeof x !== 'object') return { value: null, errors: ['brief must be an object'] };
+  const value = {
+    title: str(x.title, 160),
+    organization: str(x.organization, 160) || null,
+    level: str(x.level, 80) || null,
+    summary: str(x.summary, 800),
+    summaryTranslation: c.tr(x.summaryTranslation, 1200),
+    mustHave: items(x.mustHave, c, 'mustHave', errors, { min: 2, max: 8 }),
+    niceToHave: items(x.niceToHave, c, 'niceToHave', errors, { max: 6, need: false }),
+    responsibilities: items(x.responsibilities, c, 'responsibilities', errors, { min: 1, max: 8 }),
+    culture: items(x.culture, c, 'culture', errors, { max: 6, need: false }),
+    rounds: arr(x.rounds).filter((r) => r && str(r.name)).slice(0, 6).map((r) => ({
+      name: str(r.name, 80), what: str(r.what, 400), whatTranslation: c.tr(r.whatTranslation, 600),
+    })),
+    keywords: [...new Set(arr(x.keywords).map((k) => str(k, 40)).filter(Boolean))].slice(0, 16),
+    strengths: items(x.strengths, c, 'strengths', errors, { max: 6, need: false }),
+    gaps: arr(x.gaps).filter((g) => g && str(g.text)).slice(0, 6).map((g) => ({
+      text: str(g.text, 200), advice: str(g.advice, 500), adviceTranslation: c.tr(g.adviceTranslation, 800),
+    })),
+  };
+  if (!value.title) errors.push('title is required');
+  if (!value.summary) errors.push('summary is required');
+  if (!c.en && !value.summaryTranslation) errors.push('summaryTranslation is empty');
+  if (!value.rounds.length) errors.push('rounds: needs at least 1 {name, what, whatTranslation}');
+  return { value, errors };
+}
+
+// ② Topics ------------------------------------------------------------------------------------------
+export function checkTopics(list, language, { hasAssessment = false } = {}) {
+  const c = ctx(language); const errors = [];
+  const raw = Array.isArray(list) ? list : arr(list?.topics);
+  const seen = new Set(); const out = [];
+  raw.forEach((t, i) => {
+    if (!t || typeof t !== 'object') return;
+    let id = slug(t.id || t.name);
+    if (!id) return errors.push(`topics[${i}]: id/name missing`);
+    while (seen.has(id)) id = `${id}-2`;
+    seen.add(id);
+    const category = TOPIC_CATEGORIES.includes(t.category) ? t.category : null;
+    if (!category) errors.push(`topics[${i}].category "${t.category}" must be one of ${TOPIC_CATEGORIES.join(', ')}`);
+    const topic = {
+      id, name: str(t.name, 80), nameTranslation: c.tr(t.nameTranslation, 120), category: category ?? 'role',
+      priority: int(t.priority, 1, 3, 2), mastery: hasAssessment ? int(t.mastery, 0, 100, 40) : int(t.mastery ?? 40, 0, 100, 40),
+      why: str(t.why, 400), whyTranslation: c.tr(t.whyTranslation, 600),
+    };
+    if (!topic.name) errors.push(`topics[${i}].name is required`);
+    if (!c.en && !topic.nameTranslation) errors.push(`topics[${i}].nameTranslation is empty`);
+    out.push(topic);
+  });
+  // Too many: keep the most important.
+  const value = out.length > 12 ? [...out].sort((a, b) => b.priority - a.priority).slice(0, 12) : out;
+  if (value.length < 8) errors.push(`need 8–12 topics, got ${value.length}`);
+  return { value, errors };
+}
+
+// ③ Questions ---------------------------------------------------------------------------------------
+const words = (t) => new Set(t.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 2));
+export function similar(a, b) {
+  const x = words(a); const y = words(b);
+  if (!x.size || !y.size) return a.trim().toLowerCase() === b.trim().toLowerCase();
+  let both = 0; for (const w of x) if (y.has(w)) both++;
+  return both / (x.size + y.size - both) >= 0.8;
+}
+
+function steps(list, c, path, errors) {
+  const out = arr(list).filter((s) => s && str(s.label)).slice(0, 6).map((s) => ({
+    label: str(s.label, 40), hint: str(s.hint, 300), hintTranslation: c.tr(s.hintTranslation, 500),
+  }));
+  if (out.length < 2) errors.push(`${path}.framework: needs 2–6 steps of {label, hint, hintTranslation}`);
+  return out;
+}
+
+/**
+ * Questions from one or more batches. Unknown topics and near-duplicates are dropped (not errors); ids are
+ * reassigned "q1"… from `firstId`. `min` is the fewest usable questions this batch must yield.
+ */
+export function checkQuestions(list, language, topicIds, { min = 1, firstId = 1, existing = [] } = {}) {
+  const c = ctx(language); const errors = []; const value = [];
+  const topics = new Set(topicIds);
+  const raw = Array.isArray(list) ? list : arr(list?.questions);
+  const texts = existing.map((q) => q.text);
+  raw.forEach((q, i) => {
+    if (!q || typeof q !== 'object') return;
+    const text = str(q.text, 400);
+    if (!text || !topics.has(q.topic)) return;                     // unknown topic → drop
+    if (texts.some((t) => similar(t, text))) return;               // near-duplicate → drop
+    const e = [];
+    const type = QUESTION_TYPES.includes(q.type) ? q.type : null;
+    if (!type) e.push(`questions[${i}].type "${q.type}" must be one of ${QUESTION_TYPES.join(', ')}`);
+    const sample = str(q.sample, 1400);
+    const n = sample.split(/\s+/).filter(Boolean).length;
+    if (n < 30) e.push(`questions[${i}].sample is too short (${n} words, want 60–120)`);
+    const question = {
+      id: '', topic: q.topic, type: type ?? 'behavioral', difficulty: int(q.difficulty, 1, 3, 2), text,
+      translation: c.tr(q.translation, 600),
+      lookingFor: items(q.lookingFor, c, `questions[${i}].lookingFor`, e, { min: 1, max: 3 }),
+      framework: steps(q.framework, c, `questions[${i}]`, e),
+      sample,
+      followUps: arr(q.followUps).map((f) => str(f, 300)).filter(Boolean).slice(0, 3),
+    };
+    if (!c.en && !question.translation) e.push(`questions[${i}].translation is empty`);
+    if (!question.followUps.length) e.push(`questions[${i}].followUps: needs 1–3`);
+    if (e.length) return errors.push(...e);
+    texts.push(text);
+    value.push(question);
+  });
+  value.forEach((q, i) => { q.id = `q${firstId + i}`; });
+  if (value.length < min) errors.push(`need at least ${min} valid questions for topics ${topicIds.join(', ')}, got ${value.length}`);
+  return { value, errors: errors.slice(0, 30) };
+}
+
+// ④ Lessons + cheat sheet ---------------------------------------------------------------------------
+export function checkLessons(list, language, topicIds) {
+  const c = ctx(language); const errors = []; const value = [];
+  const raw = Array.isArray(list) ? list : arr(list?.lessons);
+  const want = new Set(topicIds); const done = new Set();
+  raw.forEach((l, i) => {
+    if (!l || typeof l !== 'object' || !want.has(l.topic) || done.has(l.topic)) return;
+    const e = []; const id = `l-${l.topic}`;
+    const quiz = arr(l.quiz).filter((k) => k && str(k.prompt)).slice(0, 3).map((k, j) => {
+      const options = arr(k.options).map((o) => str(o, 200)).filter(Boolean).slice(0, 4);
+      const answer = Number(k.answer);
+      if (options.length < 3) e.push(`lessons[${i}].quiz[${j}]: needs 3–4 options`);
+      if (!Number.isInteger(answer) || answer < 0 || answer >= options.length) e.push(`lessons[${i}].quiz[${j}].answer must be an index into options`);
+      const item = { id: `${id}-k${j + 1}`, prompt: str(k.prompt, 300), options, answer: Number.isInteger(answer) ? answer : 0,
+        right: str(k.right, 400), wrong: str(k.wrong, 400) };
+      if (!item.right || !item.wrong) e.push(`lessons[${i}].quiz[${j}]: right and wrong are required`);
+      return item;
+    });
+    if (quiz.length < 2) e.push(`lessons[${i}].quiz: needs 2–3 items`);
+    const lesson = {
+      id, topic: l.topic, title: str(l.title, 120), titleTranslation: c.tr(l.titleTranslation, 200),
+      points: items(l.points, c, `lessons[${i}].points`, e, { min: 2, max: 4 }),
+      phrases: arr(l.phrases).filter((p) => p && str(p.en)).slice(0, 6).map((p) => ({ en: str(p.en, 200), translation: c.tr(p.translation, 300) })),
+      mistakes: items(l.mistakes, c, `lessons[${i}].mistakes`, e, { min: 1, max: 3 }),
+      example: { question: str(l.example?.question, 300), answer: str(l.example?.answer, 1000) },
+      quiz,
+    };
+    if (!lesson.title) e.push(`lessons[${i}].title is required`);
+    if (lesson.phrases.length < 3) e.push(`lessons[${i}].phrases: needs 4–6 {en, translation}`);
+    if (!lesson.example.question || !lesson.example.answer) e.push(`lessons[${i}].example needs question and answer`);
+    if (e.length) return errors.push(...e);
+    done.add(l.topic); value.push(lesson);
+  });
+  const missing = topicIds.filter((t) => !done.has(t));
+  if (missing.length) errors.push(`missing a valid lesson for topics: ${missing.join(', ')}`);
+  return { value: topicIds.map((t) => value.find((l) => l.topic === t)).filter(Boolean), errors: errors.slice(0, 30) };
+}
+
+export function checkCheatSheet(x, language, questionIds) {
+  const c = ctx(language); const errors = [];
+  if (!x || typeof x !== 'object') return { value: null, errors: ['cheatSheet must be an object'] };
+  const ids = new Set(questionIds);
+  const value = {
+    opening: str(x.opening, 1200),
+    stories: arr(x.stories).filter((s) => s && str(s.title)).slice(0, 5).map((s) => ({
+      title: str(s.title, 120), useFor: [...new Set(arr(s.useFor).filter((q) => ids.has(q)))],
+    })),
+    keyPoints: items(x.keyPoints, c, 'keyPoints', errors, { min: 2, max: 6 }),
+    questionsToAsk: arr(x.questionsToAsk).map((q) => str(q, 300)).filter(Boolean).slice(0, 5),
+    dayOf: items(x.dayOf, c, 'dayOf', errors, { min: 3, max: 8 }),
+  };
+  if (!value.opening) errors.push('opening is required');
+  if (value.stories.length < 3) errors.push('stories: needs 3–5 {title, useFor: [question ids]}');
+  value.stories.forEach((s, i) => { if (!s.useFor.length) errors.push(`stories[${i}].useFor must list existing question ids`); });
+  if (value.questionsToAsk.length < 3) errors.push('questionsToAsk: needs 3–5');
+  return { value, errors };
+}
+
+// Whole document (used for the fixture and as a last check before saving) ---------------------------
+export function validatePlanContent(p) {
+  const errors = [];
+  if (!p || typeof p !== 'object') return ['content must be an object'];
+  if (p.version !== 1) errors.push('version must be 1');
+  if (!KINDS.includes(p.kind)) errors.push(`kind "${p.kind}" is not a Kind`);
+  if (typeof p.language !== 'string' || !p.language) errors.push('language is required');
+  if (Number.isNaN(Date.parse(p.createdAt))) errors.push('createdAt must be an ISO date-time');
+  const lang = p.language;
+  const strict = (label, { errors: e }) => e.forEach((x) => errors.push(`${label}: ${x}`));
+  strict('brief', checkBrief(p.brief, lang));
+  strict('topics', checkTopics(p.topics, lang));
+  const topicIds = arr(p.topics).map((t) => t.id);
+  if (new Set(topicIds).size !== topicIds.length) errors.push('topics: ids must be unique');
+  topicIds.forEach((id) => { if (slug(id) !== id) errors.push(`topics: id "${id}" must be a slug`); });
+  const qs = arr(p.questions);
+  const qc = checkQuestions(qs, lang, topicIds, { min: 40 });
+  strict('questions', qc);
+  if (qc.value.length !== qs.length) errors.push(`questions: ${qs.length - qc.value.length} invalid, duplicate or unknown-topic questions`);
+  if (qs.length > 80) errors.push('questions: at most 80');
+  qs.forEach((q, i) => { if (q.id !== `q${i + 1}`) errors.push(`questions[${i}].id must be "q${i + 1}"`); });
+  strict('lessons', checkLessons(p.lessons, lang, topicIds));
+  arr(p.lessons).forEach((l, i) => {
+    if (l.id !== `l-${l.topic}`) errors.push(`lessons[${i}].id must be "l-${l.topic}"`);
+    arr(l.quiz).forEach((k, j) => { if (k.id !== `${l.id}-k${j + 1}`) errors.push(`lessons[${i}].quiz[${j}].id must be "${l.id}-k${j + 1}"`); });
+  });
+  if (arr(p.lessons).length !== topicIds.length) errors.push('lessons: exactly one per topic');
+  strict('cheatSheet', checkCheatSheet(p.cheatSheet, lang, qs.map((q) => q.id)));
+  errors.push(...validateRoadmap(p.roadmap, p).map((e) => `roadmap: ${e}`));
+  return errors;
+}
+
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+export function validateRoadmap(r, plan) {
+  const errors = [];
+  if (!r || typeof r !== 'object') return ['missing'];
+  if (!DAY.test(r.start)) errors.push('start must be YYYY-MM-DD');
+  if (r.interviewDate !== null && !DAY.test(r.interviewDate)) errors.push('interviewDate must be YYYY-MM-DD or null');
+  if (!Number.isInteger(r.minutesPerDay)) errors.push('minutesPerDay must be an integer');
+  const days = arr(r.days);
+  if (!days.length || days.length > 60) errors.push('days: 1–60');
+  const questions = new Set(arr(plan?.questions).map((q) => q.id));
+  const lessons = new Set(arr(plan?.lessons).map((l) => l.id));
+  const quiz = new Set(arr(plan?.lessons).flatMap((l) => arr(l.quiz).map((k) => k.id)));
+  const topics = new Set(arr(plan?.topics).map((t) => t.id));
+  const stageIds = new Set(arr(r.stages).map((s) => s.id));
+  const covered = arr(r.stages).flatMap((s) => s.days).sort((a, b) => a - b);
+  if (covered.join() !== days.map((_, i) => i).join()) errors.push('stages must cover every day exactly once');
+  const taskIds = new Set();
+  days.forEach((d, i) => {
+    if (d.index !== i) errors.push(`days[${i}].index must be ${i}`);
+    if (!DAY.test(d.date)) errors.push(`days[${i}].date must be YYYY-MM-DD`);
+    if (!stageIds.has(d.stage)) errors.push(`days[${i}].stage unknown`);
+    if (!d.title) errors.push(`days[${i}].title is required`);
+    arr(d.focus).forEach((t) => { if (!topics.has(t)) errors.push(`days[${i}].focus "${t}" is not a topic`); });
+    if (!Number.isInteger(d.minutes) || d.minutes > r.minutesPerDay + 2) errors.push(`days[${i}].minutes ${d.minutes} over ${r.minutesPerDay}+2`);
+    let sum = 0;
+    arr(d.tasks).forEach((t) => {
+      if (taskIds.has(t.id)) errors.push(`task id ${t.id} is not unique`);
+      taskIds.add(t.id);
+      if (!TASK_KINDS.includes(t.kind)) errors.push(`task ${t.id}: kind "${t.kind}"`);
+      if (!t.id.startsWith(`${i}-${t.kind}`)) errors.push(`task ${t.id}: id must be "<day>-<kind>[-n]"`);
+      if (!Number.isInteger(t.minutes) || t.minutes < 1) errors.push(`task ${t.id}: minutes`);
+      if (typeof t.required !== 'boolean') errors.push(`task ${t.id}: required must be boolean`);
+      if (t.kind === 'lesson' && !lessons.has(t.lesson)) errors.push(`task ${t.id}: lesson "${t.lesson}" missing`);
+      arr(t.questions).forEach((q) => { if (!questions.has(q)) errors.push(`task ${t.id}: question "${q}" missing`); });
+      arr(t.quiz).forEach((q) => { if (!quiz.has(q)) errors.push(`task ${t.id}: quiz "${q}" missing`); });
+      sum += t.minutes;
+    });
+    if (sum !== d.minutes) errors.push(`days[${i}].minutes ${d.minutes} ≠ sum of tasks ${sum}`);
+  });
+  return errors;
+}

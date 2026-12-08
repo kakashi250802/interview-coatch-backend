@@ -7,9 +7,14 @@ Input: {role, company, interviewDate (YYYY-MM-DD or null), today, round, minutes
 Return {"level":"good"|"tight"|"very_tight","days":int,"reasons":[string,string],"suggestions":[string,string]}.
 "very_tight" under 3 days, "tight" when daily minutes cannot cover the core questions. Plain, encouraging English. ${guard}`,
 
-  jd: `Extract interview facts from a job description.
-Return {"role":string|null,"company":string|null,"round":"Recruiter / HR"|"Hiring manager"|"Behavioral"|null,"skills":[up to 6 short skills]}.
-Use null when not stated; never invent a company. ${guard}`,
+  jd: `Extract interview facts from a description the learner is preparing for. Input: {text, kind}.
+kind is one of job, internship, scholarship, admission, competition, visa, other.
+Return {"role":string|null,"company":string|null,"round":string|null,"skills":[up to 6 short skills or criteria]}.
+"role" is the job title / scholarship name / program / competition name / visa type; "company" the company / school /
+organizer / embassy. "round" must be one of these for the kind, else null:
+job, internship: "Recruiter / HR", "Hiring manager", "Behavioral"; scholarship, admission: "Panel interview",
+"One-on-one", "Group interview"; competition: "Pitch + Q&A", "Judges’ Q&A", "Final round"; visa: "Embassy interview",
+"Follow-up interview"; other: "One-on-one", "Panel". Use null when not stated; never invent names. ${guard}`,
 
   follow_up: `You are Alex, a friendly interviewer. Given {question, transcript, asked (follow-ups so far)}, decide if one short follow-up is needed.
 Ask only about what is missing: the result, a number, or the speaker's own role. At most 2 follow-ups per question.

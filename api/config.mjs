@@ -20,6 +20,10 @@ export const config = {
   // Voices the app may ask for (comma-separated); anything else falls back to TTS_VOICE.
   ttsVoices: (process.env.TTS_VOICES ?? '').split(',').map((v) => v.trim()).filter(Boolean),
   ttsPricePer1kChars: Number(process.env.TTS_PRICE_PER_1K_CHARS ?? 0.015),
+  // AI preparation plan (POST /v1/plans): bigger replies and a longer timeout than the short AI calls.
+  planMaxTokens: Number(process.env.PLAN_MAX_TOKENS ?? 8000),
+  planTimeoutMs: Number(process.env.PLAN_TIMEOUT_MS ?? 90_000),
+  maxPlansPerUserDay: Number(process.env.MAX_PLANS_PER_USER_DAY ?? 3),
   // Answer recordings older than this many days are deleted by cleanup.mjs (privacy policy: 30).
   recordingDays: Number(process.env.RECORDING_DAYS ?? 30),
 };
