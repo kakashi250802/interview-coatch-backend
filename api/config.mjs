@@ -26,7 +26,10 @@ export const config = {
   ttsVoice: process.env.TTS_VOICE ?? 'nova',
   // Voices the app may ask for (comma-separated); anything else falls back to TTS_VOICE.
   ttsVoices: (process.env.TTS_VOICES ?? '').split(',').map((v) => v.trim()).filter(Boolean),
-  ttsPricePer1kChars: Number(process.env.TTS_PRICE_PER_1K_CHARS ?? 0.015),
+  // Plan lines are read ahead in batches with this model (priced per request, slower, steadier); empty = TTS_MODEL.
+  ttsBatchModel: process.env.TTS_BATCH_MODEL || process.env.TTS_MODEL || '',
+  // USD per TTS request, for the cost log (CKEY charges per request, not per character).
+  ttsPricePerRequest: Number(process.env.TTS_PRICE_PER_REQUEST ?? 0.005),
   // AI preparation plan (POST /v1/plans): bigger replies and a longer timeout than the short AI calls.
   planMaxTokens: Number(process.env.PLAN_MAX_TOKENS ?? 8000),
   planTimeoutMs: Number(process.env.PLAN_TIMEOUT_MS ?? 90_000),

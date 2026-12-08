@@ -5,6 +5,7 @@ import { prompts } from './prompts.mjs';
 import { fluency } from './fluency.mjs';
 import { planRoutes } from './plan.mjs';
 import { extractLink, ExtractError } from './extract.mjs';
+import { speechStore, synthesize, normalize } from './speech.mjs';
 
 const MAX_BODY = 40_000;
 const limits = { goal_check: 2_000, jd: 12_000, follow_up: 6_000, score: 8_000 };
@@ -88,37 +89,40 @@ async function aiRoute(req, res, kind) {
   }
 }
 
-/** POST /v1/ai/speech {text, voice?} — Alex's voice for a generated line (mp3). Counts against the AI quota. */
+/**
+ * POST /v1/ai/speech {text} — Alex's voice for a line (mp3). A stored line is returned at once and is free;
+ * a new one is made (one retry), stored, and counts against the AI quota.
+ */
 async function speechRoute(req, res) {
   if (!config.llmKey || !config.ttsModel) return json(res, 503, { error: 'speech_not_configured' });
   const user = await currentUser(req.headers.authorization);
   if (!user?.id) return json(res, 401, { error: 'unauthorized' });
-  const { text, voice } = await readBody(req);
-  const input = typeof text === 'string' ? text.trim() : '';
+  const { text } = await readBody(req);
+  const input = normalize(text);
   if (!input) return json(res, 400, { error: 'empty' });
   if (input.length > 400) return json(res, 413, { error: 'too_large' });
-  if (!(await reserve(user.id))) return json(res, 429, { error: 'limit_reached' });
-  const chosen = voice && config.ttsVoices.includes(voice) ? voice : config.ttsVoice;
-  try {
-    const r = await fetch(config.ttsUrl, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${config.llmKey}` },
-      signal: AbortSignal.timeout(20_000),
-      body: JSON.stringify({ model: config.ttsModel, voice: chosen, input, response_format: 'mp3' }),
-    });
-    if (!r.ok) throw Object.assign(Error('provider_error'), { status: 502 });
-    const audio = Buffer.from(await r.arrayBuffer());
-    logCall({ user_id: user.id, kind: 'speech', model: config.ttsModel, input_tokens: input.length,
-              cost_usd: (input.length / 1000) * config.ttsPricePer1kChars, ok: true });
-    res.writeHead(200, { 'content-type': r.headers.get('content-type') ?? 'audio/mpeg', 'cache-control': 'no-store', 'content-length': audio.length });
+  const send = (audio, cached) => {
+    res.writeHead(200, { 'content-type': 'audio/mpeg', 'cache-control': 'private, max-age=31536000', 'x-speech-cache': cached ? 'hit' : 'miss', 'content-length': audio.length });
     return res.end(audio);
-  } catch (error) {
-    logCall({ user_id: user.id, kind: 'speech', model: config.ttsModel, ok: false });
-    return json(res, error.status ?? 502, { error: 'provider_error' });
+  };
+  const stored = await speech.get(input);
+  if (stored) return send(stored, true);
+  if (!(await reserve(user.id))) return json(res, 429, { error: 'limit_reached' });
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const audio = await synthesize(input, { timeout: attempt ? 8_000 : 10_000 });
+      logCall({ user_id: user.id, kind: 'speech', model: config.ttsModel, input_tokens: input.length, cost_usd: config.ttsPricePerRequest, ok: true });
+      speech.put(input, audio);
+      return send(audio, false);
+    } catch {
+      logCall({ user_id: user.id, kind: 'speech', model: config.ttsModel, ok: false });
+    }
   }
+  return json(res, 502, { error: 'provider_error' });
 }
 
-const plans = planRoutes({ json, readBody, currentUser, reserve, logCall, service });
+const speech = speechStore(service);
+const plans = planRoutes({ json, readBody, currentUser, reserve, logCall, service, speech });
 
 /** POST /v1/extract-link {url} → {text, title}. Signed-in users only, 30 links an hour each. */
 const extractUse = new Map();

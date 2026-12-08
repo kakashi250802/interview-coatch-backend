@@ -2,6 +2,7 @@
 // Pipeline (docs/plan-content.md): ① brief → ② topics → ③ questions (parallel batches of 2 topics) and ④ lessons
 // (parallel batches, started together with ③) → ④ cheat sheet → ⑤ roadmap (code). `plans.step` is the
 // number of finished steps (0–5) so the app can show progress.
+import { prepareLines, planLines } from './speech.mjs';
 import { config } from './config.mjs';
 import { briefPrompt, topicsPrompt, questionsPrompt, lessonsPrompt, cheatSheetPrompt } from './plan-prompts.mjs';
 import { KINDS, checkBrief, checkTopics, checkQuestions, checkLessons, checkCheatSheet, validatePlanContent, validLanguage, guessLanguage } from './plan-schema.mjs';
@@ -217,7 +218,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** deps: { json, readBody, currentUser, reserve, logCall, service } from server.mjs. */
 export function planRoutes(deps) {
-  const { json, readBody, currentUser, reserve, logCall, service } = deps;
+  const { json, readBody, currentUser, reserve, logCall, service, speech } = deps;
   const rest = async (path, init) => {
     const r = await service(path, init);
     if (!r.ok) throw Object.assign(new Error(`${init?.method ?? 'GET'} ${path.split('?')[0]} → ${r.status} ${(await r.text()).slice(0, 200)}`), { status: 502 });
@@ -225,6 +226,15 @@ export function planRoutes(deps) {
   };
   const patchPlan = (id, body) => rest(`/rest/v1/plans?id=eq.${id}`, { method: 'PATCH', headers: { prefer: 'return=minimal' }, body: JSON.stringify(body) })
     .catch((error) => console.error('plan update', id, error.message));
+
+  /** Alex's lines for the new plan, read ahead in the background so the rooms start speaking at once. */
+  function readAhead(planId, userId, content) {
+    if (!speech || !config.llmKey || !config.ttsBatchModel) return;
+    const started = Date.now();
+    prepareLines(planLines(content), { store: speech, logCall, userId })
+      .then((s) => console.log(`speech ${planId}: ${s.lines} lines, ${s.cached} stored, ${s.batched} batched, ${s.single} single, ${s.failed} failed, ${s.requests} requests, ${((Date.now() - started) / 1000).toFixed(0)} s`))
+      .catch((error) => console.error('speech', planId, error.message));
+  }
 
   /** POST /v1/plans */
   async function create(req, res) {
@@ -259,10 +269,13 @@ export function planRoutes(deps) {
     const ask = makeAsk({ userId: user.id, reserve, logCall, reserved: 1 });
     const started = Date.now();
     buildPlanContent(input, { ask, seed: seedFrom(plan.id), onStep: (step) => (step < 5 ? patchPlan(plan.id, { step }) : null) })
-      .then((content) => patchPlan(plan.id, {
-        status: 'ready', step: 5, error: null, content,
-        start_date: content.roadmap.start, total_days: content.roadmap.days.length, sprint: days.sprint,
-      }))
+      .then(async (content) => {
+        await patchPlan(plan.id, {
+          status: 'ready', step: 5, error: null, content,
+          start_date: content.roadmap.start, total_days: content.roadmap.days.length, sprint: days.sprint,
+        });
+        readAhead(plan.id, user.id, content);
+      })
       .catch((error) => {
         if (!(error instanceof PlanError)) console.error('plan build', plan.id, error.message);
         return patchPlan(plan.id, { status: 'failed', error: error instanceof PlanError ? error.message : 'Something went wrong while building your plan. Please try again.' });

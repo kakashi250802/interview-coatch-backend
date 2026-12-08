@@ -34,6 +34,21 @@ sudo systemctl daemon-reload && sudo systemctl enable --now interviewcoach-api
 curl -s 127.0.0.1:8797/health
 ```
 
+Alex's voice needs `ffmpeg` on the server (`sudo apt-get install -y ffmpeg`) to cut batched recordings.
+The API creates the private `speech` bucket itself on first use.
+
+### Alex's voice (text-to-speech)
+
+- Every line is stored once in the `speech` bucket (`speech/<voice>/<hash>.mp3`). `POST /v1/ai/speech` returns a
+  stored line at once (header `x-speech-cache: hit`, no quota used); a new line is made with `TTS_MODEL`
+  (one retry) and stored.
+- When a plan is ready, its questions and first follow-ups are read ahead with `TTS_BATCH_MODEL`: up to 8 lines
+  per request joined by an ElevenLabs `[long pause]` tag, cut at the longest silences, checked against the text
+  lengths, else one request per line. CKEY charges per request, so a plan of ~96 lines costs ~12 requests instead of 96.
+- Live voice: `wowztools/ElevenLabs-TTS` (fast, less steady). Batch: `Speakvela/ElevenLabs-TTS` (slow, steady).
+  Speakvela ignores ElevenLabs voice names; use a voice ID. Jessica: `cgSgspJ2msm6clMCkdW9` (works on both).
+- Changing `TTS_VOICE` starts a new folder in the bucket; bump `voiceVersion` in the app's `AlexVoice.swift` too.
+
 Schema changes later: copy the new file to `~/interviewcoach-supabase/migrations/`, apply it the same way
 (`psql -v ON_ERROR_STOP=1 < file`), then `notify pgrst, 'reload schema'`. Applied: `001`–`004`.
 
