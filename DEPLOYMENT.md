@@ -44,7 +44,7 @@ API process; the app polls `GET /v1/plans/:id`.
 
 | Endpoint | Request | Response |
 | --- | --- | --- |
-| `POST /v1/plans` | `{kind, goal: {title, organization?, date?: "YYYY-MM-DD", round?, minutesPerDay?: 5–60, level?}, sourceText?: ≤ 20000 chars, profileText?: ≤ 15000, assessment?: {scores, notes} ≤ 4000 chars JSON, language?: BCP-47, today?: "YYYY-MM-DD"}` | `202 {id}`; `503 ai_not_configured` (nothing stored, the app shows its bundled sample), `401`, `400 bad_*`, `413 too_large`, `429 plan_limit_reached` (3 builds a day) / `limit_reached` (AI quota) |
+| `POST /v1/plans` | `{kind, goal: {title, organization?, date?: "YYYY-MM-DD", round?, minutesPerDay?: 5–60, level?}, sourceText?: ≤ 20000 chars, profileText?: ≤ 15000, assessment?: {scores, notes} ≤ 4000 chars JSON, language?: BCP-47 (the person's own), interviewLanguage?: BCP-47 (the language of the interview; default: guessed from sourceText), today?: "YYYY-MM-DD"}` | `202 {id}`; `503 ai_not_configured` (nothing stored, the app shows its bundled sample), `401`, `400 bad_*`, `413 too_large`, `429 plan_limit_reached` (3 builds a day) / `limit_reached` (AI quota) |
 | `GET /v1/plans/:id` | owner only | `{id, status: building\|ready\|failed, step: 0–5, error, content}`; `content` only when ready |
 | `POST /v1/extract-link` | `{url}` | `{text ≤ 20000 chars, title}`; `400 bad_url / blocked_address`, `415 unsupported_type`, `422 no_text`, `502 fetch_failed / too_many_redirects`, `504 timeout`, `429` over 30 links an hour |
 

@@ -1,6 +1,6 @@
 // Validators for PlanContent v1 (docs/plan-content.md). No dependencies.
 // Each `check*` normalizes what is safe to fix (trim, clamp, drop extras, force empty translations for
-// English speakers) and returns { value, errors }. Errors are short readable strings that are sent back to
+// people who already speak the interview language) and returns { value, errors }. Errors are short readable strings that are sent back to
 // the model in a repair attempt, so they name the path and what is wrong.
 
 export const KINDS = ['job', 'internship', 'scholarship', 'admission', 'competition', 'visa', 'other'];
@@ -9,6 +9,46 @@ export const QUESTION_TYPES = ['behavioral', 'situational', 'technical', 'motiva
 export const TASK_KINDS = ['lesson', 'practice', 'review', 'mock', 'rehearsal', 'cheatsheet', 'dayof'];
 
 export const isEnglish = (language) => /^en\b/i.test(String(language ?? 'en'));
+
+const LANG_TAG = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8}){0,2}$/;
+export const validLanguage = (v) => typeof v === 'string' && LANG_TAG.test(v);
+
+/** Language + script, enough to tell whether two tags read the same: "zh-TW" → "zh-hant", "en-GB" → "en". */
+export function baseLanguage(tag) {
+  const parts = String(tag ?? 'en').toLowerCase().split('-');
+  if (parts[0] === 'zh') return parts.some((x) => ['hant', 'tw', 'hk', 'mo'].includes(x)) ? 'zh-hant' : 'zh-hans';
+  return parts[0];
+}
+export const sameLanguage = (a, b) => baseLanguage(a) === baseLanguage(b);
+
+/**
+ * Languages of a plan: `interview` is what questions, answers and phrases are in (from the description);
+ * `learner` is the person's own language, used for translations and explanations. A plain string means
+ * learner = that string, interview = English (PlanContent before interviewLanguage existed).
+ */
+export function languages(x) {
+  if (x && typeof x === 'object') return { learner: x.learner ?? x.language ?? 'en', interview: x.interview ?? x.interviewLanguage ?? 'en' };
+  return { learner: x ?? 'en', interview: 'en' };
+}
+/** True when translations are not needed: the person already speaks the interview language. */
+export const noTranslation = (x) => { const l = languages(x); return sameLanguage(l.learner, l.interview); };
+
+/** Cheap guess of the language of a text from its script, used when the app sends none. */
+export function guessLanguage(text) {
+  const t = String(text ?? '').slice(0, 4000);
+  const count = (re) => (t.match(re) ?? []).length;
+  const letters = Math.max(1, count(/\p{L}/gu));
+  const share = (re) => count(re) / letters;
+  if (share(/[\u3040-\u30ff]/g) > 0.05) return 'ja';
+  if (share(/[\uac00-\ud7af]/g) > 0.2) return 'ko';
+  if (share(/\p{Script=Han}/gu) > 0.3) return /[們這個說為來時們會]/.test(t) ? 'zh-Hant' : 'zh-Hans';
+  if (share(/\p{Script=Thai}/gu) > 0.3) return 'th';
+  if (share(/\p{Script=Cyrillic}/gu) > 0.3) return 'ru';
+  if (share(/\p{Script=Arabic}/gu) > 0.3) return 'ar';
+  if (share(/\p{Script=Devanagari}/gu) > 0.3) return 'hi';
+  if (share(/[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/gi) > 0.03) return 'vi';
+  return 'en';
+}
 
 const str = (v, max = 2000) => (typeof v === 'string' ? v.trim().replace(/\s+\n/g, '\n').slice(0, max) : '');
 const int = (v, lo, hi, fallback) => {
@@ -22,9 +62,9 @@ export function slug(text) {
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
 }
 
-/** Context shared by all checks: whether translations are wanted. */
+/** Context shared by all checks: whether translations are wanted. `language` is a tag or { learner, interview }. */
 function ctx(language) {
-  const en = isEnglish(language);
+  const en = noTranslation(language);
   return { en, tr: (v, max) => (en ? '' : str(v, max)) };
 }
 
@@ -97,7 +137,23 @@ export function checkTopics(list, language, { hasAssessment = false } = {}) {
 }
 
 // ③ Questions ---------------------------------------------------------------------------------------
-const words = (t) => new Set(t.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 2));
+// Scripts written without spaces between words (Chinese, Japanese, Thai, Lao, Khmer, Burmese).
+const NO_SPACE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/gu;
+/** About how many words a text holds in any language: 2.5 characters count as one word where there are no spaces. */
+export function wordCount(t) {
+  const text = String(t ?? '');
+  const dense = (text.match(NO_SPACE) ?? []).length;
+  const spaced = text.replace(NO_SPACE, ' ').split(/\s+/).filter((w) => /\p{L}|\p{N}/u.test(w)).length;
+  return spaced + Math.round(dense / 2.5);
+}
+/** Words for comparing two questions; character pairs stand in for words where there are no spaces. */
+const words = (t) => {
+  const text = String(t).toLowerCase();
+  const out = new Set(text.replace(NO_SPACE, ' ').replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter((w) => w.length > 2));
+  const dense = text.match(NO_SPACE) ?? [];
+  for (let i = 0; i + 1 < dense.length; i++) out.add(dense[i] + dense[i + 1]);
+  return out;
+};
 export function similar(a, b) {
   const x = words(a); const y = words(b);
   if (!x.size || !y.size) return a.trim().toLowerCase() === b.trim().toLowerCase();
@@ -131,7 +187,7 @@ export function checkQuestions(list, language, topicIds, { min = 1, firstId = 1,
     const type = QUESTION_TYPES.includes(q.type) ? q.type : null;
     if (!type) e.push(`questions[${i}].type "${q.type}" must be one of ${QUESTION_TYPES.join(', ')}`);
     const sample = str(q.sample, 1400);
-    const n = sample.split(/\s+/).filter(Boolean).length;
+    const n = wordCount(sample);
     if (n < 30) e.push(`questions[${i}].sample is too short (${n} words, want 60–120)`);
     const question = {
       id: '', topic: q.topic, type: type ?? 'behavioral', difficulty: int(q.difficulty, 1, 3, 2), text,
@@ -217,8 +273,9 @@ export function validatePlanContent(p) {
   if (p.version !== 1) errors.push('version must be 1');
   if (!KINDS.includes(p.kind)) errors.push(`kind "${p.kind}" is not a Kind`);
   if (typeof p.language !== 'string' || !p.language) errors.push('language is required');
+  if (p.interviewLanguage !== undefined && !validLanguage(p.interviewLanguage)) errors.push('interviewLanguage must be a BCP-47 tag');
   if (Number.isNaN(Date.parse(p.createdAt))) errors.push('createdAt must be an ISO date-time');
-  const lang = p.language;
+  const lang = { learner: p.language, interview: p.interviewLanguage ?? 'en' };
   const strict = (label, { errors: e }) => e.forEach((x) => errors.push(`${label}: ${x}`));
   strict('brief', checkBrief(p.brief, lang));
   strict('topics', checkTopics(p.topics, lang));

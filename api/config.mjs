@@ -1,3 +1,10 @@
+// The VPS has no IPv6 route and the AI provider is far away: Node's default "happy eyeballs" gives each address
+// only 250 ms, so connections to it time out now and then. Prefer IPv4 and give each attempt longer.
+import net from 'node:net';
+import dns from 'node:dns';
+dns.setDefaultResultOrder('ipv4first');
+net.setDefaultAutoSelectFamilyAttemptTimeout(2500);
+
 // All configuration comes from the environment (see .env.example). Nothing secret lives in the repo.
 export const config = {
   port: Number(process.env.PORT ?? 8797),

@@ -1,15 +1,19 @@
 # Plan content (v1)
 
 The document the server builds for one goal and the app renders. Stored in `plans.content` (jsonb) and cached
-on the phone. **Questions, sample answers and English phrases are always English.** Every field named
-`translation` (and `*Translation`) is in the person's own language (`language`, a BCP-47 code such as `vi`,
-`es`, `en`); for `en` speakers translations are empty strings.
+on the phone. **The interview language follows the target** (`interviewLanguage`, e.g. `ja` for a Japanese job
+description): questions, sample answers, phrases, summaries and every other main field are written in it.
+Every field named `translation` (and `*Translation`) is in the person's own language (`language`, a BCP-47 code
+such as `vi`, `es`, `en`); when the person already speaks the interview language (same base language, e.g. `vi`
+and `vi-VN`; `zh-Hans` and `zh-Hant` count as different) translations are empty strings. Everything is written
+in plain, easy words (about CEFR B1). A plan without `interviewLanguage` (older plans) is English.
 
 ```ts
 type PlanContent = {
   version: 1
   kind: Kind                       // what the person is preparing for
-  language: string                 // explanations language, e.g. "vi"
+  language: string                 // the person's own language (translations, quiz feedback), e.g. "vi"
+  interviewLanguage?: string       // language the interview is held in, e.g. "ja"; missing = "en"
   sample?: boolean                 // true for the bundled demo plan (AI not set up)
   createdAt: string                // ISO date-time
   brief: Brief                     // ① analysis of the description (+ CV when given)
@@ -26,7 +30,7 @@ type Brief = {
   title: string                    // position / program / competition / visa type
   organization: string | null      // company / school / organizer / embassy; null when unknown
   level: string | null             // e.g. "Mid-level", "Master's", "National final"
-  summary: string                  // 2–3 sentences, English
+  summary: string                  // 2–3 sentences, interview language
   summaryTranslation: string
   mustHave: Item[]                 // required skills / criteria
   niceToHave: Item[]
@@ -46,7 +50,7 @@ type Topic = {
   category: "behavioral" | "role" | "industry" | "motivation" | "organization" | "communication" | "closing"
   priority: 1 | 2 | 3              // 3 = most important for this description
   mastery: number                  // 0–100 estimate from the assessment (40 when unknown)
-  why: string                      // why it matters here (English)
+  why: string                      // why it matters here (interview language)
   whyTranslation: string
 }
 
@@ -69,14 +73,14 @@ type Lesson = {
   title: string
   titleTranslation: string
   points: Item[]                   // 3–4 key ideas
-  phrases: { en: string, translation: string }[]   // 4–6 useful English phrases
+  phrases: { en: string, translation: string }[]   // 4–6 useful phrases; `en` holds the phrase in the interview language
   mistakes: Item[]                 // 2–3 common mistakes
-  example: { question: string, answer: string }    // short worked example (English)
+  example: { question: string, answer: string }    // short worked example (interview language)
   quiz: QuizItem[]                 // 2–3 quick checks for daily review
 }
 type QuizItem = {
   id: string                       // "<lesson id>-k1"
-  prompt: string                   // English
+  prompt: string                   // interview language
   options: string[]                // 3–4 options
   answer: number                   // index into options
   right: string                    // why it's right (person's language)
@@ -84,10 +88,10 @@ type QuizItem = {
 }
 
 type CheatSheet = {
-  opening: string                  // a 30–45 s self-introduction tailored to the description (English)
+  opening: string                  // a 30–45 s self-introduction tailored to the description (interview language)
   stories: { title: string, useFor: string[] }[]   // 3–5 stories to prepare and which questions they cover
   keyPoints: Item[]                // what to make sure the interviewer hears
-  questionsToAsk: string[]         // 3–5 good questions to ask them (English)
+  questionsToAsk: string[]         // 3–5 good questions to ask them (interview language)
   dayOf: Item[]                    // checklist for the day itself
 }
 

@@ -4,7 +4,7 @@
 // number of finished steps (0–5) so the app can show progress.
 import { config } from './config.mjs';
 import { briefPrompt, topicsPrompt, questionsPrompt, lessonsPrompt, cheatSheetPrompt } from './plan-prompts.mjs';
-import { KINDS, checkBrief, checkTopics, checkQuestions, checkLessons, checkCheatSheet, validatePlanContent } from './plan-schema.mjs';
+import { KINDS, checkBrief, checkTopics, checkQuestions, checkLessons, checkCheatSheet, validatePlanContent, validLanguage, guessLanguage } from './plan-schema.mjs';
 import { buildRoadmap, planDays, seedFrom, daysBetween, timeAdvice, roadmapWithAdvice } from './roadmap.mjs';
 
 export const LIMITS = { sourceText: 20_000, profileText: 15_000, assessment: 4_000, body: 160_000 };
@@ -49,10 +49,12 @@ export function parsePlanRequest(body, now = new Date()) {
   if (sourceText.length > LIMITS.sourceText || profileText.length > LIMITS.profileText) return bad('too_large', 413);
   const assessment = body.assessment && typeof body.assessment === 'object' && !Array.isArray(body.assessment) ? body.assessment : {};
   if (JSON.stringify(assessment).length > LIMITS.assessment) return bad('too_large', 413);
-  const language = typeof body.language === 'string' && /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8}){0,2}$/.test(body.language) ? body.language : 'en';
+  const language = validLanguage(body.language) ? body.language : 'en';
+  // The interview is in the description's language unless the app says otherwise (the person can change it).
+  const interviewLanguage = validLanguage(body.interviewLanguage) ? body.interviewLanguage : guessLanguage(sourceText);
   return {
     input: {
-      kind, language, today, sourceText, profileText, assessment,
+      kind, language, interviewLanguage, today, sourceText, profileText, assessment,
       goal: { title, organization, date, round, minutesPerDay, level, autoMinutes: g.autoMinutes === true },
     },
   };
@@ -103,7 +105,7 @@ export function groupTopics(topics, count) {
  * `onStep(n)` is called after each finished step.
  */
 export async function buildPlanContent(input, { ask, onStep = async () => {}, now = new Date(), seed = 1 }) {
-  const { language } = input;
+  const language = { learner: input.language, interview: input.interviewLanguage ?? 'en' };
   const brief = await runStep(ask, 'plan_brief', briefPrompt(input), (x) => checkBrief(x, language));
   if (!brief.organization && input.goal.organization) brief.organization = input.goal.organization;
   await onStep(1);
@@ -159,7 +161,7 @@ export function assemblePlan({ input, brief, topics, questions, lessons, cheatSh
   if (input.goal.autoMinutes || !minutesPerDay) minutesPerDay = timeAdvice(args).recommendedMinutes;
   const roadmap = roadmapWithAdvice({ ...args, minutesPerDay });
   return {
-    version: 1, kind: input.kind, language: input.language, ...(sample ? { sample: true } : {}), createdAt,
+    version: 1, kind: input.kind, language: input.language, interviewLanguage: input.interviewLanguage ?? 'en', ...(sample ? { sample: true } : {}), createdAt,
     brief, topics, questions, lessons, cheatSheet, roadmap,
   };
 }

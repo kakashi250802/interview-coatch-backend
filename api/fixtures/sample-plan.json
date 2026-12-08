@@ -2,6 +2,7 @@
   "version": 1,
   "kind": "job",
   "language": "vi",
+  "interviewLanguage": "en",
   "sample": true,
   "createdAt": "2026-12-08T09:00:00.000Z",
   "brief": {

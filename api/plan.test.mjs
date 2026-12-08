@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildPlanContent, parsePlanRequest, runStep, groupTopics, makeAsk, PlanError } from './plan.mjs';
-import { validatePlanContent, checkQuestions, checkBrief, similar } from './plan-schema.mjs';
+import { validatePlanContent, checkQuestions, checkBrief, similar, sameLanguage, guessLanguage, wordCount } from './plan-schema.mjs';
 import { briefPrompt, topicsPrompt, questionsPrompt, lessonsPrompt, cheatSheetPrompt } from './plan-prompts.mjs';
 import { buildSample } from './scripts/build-sample-plan.mjs';
 
@@ -206,4 +206,43 @@ test('the bundled sample plan is valid and up to date', () => {
     assert.ok(words >= 60 && words <= 120, `${q.id}: ${words} words`);
     assert.ok(q.translation && q.lookingFor.every((i) => i.translation));
   });
+});
+
+test('interview language follows the description; translations only when it differs from the learner', async () => {
+  const now = new Date('2026-12-08T10:00:00Z');
+  const ja = parsePlanRequest({ kind: 'job', goal: { title: 'エンジニア' }, language: 'vi', sourceText: '私たちはバックエンドエンジニアを募集しています。経験3年以上。' }, now).input;
+  assert.equal(ja.interviewLanguage, 'ja');
+  assert.equal(parsePlanRequest({ goal: { title: 'x' }, language: 'vi', interviewLanguage: 'fr', sourceText: 'We are hiring' }, now).input.interviewLanguage, 'fr');
+  assert.equal(parsePlanRequest({ goal: { title: 'x' }, sourceText: 'Tuyển nhân viên chăm sóc khách hàng, ưu tiên có kinh nghiệm' }, now).input.interviewLanguage, 'vi');
+  assert.equal(parsePlanRequest({ goal: { title: 'x' }, sourceText: 'We are hiring' }, now).input.interviewLanguage, 'en');
+
+  const p = briefPrompt({ ...input, interviewLanguage: 'ja' }).system;
+  assert.match(p, /interview is held in Japanese \("ja"\)/);
+  assert.match(p, /Vietnamese \("vi"\)/);
+  assert.match(p, /easy to understand/);
+  // A Vietnamese speaker practising in Vietnamese needs no translations…
+  assert.match(briefPrompt({ ...input, interviewLanguage: 'vi-VN' }).system, /must be an empty string/);
+  const same = await buildPlanContent({ ...input, interviewLanguage: 'vi' }, { ask: fakeAsk() });
+  assert.equal(same.interviewLanguage, 'vi');
+  assert.equal(same.brief.summaryTranslation, '');
+  assert.deepEqual(validatePlanContent(same), []);
+  // …an English speaker practising in Japanese does.
+  assert.doesNotMatch(briefPrompt({ ...input, language: 'en', interviewLanguage: 'ja' }).system, /must be an empty string/);
+});
+
+test('language helpers', () => {
+  assert.ok(sameLanguage('en-GB', 'en'));
+  assert.ok(!sameLanguage('zh-Hans', 'zh-TW'));
+  assert.ok(sameLanguage('zh-Hant', 'zh-HK'));
+  assert.equal(guessLanguage('안녕하세요 저는 지원자입니다'), 'ko');
+  assert.equal(guessLanguage('Мы ищем менеджера'), 'ru');
+  assert.equal(guessLanguage('我們正在招聘這個職位'), 'zh-Hant');
+  assert.equal(guessLanguage('我们正在招聘产品经理'), 'zh-Hans');
+});
+
+test('word counts and duplicates work without spaces (Japanese, Chinese, Thai)', () => {
+  assert.equal(wordCount('I have worked in customer success for three years.'), 9);
+  assert.ok(wordCount('私は三年間、SaaS企業でカスタマーサクセスとして働いてきました。') >= 10);
+  assert.ok(similar('あなたの強みは何ですか？', 'あなたの強みは何ですか'));
+  assert.ok(!similar('あなたの強みは何ですか？', '解約を防いだ経験を教えてください'));
 });
