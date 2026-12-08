@@ -13,15 +13,19 @@ env = {
     'API_EXTERNAL_URL': DOMAIN + '/auth/v1',
     'SITE_URL': 'interviewcoach://',
     'API_GW_HTTP_PORT': '18100',
-    'ENABLE_EMAIL_SIGNUP': 'false',
+    # Email sign-in is a 6-digit code (see the compose additions below); SMTP_* are set by hand (secret).
+    'ENABLE_EMAIL_SIGNUP': 'true',
+    'ENABLE_EMAIL_AUTOCONFIRM': 'false',
+    'SMTP_SENDER_NAME': 'Interview Coach',
     'ENABLE_PHONE_SIGNUP': 'false',
     'ENABLE_ANONYMOUS_USERS': 'false',
     'STUDIO_DEFAULT_ORGANIZATION': 'Interview Coach',
     'STUDIO_DEFAULT_PROJECT': 'Interview Coach',
     'APPLE_ENABLED': 'true',
     'APPLE_CLIENT_ID': 'com.andrewtechsolutions.interviewcoach',
-    'GOOGLE_ENABLED': 'false',
-    'GOOGLE_CLIENT_ID': '',
+    # Native Google sign-in: the iOS OAuth client (public id, no secret needed for ID tokens).
+    'GOOGLE_ENABLED': 'true',
+    'GOOGLE_CLIENT_ID': '379044133218-eu6eduab6t72mo8fie38ichqadhkgl0e.apps.googleusercontent.com',
     'GOOGLE_SECRET': '',
 }
 

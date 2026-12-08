@@ -1,10 +1,14 @@
 import { createServer } from 'node:http';
+import { readFileSync } from 'node:fs';
 import { config } from './config.mjs';
 import { prompts } from './prompts.mjs';
 import { fluency } from './fluency.mjs';
 
 const MAX_BODY = 40_000;
 const limits = { goal_check: 2_000, jd: 12_000, follow_up: 6_000, score: 8_000 };
+
+// Email template Supabase Auth fetches for sign-in codes (GOTRUE_MAILER_TEMPLATES_*). Public, no secrets.
+const codeEmail = readFileSync(new URL('./email/code.html', import.meta.url));
 
 function json(res, status, body) {
   res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' });
@@ -97,6 +101,10 @@ export async function handler(req, res) {
   const url = new URL(req.url, 'http://local');
   try {
     if (req.method === 'GET' && url.pathname === '/health') return json(res, 200, { ok: true, ai: Boolean(config.llmKey) });
+    if (req.method === 'GET' && url.pathname === '/email/code.html') {
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' });
+      return res.end(codeEmail);
+    }
     const ai = url.pathname.match(/^\/v1\/ai\/([a-z_]+)$/);
     if (req.method === 'POST' && ai) return await aiRoute(req, res, ai[1]);
     if (req.method === 'POST' && url.pathname === '/v1/account/delete') return await deleteAccount(req, res);

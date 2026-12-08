@@ -58,7 +58,22 @@ interviewcoach-api.<domain> {
 - Live: `https://interviewcoach-supabase.<domain>` (auth, rest, storage) and `https://interviewcoach-api.<domain>/health`.
   DNS records and Caddy blocks are in place; the Caddyfile backup is `/etc/caddy/Caddyfile.bak-interviewcoach`.
 
-- Sign in: Apple (native id_token, client id = the app's bundle id). Email, phone, anonymous and Google are off.
-  Google needs OAuth client ids first.
+- Sign in (no guest mode): Apple and Google (native ID tokens), and email with a 6-digit code.
+  Phone and anonymous are off.
+  - Apple: client id = the app's bundle id.
+  - Google: Google Cloud project "Interview Coach", iOS OAuth client; the consent screen is in **Testing**
+    (only listed test users) until Branding has a privacy policy and home page and the app is published.
+  - Email: SMTP through the Brevo account Shiftlino uses (`SMTP_*` in `.env`, never in git), sender
+    "Interview Coach". Added to the auth service in `docker-compose.yml`:
+    ```yaml
+    GOTRUE_MAILER_OTP_EXP: "600"
+    GOTRUE_MAILER_OTP_LENGTH: "6"
+    GOTRUE_MAILER_SUBJECTS_MAGIC_LINK: "{{ .Token }} is your Interview Coach code"
+    GOTRUE_MAILER_SUBJECTS_CONFIRMATION: "{{ .Token }} is your Interview Coach code"
+    GOTRUE_MAILER_TEMPLATES_MAGIC_LINK: https://interviewcoach-api.<domain>/email/code.html
+    GOTRUE_MAILER_TEMPLATES_CONFIRMATION: https://interviewcoach-api.<domain>/email/code.html
+    ```
+    The template (`api/email/code.html`) is served by the API. The code leads the subject and preview so
+    it shows in mail notifications; Apple Mail also offers it above the keyboard.
 - AI: `LLM_API_KEY` is empty until the project's own CKEY key is added; endpoints answer `503 ai_not_configured`.
 - Not done yet: STT / pronunciation provider, RevenueCat webhook, 30-day recording cleanup job, question seed data.
