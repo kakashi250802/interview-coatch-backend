@@ -171,6 +171,8 @@ export async function handler(req, res) {
     if (req.method === 'POST' && url.pathname === '/v1/plans') return await plans.create(req, res);
     const plan = url.pathname.match(/^\/v1\/plans\/([^/]+)$/);
     if (req.method === 'GET' && plan) return await plans.get(req, res, plan[1]);
+    const drill = url.pathname.match(/^\/v1\/plans\/([^/]+)\/drills(?:\/([^/]+))?$/);
+    if (req.method === 'GET' && drill) return await plans.getDrills(req, res, drill[1], drill[2]);
     const resched = url.pathname.match(/^\/v1\/plans\/([^/]+)\/reschedule$/);
     if (req.method === 'POST' && resched) return await plans.reschedule(req, res, resched[1]);
     if (req.method === 'POST' && url.pathname === '/v1/extract-link') return await extractRoute(req, res);

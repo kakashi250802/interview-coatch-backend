@@ -49,6 +49,15 @@ The API creates the private `speech` bucket itself on first use.
   Speakvela ignores ElevenLabs voice names; use a voice ID. Jessica: `cgSgspJ2msm6clMCkdW9` (works on both).
 - Changing `TTS_VOICE` starts a new folder in the bucket; bump `voiceVersion` in the app's `AlexVoice.swift` too.
 
+### Drills (deep multiple-choice banks)
+
+- When a plan is ready, `drills.mjs` builds 60–100 questions per lesson topic in the background (one syllabus call,
+  ~5 question calls, top-ups) and stores them in the private `drills` bucket (`drills/<plan>/<topic>.json` + `index.json`).
+  About 6 LLM calls and ~100 VND per topic; not taken from the person's daily AI quota (bounded by plans per day).
+- Self-introduction, motivation and closing topics get no drills unless the interview language differs from the
+  learner's (then language drills). Plans built with `focus: "expertise"` skip those topics altogether.
+- The app reads `GET /v1/plans/:id/drills` and `/drills/:topic`.
+
 Schema changes later: copy the new file to `~/interviewcoach-supabase/migrations/`, apply it the same way
 (`psql -v ON_ERROR_STOP=1 < file`), then `notify pgrst, 'reload schema'`. Applied: `001`–`004`.
 

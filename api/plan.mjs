@@ -3,6 +3,7 @@
 // (parallel batches, started together with ③) → ④ cheat sheet → ⑤ roadmap (code). `plans.step` is the
 // number of finished steps (0–5) so the app can show progress.
 import { prepareLines, planLines } from './speech.mjs';
+import { buildPlanDrills, drillStore } from './drills.mjs';
 import { config } from './config.mjs';
 import { briefPrompt, topicsPrompt, questionsPrompt, lessonsPrompt, cheatSheetPrompt } from './plan-prompts.mjs';
 import { KINDS, checkBrief, checkTopics, checkQuestions, checkLessons, checkCheatSheet, validatePlanContent, validLanguage, guessLanguage } from './plan-schema.mjs';
@@ -56,6 +57,8 @@ export function parsePlanRequest(body, now = new Date()) {
   return {
     input: {
       kind, language, interviewLanguage, today, sourceText, profileText, assessment,
+      // "expertise": skip self-introduction / motivation / closing and go deep on professional knowledge.
+      focus: body.focus === 'expertise' ? 'expertise' : 'balanced',
       goal: { title, organization, date, round, minutesPerDay, level, autoMinutes: g.autoMinutes === true },
     },
   };
@@ -162,7 +165,7 @@ export function assemblePlan({ input, brief, topics, questions, lessons, cheatSh
   if (input.goal.autoMinutes || !minutesPerDay) minutesPerDay = timeAdvice(args).recommendedMinutes;
   const roadmap = roadmapWithAdvice({ ...args, minutesPerDay });
   return {
-    version: 1, kind: input.kind, language: input.language, interviewLanguage: input.interviewLanguage ?? 'en', ...(sample ? { sample: true } : {}), createdAt,
+    version: 1, kind: input.kind, language: input.language, interviewLanguage: input.interviewLanguage ?? 'en', focus: input.focus ?? 'balanced', ...(sample ? { sample: true } : {}), createdAt,
     brief, topics, questions, lessons, cheatSheet, roadmap,
   };
 }
@@ -236,6 +239,37 @@ export function planRoutes(deps) {
       .catch((error) => console.error('speech', planId, error.message));
   }
 
+  const drills = drillStore(service);
+
+  /**
+   * The deep multiple-choice banks (60–100 per lesson topic), built in the background. Server-initiated and
+   * bounded by the plans-per-day limit, so the calls are logged but not taken from the person's AI quota.
+   */
+  function buildDrills(planId, userId, content) {
+    if (!config.llmKey) return;
+    const started = Date.now();
+    const ask = makeAsk({ userId, reserve: async () => true, logCall });
+    buildPlanDrills(planId, content, { store: drills, ask })
+      .then((index) => {
+        const s = ask.stats;
+        const counts = Object.entries(index.topics).map(([id, t]) => `${id}=${t.count}`).join(' ');
+        console.log(`drills ${planId}: ${counts}; ${s.calls} calls, ${s.input}+${s.output} tokens, $${s.cost.toFixed(4)}, ${((Date.now() - started) / 1000).toFixed(0)} s`);
+      })
+      .catch((error) => console.error('drills', planId, error.message));
+  }
+
+  /** GET /v1/plans/:id/drills[/:topic] — the index, or one topic's bank. */
+  async function getDrills(req, res, id, topic) {
+    const user = await currentUser(req.headers.authorization);
+    if (!user?.id) return json(res, 401, { error: 'unauthorized' });
+    if (!UUID.test(id) || (topic && !/^[a-z0-9-]{1,60}$/.test(topic))) return json(res, 404, { error: 'not_found' });
+    const [row] = await rest(`/rest/v1/plans?select=id&id=eq.${id}&user_id=eq.${user.id}`);
+    if (!row) return json(res, 404, { error: 'not_found' });
+    const value = await drills.get(id, topic ?? 'index');
+    if (!value) return json(res, topic ? 404 : 200, topic ? { error: 'not_ready' } : { status: 'none', topics: {} });
+    return json(res, 200, value);
+  }
+
   /** POST /v1/plans */
   async function create(req, res) {
     if (!config.llmKey) return json(res, 503, { error: 'ai_not_configured' });
@@ -275,6 +309,7 @@ export function planRoutes(deps) {
           start_date: content.roadmap.start, total_days: content.roadmap.days.length, sprint: days.sprint,
         });
         readAhead(plan.id, user.id, content);
+        buildDrills(plan.id, user.id, content);
       })
       .catch((error) => {
         if (!(error instanceof PlanError)) console.error('plan build', plan.id, error.message);
@@ -333,6 +368,6 @@ export function planRoutes(deps) {
     return json(res, 200, { id, status: 'ready', step: 5, error: null, content });
   }
 
-  return { create, get, reschedule, interrupted };
+  return { create, get, reschedule, interrupted, getDrills, buildDrills };
 }
 
