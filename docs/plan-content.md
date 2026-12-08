@@ -97,6 +97,11 @@ type Roadmap = {
   minutesPerDay: number
   stages: { id: string, title: string, subtitle: string, days: number[] }[]
   days: Day[]
+  // Daily-time advice (code, no AI): how many questions each daily time practises, and the smallest time
+  // that practises them all. Present on plans built after 2026-12-08.
+  recommendedMinutes?: number
+  totalQuestions?: number
+  timeOptions?: { minutes: number, practised: number }[]   // minutes ∈ 10, 15, 20, 30, 45, 60
 }
 type Day = {
   index: number                    // 0-based
@@ -132,3 +137,10 @@ type Task = {
 - Minutes: lesson 4, practice 2.5 per question, review 0.5 per item (max 5), mock 8, rehearsal 15,
   cheatsheet 5, dayof 3. Trim optional tasks first so a day fits `minutesPerDay`.
 - Every question appears in practice at least once when the days allow; every `mustHave` topic is practised.
+
+## Daily time
+
+- At setup the person picks a daily time or "Let Alex decide" (`goal.autoMinutes: true`): the plan then uses
+  `recommendedMinutes`.
+- `POST /v1/plans/:id/reschedule {minutesPerDay}` rebuilds only the roadmap for a new daily time (same start
+  day and interview date, no AI calls) and returns the plan like `GET /v1/plans/:id`.

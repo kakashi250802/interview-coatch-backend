@@ -4165,6 +4165,34 @@
           }
         ]
       }
+    ],
+    "recommendedMinutes": 20,
+    "totalQuestions": 48,
+    "timeOptions": [
+      {
+        "minutes": 10,
+        "practised": 18
+      },
+      {
+        "minutes": 15,
+        "practised": 35
+      },
+      {
+        "minutes": 20,
+        "practised": 48
+      },
+      {
+        "minutes": 30,
+        "practised": 48
+      },
+      {
+        "minutes": 45,
+        "practised": 48
+      },
+      {
+        "minutes": 60,
+        "practised": 48
+      }
     ]
   }
 }

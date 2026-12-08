@@ -5,7 +5,7 @@
 import { config } from './config.mjs';
 import { briefPrompt, topicsPrompt, questionsPrompt, lessonsPrompt, cheatSheetPrompt } from './plan-prompts.mjs';
 import { KINDS, checkBrief, checkTopics, checkQuestions, checkLessons, checkCheatSheet, validatePlanContent } from './plan-schema.mjs';
-import { buildRoadmap, planDays, seedFrom, daysBetween } from './roadmap.mjs';
+import { buildRoadmap, planDays, seedFrom, daysBetween, timeAdvice, roadmapWithAdvice } from './roadmap.mjs';
 
 export const LIMITS = { sourceText: 20_000, profileText: 15_000, assessment: 4_000, body: 160_000 };
 const QUESTIONS_PER_TOPIC = 5;
@@ -53,7 +53,7 @@ export function parsePlanRequest(body, now = new Date()) {
   return {
     input: {
       kind, language, today, sourceText, profileText, assessment,
-      goal: { title, organization, date, round, minutesPerDay, level },
+      goal: { title, organization, date, round, minutesPerDay, level, autoMinutes: g.autoMinutes === true },
     },
   };
 }
@@ -153,10 +153,11 @@ export async function buildPlanContent(input, { ask, onStep = async () => {}, no
 
 /** PlanContent from the parts plus the roadmap (shared with scripts/build-sample-plan.mjs). */
 export function assemblePlan({ input, brief, topics, questions, lessons, cheatSheet, createdAt, seed = 1, sample = false }) {
-  const roadmap = buildRoadmap({
-    today: input.today, interviewDate: input.goal.date, minutesPerDay: input.goal.minutesPerDay,
-    topics, questions, lessons, seed,
-  });
+  const args = { today: input.today, interviewDate: input.goal.date, topics, questions, lessons, seed };
+  // "Let Alex decide" (minutesPerDay 0 / null): use the recommended time.
+  let minutesPerDay = input.goal.minutesPerDay;
+  if (input.goal.autoMinutes || !minutesPerDay) minutesPerDay = timeAdvice(args).recommendedMinutes;
+  const roadmap = roadmapWithAdvice({ ...args, minutesPerDay });
   return {
     version: 1, kind: input.kind, language: input.language, ...(sample ? { sample: true } : {}), createdAt,
     brief, topics, questions, lessons, cheatSheet, roadmap,
@@ -292,6 +293,31 @@ export function planRoutes(deps) {
     } catch (error) { console.error('plan sweep', error.message); }
   }
 
-  return { create, get, interrupted };
+  /**
+   * POST /v1/plans/:id/reschedule {minutesPerDay} — the same plan with a new daily time. Only the roadmap is
+   * rebuilt (code, no AI): same start day and interview date, so finished days keep their place.
+   */
+  async function reschedule(req, res, id) {
+    const user = await currentUser(req.headers.authorization);
+    if (!user?.id) return json(res, 401, { error: 'unauthorized' });
+    if (!UUID.test(id)) return json(res, 404, { error: 'not_found' });
+    const { minutesPerDay } = await readBody(req, 1_000);
+    const minutes = Number(minutesPerDay);
+    if (!Number.isFinite(minutes) || minutes < 5 || minutes > 60) return json(res, 400, { error: 'bad_minutes' });
+    const [row] = await rest(`/rest/v1/plans?select=id,status,content,goal_id&id=eq.${id}&user_id=eq.${user.id}`);
+    if (!row) return json(res, 404, { error: 'not_found' });
+    if (row.status !== 'ready' || !row.content) return json(res, 409, { error: 'not_ready' });
+    const c = row.content;
+    const roadmap = roadmapWithAdvice({
+      today: c.roadmap.start, interviewDate: c.roadmap.interviewDate, minutesPerDay: minutes,
+      topics: c.topics, questions: c.questions, lessons: c.lessons, seed: seedFrom(id),
+    });
+    const content = { ...c, roadmap };
+    await rest(`/rest/v1/plans?id=eq.${id}`, { method: 'PATCH', headers: { prefer: 'return=minimal' }, body: JSON.stringify({ content, total_days: roadmap.days.length }) });
+    await rest(`/rest/v1/goals?id=eq.${row.goal_id}`, { method: 'PATCH', headers: { prefer: 'return=minimal' }, body: JSON.stringify({ minutes_per_day: roadmap.minutesPerDay }) }).catch(() => {});
+    return json(res, 200, { id, status: 'ready', step: 5, error: null, content });
+  }
+
+  return { create, get, reschedule, interrupted };
 }
 

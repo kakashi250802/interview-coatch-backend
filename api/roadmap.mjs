@@ -238,3 +238,38 @@ export function buildRoadmap({ today, interviewDate = null, minutesPerDay = 15, 
   const future = parseDay(interviewDate) !== null && daysBetween(today, interviewDate) >= 0;
   return { start: today, interviewDate: future ? interviewDate : null, minutesPerDay: budget, stages, days };
 }
+
+// Daily time ------------------------------------------------------------------------------------------------
+
+/** The daily times a person can pick. */
+export const MINUTE_OPTIONS = [10, 15, 20, 30, 45, 60];
+
+/** Question ids that appear in practice, a mock interview or the rehearsal. */
+export function practisedIds(roadmap) {
+  const ids = new Set();
+  for (const day of roadmap.days) for (const t of day.tasks) {
+    if (['practice', 'mock', 'rehearsal'].includes(t.kind)) for (const id of t.questions ?? []) ids.add(id);
+  }
+  return ids;
+}
+
+/**
+ * How much of the plan each daily time covers, and the recommendation: the smallest time that practises every
+ * question (when even 60 min can't, the smallest time reaching the best coverage).
+ * Returns { recommendedMinutes, totalQuestions, timeOptions: [{ minutes, practised }] }.
+ */
+export function timeAdvice(args) {
+  const totalQuestions = args.questions.length;
+  const timeOptions = MINUTE_OPTIONS.map((minutes) => ({
+    minutes, practised: practisedIds(buildRoadmap({ ...args, minutesPerDay: minutes })).size,
+  }));
+  const best = Math.max(...timeOptions.map((o) => o.practised));
+  const target = best >= totalQuestions ? totalQuestions : best;
+  const recommendedMinutes = timeOptions.find((o) => o.practised >= target).minutes;
+  return { recommendedMinutes, totalQuestions, timeOptions };
+}
+
+/** Roadmap for `minutesPerDay` with the daily-time advice attached (contract: optional Roadmap fields). */
+export function roadmapWithAdvice(args) {
+  return { ...buildRoadmap(args), ...timeAdvice(args) };
+}

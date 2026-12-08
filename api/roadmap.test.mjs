@@ -213,3 +213,21 @@ test('deterministic for the same seed', () => {
   const c = buildRoadmap({ today: TODAY, interviewDate: addDays(TODAY, 14), minutesPerDay: 15, seed: 99, ...fixture() });
   assert.equal(c.days.length, a.days.length);
 });
+
+import { timeAdvice, roadmapWithAdvice, practisedIds, MINUTE_OPTIONS } from './roadmap.mjs';
+
+test('time advice: coverage grows with time and the recommendation practises everything when possible', async () => {
+  const { readFileSync } = await import('node:fs');
+  const sample = JSON.parse(readFileSync(new URL('./fixtures/sample-plan.json', import.meta.url)));
+  const args = { today: '2026-12-08', interviewDate: '2026-12-22', topics: sample.topics, questions: sample.questions, lessons: sample.lessons, seed: 7 };
+  const advice = timeAdvice(args);
+  assert.equal(advice.timeOptions.length, MINUTE_OPTIONS.length);
+  for (let i = 1; i < advice.timeOptions.length; i++) assert.ok(advice.timeOptions[i].practised >= advice.timeOptions[i - 1].practised - 2);
+  const rec = advice.timeOptions.find((o) => o.minutes === advice.recommendedMinutes);
+  const best = Math.max(...advice.timeOptions.map((o) => o.practised));
+  assert.equal(rec.practised, best);
+  assert.ok(advice.timeOptions.filter((o) => o.minutes < advice.recommendedMinutes).every((o) => o.practised < best));
+  const roadmap = roadmapWithAdvice({ ...args, minutesPerDay: advice.recommendedMinutes });
+  assert.equal(practisedIds(roadmap).size, rec.practised);
+  assert.equal(roadmap.recommendedMinutes, advice.recommendedMinutes);
+});
