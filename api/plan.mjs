@@ -6,7 +6,8 @@ import { prepareLines, planLines } from './speech.mjs';
 import { buildPlanDrills, drillStore } from './drills.mjs';
 import { buildPlanReadings, buildReading, parseWeak, buildDeepDive } from './review.mjs';
 import { config } from './config.mjs';
-import { chat, chatMany, parseJSON, aiReady, modelName, costOf } from './llm.mjs';
+import { chat, chatMany, parseJSON, aiReady, modelName, costOf, searchChat, WEB_SEARCH_PRICE } from './llm.mjs';
+import { parsePoints, buildNotes } from './notes.mjs';
 import { briefPrompt, topicsPrompt, questionsPrompt, lessonsPrompt, cheatSheetPrompt } from './plan-prompts.mjs';
 import { KINDS, checkBrief, checkTopics, checkQuestions, checkLessons, checkCheatSheet, validatePlanContent, validLanguage, guessLanguage } from './plan-schema.mjs';
 import { buildRoadmap, planDays, seedFrom, daysBetween, timeAdvice, roadmapWithAdvice } from './roadmap.mjs';
@@ -343,6 +344,30 @@ export function planRoutes(deps) {
     }
   }
 
+  /**
+   * POST /v1/plans/:id/notes {points:[{topic, point, detail, question}]} — a study sheet with checked citations on
+   * what the learner is not sure of. Claude only (web search). Counts as two AI calls.
+   */
+  async function notes(req, res, id) {
+    if (!aiReady() || config.provider !== 'anthropic') return json(res, 503, { error: 'ai_not_configured' });
+    const own = await ownPlan(req, res, id);
+    if (!own) return;
+    const points = parsePoints(await readBody(req, 30_000), own.content);
+    if (!points.length) return json(res, 400, { error: 'bad_request' });
+    if (!(await reserve(own.user.id)) || !(await reserve(own.user.id))) return json(res, 429, { error: 'limit_reached' });
+    try {
+      const { notes: sheet, reply } = await buildNotes(own.content, points, { search: searchChat, parse: parseJSON });
+      const cost = costOf(reply.usage, { model: reply.model }) + reply.searches * WEB_SEARCH_PRICE;
+      await logCall({ user_id: own.user.id, kind: 'notes', model: reply.model, input_tokens: reply.usage.prompt_tokens,
+                      output_tokens: reply.usage.completion_tokens, cost_usd: cost, ok: Boolean(sheet) });
+      console.log(`notes ${id}: ${points.length} points, ${reply.searches} searches, ${sheet?.sources.length ?? 0} sources; $${cost.toFixed(4)}`);
+      return sheet ? json(res, 200, sheet) : json(res, 502, { error: 'provider_error' });
+    } catch (error) {
+      console.error('notes', id, error.message);
+      return json(res, 502, { error: 'provider_error' });
+    }
+  }
+
   /** POST /v1/plans */
   async function create(req, res) {
     if (!aiReady()) return json(res, 503, { error: 'ai_not_configured' });
@@ -441,6 +466,6 @@ export function planRoutes(deps) {
     return json(res, 200, { id, status: 'ready', step: 5, error: null, content });
   }
 
-  return { create, get, reschedule, interrupted, getDrills, buildDrills, getReading, deepDive };
+  return { create, get, reschedule, interrupted, getDrills, buildDrills, getReading, deepDive, notes };
 }
 

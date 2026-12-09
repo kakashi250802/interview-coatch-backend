@@ -12,7 +12,7 @@ import { validLanguage, guessLanguage } from './plan-schema.mjs';
 import { languageName } from './plan-prompts.mjs';
 
 const MAX_BODY = 40_000;
-const limits = { goal_check: 2_000, jd: 12_000, follow_up: 6_000, score: 40_000 };
+const limits = { goal_check: 2_000, jd: 12_000, follow_up: 14_000, score: 40_000 };
 
 // Email template Supabase Auth fetches for sign-in codes (GOTRUE_MAILER_TEMPLATES_*). Public, no secrets.
 const codeEmail = readFileSync(new URL('./email/code.html', import.meta.url));
@@ -80,9 +80,19 @@ async function aiRoute(req, res, kind) {
     input.answerLanguage = languageName(answer);
     input.feedbackLanguage = languageName(feedback);
   }
+  if (kind === 'follow_up') {
+    const feedback = validLanguage(input.feedbackLanguage) ? input.feedbackLanguage : 'en';
+    input.feedbackLanguage = languageName(feedback);
+  }
   if (!(await reserve(user.id))) return json(res, 429, { error: 'limit_reached' });
   try {
     const { parsed, usage } = await ask(kind, input);
+    if (kind === 'follow_up') {
+      // At most two follow-ups per question, whatever the model says; gaps kept short.
+      if ((Array.isArray(input.asked) ? input.asked.length : 0) >= 2) parsed.followUp = null;
+      parsed.gaps = (Array.isArray(parsed.gaps) ? parsed.gaps : []).filter((g) => g && typeof g.point === 'string' && typeof g.detail === 'string')
+        .slice(0, 4).map((g) => ({ point: g.point.slice(0, 80), detail: g.detail.slice(0, 300) }));
+    }
     logCall({ user_id: user.id, kind, model: modelName(), input_tokens: usage.prompt_tokens, output_tokens: usage.completion_tokens, cost_usd: costOf(usage), ok: true });
     return json(res, 200, kind === 'score' ? { ...parsed, fluency: input.fluency } : parsed);
   } catch (error) {
@@ -209,6 +219,8 @@ export async function handler(req, res) {
     if (req.method === 'GET' && reading) return await plans.getReading(req, res, reading[1], reading[2]);
     const deep = url.pathname.match(/^\/v1\/plans\/([^/]+)\/deepdive$/);
     if (req.method === 'POST' && deep) return await plans.deepDive(req, res, deep[1]);
+    const notes = url.pathname.match(/^\/v1\/plans\/([^/]+)\/notes$/);
+    if (req.method === 'POST' && notes) return await plans.notes(req, res, notes[1]);
     const resched = url.pathname.match(/^\/v1\/plans\/([^/]+)\/reschedule$/);
     if (req.method === 'POST' && resched) return await plans.reschedule(req, res, resched[1]);
     if (req.method === 'POST' && url.pathname === '/v1/extract-link') return await extractRoute(req, res);

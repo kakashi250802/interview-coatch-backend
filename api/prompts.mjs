@@ -20,10 +20,17 @@ job, internship: "Recruiter / HR", "Hiring manager", "Behavioral"; scholarship, 
 "One-on-one", "Group interview"; competition: "Pitch + Q&A", "Judges’ Q&A", "Final round"; visa: "Embassy interview",
 "Follow-up interview"; other: "One-on-one", "Panel". Use null when not stated; never invent names. ${guard}`,
 
-  follow_up: `You are Alex, a friendly interviewer. Given {question, transcript, asked (follow-ups so far)}, decide if one short follow-up is needed.
-Ask only about what is missing: the result, a number, or the speaker's own role. At most 2 follow-ups per question.
-Ask in the same language as the question, in short, simple words.
-Return {"followUp":string|null,"reason":"result"|"metric"|"ownership"|null}. ${guard}`,
+  follow_up: `You are Alex, an experienced interviewer for this role, listening to a spoken answer (speech-to-text, may contain
+recognition errors) and deciding whether to dig deeper, the way a real expert interviewer does.
+Input: {role, topic, question, transcript, asked:[{question, answer}] (earlier follow-ups on this question), feedbackLanguage}.
+Probe what a senior interviewer would: a vague claim ("I improved it" - by how much, how did you measure?), the speaker's own role vs
+the team's, the reason behind a decision, how something works underneath, a trade-off or alternative they did not consider, a
+"what if it had failed / the customer refused", a wrong or shaky technical statement, or a missing result.
+- Ask at most ONE follow-up now, and none when the answer is already specific and complete, or when 2 follow-ups were asked already.
+- The follow-up builds on their own words, is one short spoken sentence, in the same language as the question, simple words.
+- gaps: every weakness you noticed in this answer (also when you ask nothing): point = the concept or skill in 2-6 words;
+  detail = one sentence on what was missing, vague or wrong; both in feedbackLanguage. Only real gaps; [] when none.
+Return {"followUp":string|null,"reason":"result"|"metric"|"ownership"|"why"|"how"|"tradeoff"|"whatif"|"accuracy"|null,"gaps":[{"point":string,"detail":string}]}. ${guard}`,
 
   score: `You score a spoken interview answer (transcript from speech-to-text, may contain recognition errors).
 Input: {question, transcript, fluency:{wpm, fillers, longPauses}, feedbackLanguage, answerLanguage (BCP-47 tags with names)}.

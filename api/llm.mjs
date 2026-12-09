@@ -168,3 +168,43 @@ export function parseJSON(text) {
   if (start >= 0 && end > start) return JSON.parse(clean.slice(start, end + 1));
   throw new Error('the reply was not valid JSON');
 }
+
+// Web search ---------------------------------------------------------------------------------------------------
+/** USD per web search on the Claude API ($10 per 1,000). */
+export const WEB_SEARCH_PRICE = 0.01;
+
+/**
+ * One Claude call that may search the web (server-side `web_search`), for answers that cite real sources.
+ * Resumes `pause_turn` a few times. Returns the final text, every URL the searches returned (so citations can
+ * be checked against what was really found), the summed usage and the number of searches. Claude only.
+ */
+export async function searchChat(messages, { model = config.anthropicModelDeep, maxUses = 6, maxTokens = 24_000, timeoutMs = 300_000 } = {}) {
+  if (!claudeOn()) throw new Error('web search needs the Claude API');
+  const system = messages.filter((m) => m.role === 'system').map((m) => m.content).join('\n\n');
+  const turns = messages.filter((m) => m.role !== 'system').map((m) => ({ role: m.role, content: m.content }));
+  const usage = { prompt_tokens: 0, completion_tokens: 0 };
+  const urls = new Set();
+  let searches = 0; let container; let message;
+  const collect = (node) => {
+    if (Array.isArray(node)) { node.forEach(collect); return; }
+    if (!node || typeof node !== 'object') return;
+    if (typeof node.url === 'string' && /^https?:\/\//.test(node.url)) urls.add(node.url);
+    for (const v of Object.values(node)) if (v && typeof v === 'object') collect(v);
+  };
+  for (let round = 0; round < 5; round++) {
+    const params = { model, max_tokens: maxTokens, system, messages: turns, output_config: { effort: config.anthropicEffort },
+      tools: [{ type: 'web_search_20260318', name: 'web_search', max_uses: maxUses }], ...(container ? { container } : {}) };
+    try {
+      message = await client().messages.stream(params, { timeout: timeoutMs }).finalMessage();
+    } catch (error) { throw apiError(error); }
+    usage.prompt_tokens += message.usage.input_tokens; usage.completion_tokens += message.usage.output_tokens;
+    searches += message.usage.server_tool_use?.web_search_requests ?? 0;
+    if (message.container?.id) container = message.container.id;
+    collect(message.content);
+    if (message.stop_reason !== 'pause_turn') break;
+    turns.push({ role: 'assistant', content: message.content });
+  }
+  const text = message.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
+  const finish = message.stop_reason === 'max_tokens' ? 'length' : message.stop_reason === 'refusal' ? 'refusal' : 'stop';
+  return { text, urls: [...urls], usage, searches, finish, model: message.model ?? model };
+}
