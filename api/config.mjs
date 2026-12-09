@@ -29,6 +29,11 @@ export const config = {
   // USD per 1M tokens, for the cost log.
   priceIn: Number(process.env.LLM_PRICE_INPUT_PER_M ?? 0.3),
   priceOut: Number(process.env.LLM_PRICE_OUTPUT_PER_M ?? 1.2),
+  // Speech-to-text for answers through OpenRouter (stt.mjs). Empty key: the app uses its on-device transcript.
+  openrouterKey: process.env.OPENROUTER_API_KEY,
+  sttUrl: process.env.STT_URL ?? 'https://openrouter.ai/api/v1/audio/transcriptions',
+  sttModel: process.env.STT_MODEL || 'openai/whisper-large-v3-turbo',
+  sttPricePerMinute: Number(process.env.STT_PRICE_PER_MINUTE ?? 0.0002),
   // Text-to-speech for Alex's generated lines (OpenAI-compatible /audio/speech on the CKEY gateway).
   // Empty TTS_MODEL turns the endpoint off; the app then uses an on-device voice.
   ttsUrl: process.env.TTS_URL ?? 'https://api.xah.io/v1/audio/speech',

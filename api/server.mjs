@@ -7,9 +7,10 @@ import { planRoutes } from './plan.mjs';
 import { extractLink, ExtractError } from './extract.mjs';
 import { speechStore, synthesize, normalize } from './speech.mjs';
 import { chat, parseJSON, aiReady, modelName, costOf } from './llm.mjs';
+import { sttReady, parseTranscribe, transcribe } from './stt.mjs';
 
 const MAX_BODY = 40_000;
-const limits = { goal_check: 2_000, jd: 12_000, follow_up: 6_000, score: 8_000 };
+const limits = { goal_check: 2_000, jd: 12_000, follow_up: 6_000, score: 40_000 };
 
 // Email template Supabase Auth fetches for sign-in codes (GOTRUE_MAILER_TEMPLATES_*). Public, no secrets.
 const codeEmail = readFileSync(new URL('./email/code.html', import.meta.url));
@@ -66,7 +67,12 @@ async function aiRoute(req, res, kind) {
   if (!user?.id) return json(res, 401, { error: 'unauthorized' });
   const input = await readBody(req);
   if (JSON.stringify(input).length > limits[kind]) return json(res, 413, { error: 'too_large' });
-  if (kind === 'score') input.fluency = fluency(input.words), delete input.words;
+  if (kind === 'score') {
+    input.fluency = fluency(input.words);
+    const fillers = Math.round(Number(input.fillers));
+    if (Number.isFinite(fillers) && fillers > input.fluency.fillers) input.fluency.fillers = Math.min(fillers, 200);
+    delete input.words; delete input.fillers;
+  }
   if (!(await reserve(user.id))) return json(res, 429, { error: 'limit_reached' });
   try {
     const { parsed, usage } = await ask(kind, input);
@@ -111,6 +117,35 @@ async function speechRoute(req, res) {
 }
 
 const speech = speechStore(service);
+/**
+ * POST /v1/ai/transcribe {audio (base64), format, language?, prompt?} → {text, words, duration}.
+ * Answers up to ~3 minutes; 60 an hour per person. Not taken from the daily AI quota (cost ~$0.0002 a minute).
+ */
+const transcribeUse = new Map();
+async function transcribeRoute(req, res) {
+  if (!sttReady()) return json(res, 503, { error: 'stt_not_configured' });
+  const user = await currentUser(req.headers.authorization);
+  if (!user?.id) return json(res, 401, { error: 'unauthorized' });
+  const hour = Math.floor(Date.now() / 3_600_000);
+  const use = transcribeUse.get(user.id);
+  const count = use?.hour === hour ? use.count + 1 : 1;
+  if (transcribeUse.size > 10_000) transcribeUse.clear();
+  transcribeUse.set(user.id, { hour, count });
+  if (count > 60) return json(res, 429, { error: 'limit_reached' });
+  const parsed = parseTranscribe(await readBody(req, 4_000_000));
+  if (parsed.error) return json(res, 400, { error: parsed.error });
+  try {
+    const result = await transcribe(parsed);
+    logCall({ user_id: user.id, kind: 'transcribe', model: config.sttModel, input_tokens: Math.round(result.duration),
+              cost_usd: (result.duration / 60) * config.sttPricePerMinute, ok: true });
+    return json(res, 200, result);
+  } catch (error) {
+    console.error('transcribe', error.message);
+    logCall({ user_id: user.id, kind: 'transcribe', model: config.sttModel, ok: false });
+    return json(res, 502, { error: 'provider_error' });
+  }
+}
+
 const plans = planRoutes({ json, readBody, currentUser, reserve, logCall, service, speech });
 
 /** POST /v1/extract-link {url} → {text, title}. Signed-in users only, 30 links an hour each. */
@@ -148,12 +183,13 @@ async function deleteAccount(req, res) {
 export async function handler(req, res) {
   const url = new URL(req.url, 'http://local');
   try {
-    if (req.method === 'GET' && url.pathname === '/health') return json(res, 200, { ok: true, ai: aiReady(), provider: config.provider, speech: Boolean(config.llmKey && config.ttsModel) });
+    if (req.method === 'GET' && url.pathname === '/health') return json(res, 200, { ok: true, ai: aiReady(), provider: config.provider, stt: sttReady(), speech: Boolean(config.llmKey && config.ttsModel) });
     if (req.method === 'GET' && url.pathname === '/email/code.html') {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' });
       return res.end(codeEmail);
     }
     if (req.method === 'POST' && url.pathname === '/v1/ai/speech') return await speechRoute(req, res);
+    if (req.method === 'POST' && url.pathname === '/v1/ai/transcribe') return await transcribeRoute(req, res);
     const ai = url.pathname.match(/^\/v1\/ai\/([a-z_]+)$/);
     if (req.method === 'POST' && ai) return await aiRoute(req, res, ai[1]);
     if (req.method === 'POST' && url.pathname === '/v1/account/delete') return await deleteAccount(req, res);
