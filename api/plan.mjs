@@ -5,7 +5,7 @@
 import { prepareLines, planLines } from './speech.mjs';
 import { buildPlanDrills, drillStore } from './drills.mjs';
 import { config } from './config.mjs';
-import { chat, parseJSON, aiReady, modelName, costOf } from './llm.mjs';
+import { chat, chatMany, parseJSON, aiReady, modelName, costOf } from './llm.mjs';
 import { briefPrompt, topicsPrompt, questionsPrompt, lessonsPrompt, cheatSheetPrompt } from './plan-prompts.mjs';
 import { KINDS, checkBrief, checkTopics, checkQuestions, checkLessons, checkCheatSheet, validatePlanContent, validLanguage, guessLanguage } from './plan-schema.mjs';
 import { buildRoadmap, planDays, seedFrom, daysBetween, timeAdvice, roadmapWithAdvice } from './roadmap.mjs';
@@ -186,7 +186,7 @@ export function makeAsk({ userId, reserve, logCall, reserved = 0, fetchImpl = fe
     try {
       const reply = await chat(messages, { maxTokens: config.planMaxTokens, temperature: 0.4, timeoutMs: config.planTimeoutMs, long: true, fetchImpl });
       usage = reply.usage ?? {};
-      const cost = costOf(usage);
+      const cost = costOf(usage, { model: modelName(true) });
       stats.input += usage.prompt_tokens ?? 0; stats.output += usage.completion_tokens ?? 0; stats.cost += cost;
       let parsed = null; let problem = null;
       if (reply.finish === 'length') problem = 'the reply was cut off';
@@ -195,16 +195,40 @@ export function makeAsk({ userId, reserve, logCall, reserved = 0, fetchImpl = fe
         try { parsed = parseJSON(reply.text); }
         catch { problem = 'the reply was not valid JSON'; }
       }
-      await logCall({ user_id: userId, kind, model: modelName(), input_tokens: usage.prompt_tokens, output_tokens: usage.completion_tokens, cost_usd: cost, ok: !problem });
+      await logCall({ user_id: userId, kind, model: modelName(true), input_tokens: usage.prompt_tokens, output_tokens: usage.completion_tokens, cost_usd: cost, ok: !problem });
       if (problem) throw new Error(problem);
       return { parsed, usage };
     } catch (error) {
-      if (!usage.prompt_tokens) await logCall({ user_id: userId, kind, model: modelName(), ok: false });
+      if (!usage.prompt_tokens) await logCall({ user_id: userId, kind, model: modelName(true), ok: false });
       throw error.name === 'TimeoutError' ? new Error('the AI took too long') : error;
     }
   };
   ask.stats = stats;
   return ask;
+}
+
+/**
+ * Many independent drill prompts ({system, user}) → parsed JSON or null each. Through the Batches API when it is
+ * on (half price, minutes to finish), else normal calls a few at a time. Logs every call with its cost.
+ */
+export function makeAskMany({ userId, logCall, stats = { calls: 0, input: 0, output: 0, cost: 0 } }) {
+  const askMany = async (prompts) => {
+    const replies = await chatMany(prompts.map((p) => [{ role: 'system', content: p.system }, { role: 'user', content: p.user }]),
+      { long: true, log: (m) => console.log('drills', m) });
+    return Promise.all(replies.map(async (r) => {
+      stats.calls++;
+      if (r.error) { await logCall({ user_id: userId, kind: 'drills', model: modelName(true), ok: false }); return null; }
+      const cost = costOf(r.usage, { model: r.model, batch: Boolean(r.batch) });
+      stats.input += r.usage.prompt_tokens ?? 0; stats.output += r.usage.completion_tokens ?? 0; stats.cost += cost;
+      let parsed = null;
+      if (r.finish === 'stop') { try { parsed = parseJSON(r.text); } catch { /* counted as failed */ } }
+      await logCall({ user_id: userId, kind: r.batch ? 'drills_batch' : 'drills', model: r.model, input_tokens: r.usage.prompt_tokens,
+                      output_tokens: r.usage.completion_tokens, cost_usd: cost, ok: Boolean(parsed) });
+      return parsed;
+    }));
+  };
+  askMany.stats = stats;
+  return askMany;
 }
 
 // Routes ---------------------------------------------------------------------------------------------------
@@ -239,10 +263,10 @@ export function planRoutes(deps) {
   function buildDrills(planId, userId, content) {
     if (!aiReady()) return;
     const started = Date.now();
-    const ask = makeAsk({ userId, reserve: async () => true, logCall });
-    buildPlanDrills(planId, content, { store: drills, ask })
+    const askMany = makeAskMany({ userId, logCall });
+    buildPlanDrills(planId, content, { store: drills, askMany, log: (m) => console.log('drills', planId, m) })
       .then((index) => {
-        const s = ask.stats;
+        const s = askMany.stats;
         const counts = Object.entries(index.topics).map(([id, t]) => `${id}=${t.count}`).join(' ');
         console.log(`drills ${planId}: ${counts}; ${s.calls} calls, ${s.input}+${s.output} tokens, $${s.cost.toFixed(4)}, ${((Date.now() - started) / 1000).toFixed(0)} s`);
       })

@@ -179,31 +179,70 @@ export function drillStore(service) {
   };
 }
 
+/** A few prompts at a time through `ask` (used when no batch-aware `askMany` is given). */
+function poolAskMany(ask, parallel = 6) {
+  return async (prompts) => {
+    const out = new Array(prompts.length).fill(null);
+    let next = 0;
+    await Promise.all(Array.from({ length: Math.min(parallel, prompts.length) }, async () => {
+      while (next < prompts.length) {
+        const i = next++;
+        try { out[i] = (await ask('drills', [{ role: 'system', content: prompts[i].system }, { role: 'user', content: prompts[i].user }])).parsed; }
+        catch { out[i] = null; }
+      }
+    }));
+    return out;
+  };
+}
+
 /**
  * Builds every topic's bank for a plan (skips banks already stored) and keeps an index
  * {status: 'building'|'ready', topics: {id: {mode, count}}} at drills/<plan>/index.json.
+ * Work runs in rounds across all topics - syllabi, then questions, then top-ups - so each round can be a
+ * single Message Batches request. `askMany(prompts)` returns parsed JSON (or null) per prompt.
  */
-export async function buildPlanDrills(planId, content, { store, ask, parallel = 3, log = () => {} }) {
+export async function buildPlanDrills(planId, content, { store, ask, askMany = poolAskMany(ask), log = () => {} }) {
   const todo = drillTopics(content);
   const index = (await store.get(planId, 'index')) ?? { topics: {} };
   index.status = 'building';
   for (const { topic, mode } of todo) index.topics[topic.id] ??= { mode, count: 0 };
   await store.put(planId, 'index', index);
   const queue = todo.filter(({ topic }) => !index.topics[topic.id].count);
-  await Promise.all(Array.from({ length: Math.min(parallel, queue.length) }, async () => {
-    while (queue.length) {
-      const { topic, mode } = queue.shift();
-      try {
-        const items = await buildTopicDrills(content, topic, mode, ask);
-        if (items.length) {
-          await store.put(planId, topic.id, { topic: topic.id, mode, items });
-          index.topics[topic.id] = { mode, count: items.length };
-          await store.put(planId, 'index', index);
-        }
-        log(`${topic.id}: ${items.length}`);
-      } catch (error) { log(`${topic.id}: failed ${error.message}`); }
-    }
-  }));
+
+  // Round 1: the areas of each topic.
+  const syllabi = await askMany(queue.map(({ topic, mode }) => syllabusPrompt(content, topic, mode)));
+  const work = queue.map(({ topic, mode }, i) => {
+    let areas = arr(syllabi[i]?.areas).filter((a) => str(a?.name)).slice(0, 10)
+      .map((a) => ({ name: str(a.name, 80), focus: arr(a.focus).map((f) => str(f, 160)).filter(Boolean).slice(0, 6) }));
+    if (areas.length < 3) areas = [{ name: topic.name, focus: [] }];
+    return { topic, mode, areas, items: [] };
+  });
+
+  // Round 2: questions, a few area groups per topic.
+  const calls = Math.max(1, Math.round(90 / TARGET.perCall));
+  const jobs = work.flatMap((w) => {
+    const groups = groupAreas(w.areas, Math.min(calls, w.areas.length));
+    return groups.map((g) => ({ w, prompt: drillPrompt(content, w.topic, w.mode, g, Math.ceil(90 / groups.length)) }));
+  });
+  const replies = await askMany(jobs.map((j) => j.prompt));
+  jobs.forEach((j, i) => j.w.items.push(...checkDrillItems(replies[i], j.w.items)));
+
+  // Rounds 3-4: top up topics still under the minimum.
+  for (let round = 0; round < 2; round++) {
+    const short = work.filter((w) => w.items.length < TARGET.min);
+    if (!short.length) break;
+    const more = await askMany(short.map((w) => drillPrompt(content, w.topic, w.mode, w.areas,
+      Math.min(40, TARGET.min - w.items.length + 10), w.items.map((i) => i.prompt).slice(-80))));
+    short.forEach((w, i) => w.items.push(...checkDrillItems(more[i], w.items)));
+  }
+
+  for (const w of work) {
+    const items = w.items.slice(0, TARGET.max).map((item, i) => ({ id: `${w.topic.id}-d${i + 1}`, ...item }));
+    log(`${w.topic.id}: ${items.length}`);
+    if (!items.length) continue;
+    await store.put(planId, w.topic.id, { topic: w.topic.id, mode: w.mode, items });
+    index.topics[w.topic.id] = { mode: w.mode, count: items.length };
+  }
   index.status = 'ready';
   await store.put(planId, 'index', index);
   return index;

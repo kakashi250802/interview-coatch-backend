@@ -18,6 +18,10 @@ export const config = {
   provider: process.env.LLM_PROVIDER === 'anthropic' ? 'anthropic' : 'ckey',
   anthropicKey: process.env.ANTHROPIC_API_KEY,
   anthropicModel: process.env.ANTHROPIC_MODEL || 'claude-opus-5-5',
+  // Short interactive calls (scoring, follow-ups, description reading): the low-cost model.
+  anthropicModelFast: process.env.ANTHROPIC_MODEL_FAST || 'claude-haiku-5-5',
+  // Background work (drill banks) through the Message Batches API at half price: "1" to turn on.
+  anthropicBatch: process.env.ANTHROPIC_BATCH === '1',
   // Effort for short interactive calls (description reading, scoring, follow-ups) and for plan / drill steps.
   anthropicEffort: process.env.ANTHROPIC_EFFORT || 'low',
   anthropicEffortLong: process.env.ANTHROPIC_EFFORT_LONG || 'medium',

@@ -82,3 +82,20 @@ test('options are shuffled so right answers spread over positions, and the answe
   const spread = [0, 1, 2, 3].map((p) => out.filter((k) => k.answer === p).length);
   assert.ok(spread.every((n) => n > out.length * 0.15), JSON.stringify(spread));
 });
+
+test('buildPlanDrills runs in at most four rounds across all topics (one batch each)', async () => {
+  const files = new Map();
+  const store = { get: async (p, n) => files.get(`${p}/${n}`) ?? null, put: async (p, n, v) => { files.set(`${p}/${n}`, structuredClone(v)); return true; } };
+  let rounds = 0; let n = 0;
+  const askMany = async (prompts) => {
+    rounds++;
+    return prompts.map((p) => (p.system.includes('"areas"')
+      ? { areas: [{ name: 'A' }, { name: 'B' }, { name: 'C' }, { name: 'D' }] }
+      : { items: Array.from({ length: 20 }, () => item(`Question ${n++} about ${n * 7919} things`)) }));
+  };
+  const small = { ...content, language: 'en' };
+  const index = await buildPlanDrills('p2', small, { store, askMany });
+  assert.ok(rounds <= 4, `rounds ${rounds}`);
+  const built = Object.values(index.topics).filter((t) => t.count >= 60);
+  assert.ok(built.length >= 3);
+});

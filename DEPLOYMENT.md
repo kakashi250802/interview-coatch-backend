@@ -62,8 +62,10 @@ The API creates the private `speech` bucket itself on first use.
 
 `LLM_PROVIDER=anthropic` sends every text-model call (plans, drills, description reading, scoring, follow-ups)
 to the Claude API with `ANTHROPIC_API_KEY` (`llm.mjs`, official `@anthropic-ai/sdk`; run `npm install --omit=dev`
-in `~/interviewcoach-api` after deploying). Default model `claude-opus-5-5`, effort `low` for short calls and
-`medium` for plan / drill steps, server-side refusal fallback on. Text-to-speech stays on CKEY. `GET /health`
+in `~/interviewcoach-api` after deploying). Short calls (scoring, follow-ups, description reading) use `ANTHROPIC_MODEL_FAST` (default `claude-haiku-5-5`,
+the low-cost model, effort `low`); plan and drill steps use `ANTHROPIC_MODEL` (default `claude-opus-5-5`, effort
+`medium`, server-side refusal fallback on). `ANTHROPIC_BATCH=1` builds drill banks through the Message Batches API
+(half price; rounds of syllabi, questions and top-ups, each one batch). Text-to-speech stays on CKEY. `GET /health`
 shows the active provider. Set `LLM_PROVIDER=ckey` (or remove it) to go back.
 
 Schema changes later: copy the new file to `~/interviewcoach-supabase/migrations/`, apply it the same way
