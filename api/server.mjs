@@ -6,6 +6,7 @@ import { fluency } from './fluency.mjs';
 import { planRoutes } from './plan.mjs';
 import { extractLink, ExtractError } from './extract.mjs';
 import { speechStore, synthesize, normalize } from './speech.mjs';
+import { chat, parseJSON, aiReady, modelName, costOf } from './llm.mjs';
 
 const MAX_BODY = 40_000;
 const limits = { goal_check: 2_000, jd: 12_000, follow_up: 6_000, score: 8_000 };
@@ -51,27 +52,16 @@ async function logCall(row) {
 }
 
 async function ask(kind, input) {
-  const r = await fetch(config.llmUrl, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${config.llmKey}` },
-    signal: AbortSignal.timeout(45_000),
-    body: JSON.stringify({
-      model: config.model, temperature: kind === 'score' ? 0 : 0.3, max_tokens: 900,
-      response_format: { type: 'json_object' },
-      messages: [{ role: 'system', content: prompts[kind] }, { role: 'user', content: JSON.stringify(input) }],
-    }),
-  });
-  if (!r.ok) throw Object.assign(Error('provider_error'), { status: 502 });
-  const data = await r.json();
-  const text = data.choices?.[0]?.message?.content ?? '';
-  const parsed = JSON.parse(text.replace(/^```(json)?|```$/g, '').trim());
-  return { parsed, usage: data.usage ?? {} };
+  const reply = await chat([{ role: 'system', content: prompts[kind] }, { role: 'user', content: JSON.stringify(input) }],
+    { temperature: kind === 'score' ? 0 : 0.3, maxTokens: 900 }).catch((error) => { throw Object.assign(error, { status: 502 }); });
+  if (reply.finish !== 'stop') throw Object.assign(Error('provider_error'), { status: 502 });
+  return { parsed: parseJSON(reply.text), usage: reply.usage };
 }
 
 /** POST /v1/ai/:kind — auth → validate → quota → provider → log. */
 async function aiRoute(req, res, kind) {
   if (!prompts[kind]) return json(res, 404, { error: 'not_found' });
-  if (!config.llmKey) return json(res, 503, { error: 'ai_not_configured' });
+  if (!aiReady()) return json(res, 503, { error: 'ai_not_configured' });
   const user = await currentUser(req.headers.authorization);
   if (!user?.id) return json(res, 401, { error: 'unauthorized' });
   const input = await readBody(req);
@@ -80,11 +70,10 @@ async function aiRoute(req, res, kind) {
   if (!(await reserve(user.id))) return json(res, 429, { error: 'limit_reached' });
   try {
     const { parsed, usage } = await ask(kind, input);
-    const cost = ((usage.prompt_tokens ?? 0) * config.priceIn + (usage.completion_tokens ?? 0) * config.priceOut) / 1e6;
-    logCall({ user_id: user.id, kind, model: config.model, input_tokens: usage.prompt_tokens, output_tokens: usage.completion_tokens, cost_usd: cost, ok: true });
+    logCall({ user_id: user.id, kind, model: modelName(), input_tokens: usage.prompt_tokens, output_tokens: usage.completion_tokens, cost_usd: costOf(usage), ok: true });
     return json(res, 200, kind === 'score' ? { ...parsed, fluency: input.fluency } : parsed);
   } catch (error) {
-    logCall({ user_id: user.id, kind, model: config.model, ok: false });
+    logCall({ user_id: user.id, kind, model: modelName(), ok: false });
     return json(res, error.status ?? 502, { error: 'provider_error' });
   }
 }
@@ -159,7 +148,7 @@ async function deleteAccount(req, res) {
 export async function handler(req, res) {
   const url = new URL(req.url, 'http://local');
   try {
-    if (req.method === 'GET' && url.pathname === '/health') return json(res, 200, { ok: true, ai: Boolean(config.llmKey), speech: Boolean(config.llmKey && config.ttsModel) });
+    if (req.method === 'GET' && url.pathname === '/health') return json(res, 200, { ok: true, ai: aiReady(), provider: config.provider, speech: Boolean(config.llmKey && config.ttsModel) });
     if (req.method === 'GET' && url.pathname === '/email/code.html') {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' });
       return res.end(codeEmail);

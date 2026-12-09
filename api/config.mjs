@@ -14,6 +14,16 @@ export const config = {
   llmUrl: process.env.LLM_BASE_URL ?? 'https://api.xah.io/v1/chat/completions',
   llmKey: process.env.LLM_API_KEY,                    // CKEY key for this project
   model: process.env.LLM_MODEL ?? 'deepseek-v4.1-flash',
+  // Text model provider: "ckey" (default) or "anthropic" (Claude API, for development and testing; see llm.mjs).
+  provider: process.env.LLM_PROVIDER === 'anthropic' ? 'anthropic' : 'ckey',
+  anthropicKey: process.env.ANTHROPIC_API_KEY,
+  anthropicModel: process.env.ANTHROPIC_MODEL || 'claude-opus-5-5',
+  // Effort for short interactive calls (description reading, scoring, follow-ups) and for plan / drill steps.
+  anthropicEffort: process.env.ANTHROPIC_EFFORT || 'low',
+  anthropicEffortLong: process.env.ANTHROPIC_EFFORT_LONG || 'medium',
+  // USD per 1M tokens for the cost log (Claude Opus 5.5 list prices).
+  anthropicPriceIn: Number(process.env.ANTHROPIC_PRICE_INPUT_PER_M ?? 4),
+  anthropicPriceOut: Number(process.env.ANTHROPIC_PRICE_OUTPUT_PER_M ?? 20),
   userDailyCap: Number(process.env.MAX_AI_REQUESTS_PER_USER_DAY ?? 60),
   globalDailyCap: Number(process.env.MAX_AI_REQUESTS_PER_DAY ?? 5000),
   // USD per 1M tokens, for the cost log.

@@ -5,6 +5,7 @@
 import { prepareLines, planLines } from './speech.mjs';
 import { buildPlanDrills, drillStore } from './drills.mjs';
 import { config } from './config.mjs';
+import { chat, parseJSON, aiReady, modelName, costOf } from './llm.mjs';
 import { briefPrompt, topicsPrompt, questionsPrompt, lessonsPrompt, cheatSheetPrompt } from './plan-prompts.mjs';
 import { KINDS, checkBrief, checkTopics, checkQuestions, checkLessons, checkCheatSheet, validatePlanContent, validLanguage, guessLanguage } from './plan-schema.mjs';
 import { buildRoadmap, planDays, seedFrom, daysBetween, timeAdvice, roadmapWithAdvice } from './roadmap.mjs';
@@ -183,32 +184,22 @@ export function makeAsk({ userId, reserve, logCall, reserved = 0, fetchImpl = fe
     stats.calls++;
     let usage = {};
     try {
-      const r = await fetchImpl(config.llmUrl, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', authorization: `Bearer ${config.llmKey}` },
-        signal: AbortSignal.timeout(config.planTimeoutMs),
-        body: JSON.stringify({
-          model: config.model, temperature: 0.4, max_tokens: config.planMaxTokens,
-          response_format: { type: 'json_object' }, messages,
-        }),
-      });
-      if (!r.ok) throw new Error(`AI provider answered ${r.status}`);
-      const data = await r.json();
-      usage = data.usage ?? {};
-      const cost = ((usage.prompt_tokens ?? 0) * config.priceIn + (usage.completion_tokens ?? 0) * config.priceOut) / 1e6;
+      const reply = await chat(messages, { maxTokens: config.planMaxTokens, temperature: 0.4, timeoutMs: config.planTimeoutMs, long: true, fetchImpl });
+      usage = reply.usage ?? {};
+      const cost = costOf(usage);
       stats.input += usage.prompt_tokens ?? 0; stats.output += usage.completion_tokens ?? 0; stats.cost += cost;
-      const choice = data.choices?.[0];
       let parsed = null; let problem = null;
-      if (choice?.finish_reason === 'length') problem = 'the reply was cut off';
+      if (reply.finish === 'length') problem = 'the reply was cut off';
+      else if (reply.finish === 'refusal') problem = 'the AI declined this request';
       else {
-        try { parsed = JSON.parse(String(choice?.message?.content ?? '').replace(/^\s*```(json)?|```\s*$/g, '').trim()); }
+        try { parsed = parseJSON(reply.text); }
         catch { problem = 'the reply was not valid JSON'; }
       }
-      await logCall({ user_id: userId, kind, model: config.model, input_tokens: usage.prompt_tokens, output_tokens: usage.completion_tokens, cost_usd: cost, ok: !problem });
+      await logCall({ user_id: userId, kind, model: modelName(), input_tokens: usage.prompt_tokens, output_tokens: usage.completion_tokens, cost_usd: cost, ok: !problem });
       if (problem) throw new Error(problem);
       return { parsed, usage };
     } catch (error) {
-      if (!usage.prompt_tokens) await logCall({ user_id: userId, kind, model: config.model, ok: false });
+      if (!usage.prompt_tokens) await logCall({ user_id: userId, kind, model: modelName(), ok: false });
       throw error.name === 'TimeoutError' ? new Error('the AI took too long') : error;
     }
   };
@@ -246,7 +237,7 @@ export function planRoutes(deps) {
    * bounded by the plans-per-day limit, so the calls are logged but not taken from the person's AI quota.
    */
   function buildDrills(planId, userId, content) {
-    if (!config.llmKey) return;
+    if (!aiReady()) return;
     const started = Date.now();
     const ask = makeAsk({ userId, reserve: async () => true, logCall });
     buildPlanDrills(planId, content, { store: drills, ask })
@@ -272,7 +263,7 @@ export function planRoutes(deps) {
 
   /** POST /v1/plans */
   async function create(req, res) {
-    if (!config.llmKey) return json(res, 503, { error: 'ai_not_configured' });
+    if (!aiReady()) return json(res, 503, { error: 'ai_not_configured' });
     const user = await currentUser(req.headers.authorization);
     if (!user?.id) return json(res, 401, { error: 'unauthorized' });
     const parsed = parsePlanRequest(await readBody(req, LIMITS.body));

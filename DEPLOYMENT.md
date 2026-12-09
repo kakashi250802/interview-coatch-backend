@@ -58,6 +58,14 @@ The API creates the private `speech` bucket itself on first use.
   learner's (then language drills). Plans built with `focus: "expertise"` skip those topics altogether.
 - The app reads `GET /v1/plans/:id/drills` and `/drills/:topic`.
 
+### Claude API for development
+
+`LLM_PROVIDER=anthropic` sends every text-model call (plans, drills, description reading, scoring, follow-ups)
+to the Claude API with `ANTHROPIC_API_KEY` (`llm.mjs`, official `@anthropic-ai/sdk`; run `npm install --omit=dev`
+in `~/interviewcoach-api` after deploying). Default model `claude-opus-5-5`, effort `low` for short calls and
+`medium` for plan / drill steps, server-side refusal fallback on. Text-to-speech stays on CKEY. `GET /health`
+shows the active provider. Set `LLM_PROVIDER=ckey` (or remove it) to go back.
+
 Schema changes later: copy the new file to `~/interviewcoach-supabase/migrations/`, apply it the same way
 (`psql -v ON_ERROR_STOP=1 < file`), then `notify pgrst, 'reload schema'`. Applied: `001`–`004`.
 

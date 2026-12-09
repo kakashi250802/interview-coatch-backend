@@ -209,4 +209,4 @@ export async function buildPlanDrills(planId, content, { store, ask, parallel = 
   return index;
 }
 
-export const drillsEnabled = () => Boolean(config.llmKey);
+export const drillsEnabled = () => Boolean(config.llmKey || config.anthropicKey);
