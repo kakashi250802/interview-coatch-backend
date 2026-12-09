@@ -3556,7 +3556,7 @@
           {
             "id": "0-practice",
             "kind": "practice",
-            "title": "Practise 4 new questions",
+            "title": "Practise new questions",
             "minutes": 10,
             "required": true,
             "questions": [
@@ -3589,7 +3589,7 @@
           {
             "id": "1-practice",
             "kind": "practice",
-            "title": "Practise 3 new questions",
+            "title": "Practise new questions",
             "minutes": 8,
             "required": true,
             "questions": [
@@ -3650,7 +3650,7 @@
           {
             "id": "2-practice",
             "kind": "practice",
-            "title": "Practise 1 new question",
+            "title": "Practise a new question",
             "minutes": 3,
             "required": true,
             "questions": [
@@ -3680,7 +3680,7 @@
           {
             "id": "3-practice",
             "kind": "practice",
-            "title": "Practise 3 new questions",
+            "title": "Practise new questions",
             "minutes": 8,
             "required": true,
             "questions": [
@@ -3729,7 +3729,7 @@
           {
             "id": "4-practice",
             "kind": "practice",
-            "title": "Practise 3 new questions",
+            "title": "Practise new questions",
             "minutes": 8,
             "required": true,
             "questions": [
@@ -3788,7 +3788,7 @@
           {
             "id": "5-practice",
             "kind": "practice",
-            "title": "Practise 1 new question",
+            "title": "Practise a new question",
             "minutes": 3,
             "required": true,
             "questions": [
@@ -3818,7 +3818,7 @@
           {
             "id": "6-practice",
             "kind": "practice",
-            "title": "Practise 3 new questions",
+            "title": "Practise new questions",
             "minutes": 8,
             "required": true,
             "questions": [
@@ -3867,7 +3867,7 @@
           {
             "id": "7-practice",
             "kind": "practice",
-            "title": "Practise 3 new questions",
+            "title": "Practise new questions",
             "minutes": 8,
             "required": true,
             "questions": [
@@ -3926,7 +3926,7 @@
           {
             "id": "8-practice",
             "kind": "practice",
-            "title": "Practise 1 new question",
+            "title": "Practise a new question",
             "minutes": 3,
             "required": true,
             "questions": [
@@ -3956,7 +3956,7 @@
           {
             "id": "9-practice",
             "kind": "practice",
-            "title": "Practise 3 new questions",
+            "title": "Practise new questions",
             "minutes": 8,
             "required": true,
             "questions": [
@@ -3998,7 +3998,7 @@
           {
             "id": "10-practice",
             "kind": "practice",
-            "title": "Practise 5 new questions",
+            "title": "Practise new questions",
             "minutes": 13,
             "required": true,
             "questions": [
@@ -4050,7 +4050,7 @@
           {
             "id": "11-practice",
             "kind": "practice",
-            "title": "Practise 2 new questions",
+            "title": "Practise new questions",
             "minutes": 5,
             "required": true,
             "questions": [
@@ -4126,7 +4126,7 @@
           {
             "id": "13-practice",
             "kind": "practice",
-            "title": "Practise 3 new questions",
+            "title": "Practise new questions",
             "minutes": 8,
             "required": true,
             "questions": [

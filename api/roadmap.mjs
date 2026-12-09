@@ -203,7 +203,7 @@ export function buildRoadmap({ today, interviewDate = null, minutesPerDay = 15, 
         const ids = pool.slice(0, q).map((x) => x.id);
         ids.forEach((id) => { practisedSet.add(id); practised.push(id); });
         intro.questions.push(...ids);
-        add({ kind: 'practice', title: q === 1 ? 'Practise 1 new question' : `Practise ${q} new questions`, minutes: practiceMinutes(q), required: true, questions: ids });
+        add({ kind: 'practice', title: q === 1 ? 'Practise a new question' : 'Practise new questions', minutes: practiceMinutes(q), required: true, questions: ids });
       }
       if (r > 0 && due.length) {
         const chosen = due.slice(0, Math.round(r / MIN.review));
