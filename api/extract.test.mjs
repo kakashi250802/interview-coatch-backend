@@ -128,3 +128,13 @@ test('jobPostingText reads schema.org JobPosting data', async () => {
   assert.match(text, /- Analyze business requirements/);
   assert.equal(jobPostingText('<html><body>No data</body></html>'), null);
 });
+
+test('googleExport turns Docs / Sheets / Slides links into text exports', async () => {
+  const { googleExport } = await import('./extract.mjs');
+  const g = (u) => googleExport(new URL(u)).toString();
+  assert.equal(g('https://docs.google.com/document/d/abc_123/edit?usp=sharing'), 'https://docs.google.com/document/d/abc_123/export?format=txt');
+  assert.equal(g('https://docs.google.com/spreadsheets/d/xyz/edit#gid=0'), 'https://docs.google.com/spreadsheets/d/xyz/export?format=csv');
+  assert.equal(g('https://docs.google.com/presentation/d/p1/edit'), 'https://docs.google.com/presentation/d/p1/export/txt');
+  assert.equal(g('https://docs.google.com/document/d/e/2PACX/pub'), 'https://docs.google.com/document/d/e/2PACX/pub');
+  assert.equal(g('https://example.com/a'), 'https://example.com/a');
+});

@@ -11,6 +11,7 @@ import zlib from 'node:zlib';
 
 export const EXTRACT = { maxRedirects: 3, timeoutMs: 10_000, maxBytes: 2 * 1024 * 1024, maxChars: 20_000 };
 const PORTS = new Set(['', '80', '443', '8080', '8443']);
+// Google export links redirect to googleusercontent.com hosts; those are public and checked like any other.
 
 export class ExtractError extends Error {
   constructor(code, status) { super(code); this.code = code; this.status = status; }
@@ -124,8 +125,18 @@ function decode(buffer, contentType) {
 }
 
 /** Fetches a public page and returns { text, title, url }. Throws ExtractError. */
+/** Google Docs / Sheets / Slides links → their plain-text export (the editor page draws text on a canvas). */
+export function googleExport(url) {
+  if (url.hostname !== 'docs.google.com' || url.pathname.includes('/d/e/')) return url;
+  const m = url.pathname.match(/^\/(document|spreadsheets|presentation)\/d\/([\w-]+)/);
+  if (!m) return url;
+  const [, kind, id] = m;
+  const path = kind === 'document' ? `document/d/${id}/export?format=txt` : kind === 'spreadsheets' ? `spreadsheets/d/${id}/export?format=csv` : `presentation/d/${id}/export/txt`;
+  return new URL(`https://docs.google.com/${path}`);
+}
+
 export async function extractLink(raw, { timeoutMs = EXTRACT.timeoutMs, fetchOnce = request } = {}) {
-  let url = checkUrl(raw);
+  let url = googleExport(checkUrl(raw));
   const signal = AbortSignal.timeout(timeoutMs);
   try {
     for (let hop = 0; ; hop++) {
@@ -139,7 +150,7 @@ export async function extractLink(raw, { timeoutMs = EXTRACT.timeoutMs, fetchOnc
       if (res.statusCode < 200 || res.statusCode >= 300) { res.resume(); throw new ExtractError('fetch_failed', 502); }
       const type = String(res.headers['content-type'] ?? '').toLowerCase();
       const html = /^(text\/html|application\/xhtml\+xml)/.test(type);
-      if (!html && !type.startsWith('text/plain')) { res.destroy(); throw new ExtractError('unsupported_type', 415); }
+      if (!html && !type.startsWith('text/plain') && !type.startsWith('text/csv')) { res.destroy(); throw new ExtractError('unsupported_type', 415); }
       const body = decode(await readCapped(res, EXTRACT.maxBytes), type);
       const title = html ? htmlToText(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(body)?.[1] ?? '').slice(0, 200) : '';
       // Job boards embed the posting as schema.org JobPosting data: cleaner than the page text when present.
