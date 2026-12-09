@@ -4,6 +4,7 @@
 // number of finished steps (0–5) so the app can show progress.
 import { prepareLines, planLines } from './speech.mjs';
 import { buildPlanDrills, drillStore } from './drills.mjs';
+import { buildPlanReadings, buildReading, parseWeak, buildDeepDive } from './review.mjs';
 import { config } from './config.mjs';
 import { chat, chatMany, parseJSON, aiReady, modelName, costOf } from './llm.mjs';
 import { briefPrompt, topicsPrompt, questionsPrompt, lessonsPrompt, cheatSheetPrompt } from './plan-prompts.mjs';
@@ -176,7 +177,8 @@ export function assemblePlan({ input, brief, topics, questions, lessons, cheatSh
  * The real `ask` for one plan: reserves AI quota per call (the first call may be reserved already), calls the
  * OpenAI-compatible endpoint with the plan token/time limits, logs tokens and cost in ai_calls.
  */
-export function makeAsk({ userId, reserve, logCall, reserved = 0, fetchImpl = fetch, stats = { calls: 0, input: 0, output: 0, cost: 0 } }) {
+export function makeAsk({ userId, reserve, logCall, reserved = 0, fetchImpl = fetch, stats = { calls: 0, input: 0, output: 0, cost: 0 },
+                         maxTokens = config.planMaxTokens, timeoutMs = config.planTimeoutMs, model }) {
   let free = reserved;
   const ask = async (kind, messages) => {
     if (free > 0) free--;
@@ -184,9 +186,10 @@ export function makeAsk({ userId, reserve, logCall, reserved = 0, fetchImpl = fe
     stats.calls++;
     let usage = {};
     try {
-      const reply = await chat(messages, { maxTokens: config.planMaxTokens, temperature: 0.4, timeoutMs: config.planTimeoutMs, long: true, fetchImpl });
+      const reply = await chat(messages, { maxTokens, temperature: 0.4, timeoutMs, long: true, model, fetchImpl });
       usage = reply.usage ?? {};
-      const cost = costOf(usage, { model: modelName(true) });
+      const used = reply.model ?? model ?? modelName(true);
+      const cost = costOf(usage, { model: used });
       stats.input += usage.prompt_tokens ?? 0; stats.output += usage.completion_tokens ?? 0; stats.cost += cost;
       let parsed = null; let problem = null;
       if (reply.finish === 'length') problem = 'the reply was cut off';
@@ -195,11 +198,11 @@ export function makeAsk({ userId, reserve, logCall, reserved = 0, fetchImpl = fe
         try { parsed = parseJSON(reply.text); }
         catch { problem = 'the reply was not valid JSON'; }
       }
-      await logCall({ user_id: userId, kind, model: modelName(true), input_tokens: usage.prompt_tokens, output_tokens: usage.completion_tokens, cost_usd: cost, ok: !problem });
+      await logCall({ user_id: userId, kind, model: used, input_tokens: usage.prompt_tokens, output_tokens: usage.completion_tokens, cost_usd: cost, ok: !problem });
       if (problem) throw new Error(problem);
       return { parsed, usage };
     } catch (error) {
-      if (!usage.prompt_tokens) await logCall({ user_id: userId, kind, model: modelName(true), ok: false });
+      if (!usage.prompt_tokens) await logCall({ user_id: userId, kind, model: model ?? modelName(true), ok: false });
       throw error.name === 'TimeoutError' ? new Error('the AI took too long') : error;
     }
   };
@@ -269,6 +272,10 @@ export function planRoutes(deps) {
         const s = askMany.stats;
         const counts = Object.entries(index.topics).map(([id, t]) => `${id}=${t.count}`).join(' ');
         console.log(`drills ${planId}: ${counts}; ${s.calls} calls, ${s.input}+${s.output} tokens, $${s.cost.toFixed(4)}, ${((Date.now() - started) / 1000).toFixed(0)} s`);
+        // Then the 10–15 minute readings, which follow the banks' areas.
+        const readMany = makeAskMany({ userId, logCall });
+        return buildPlanReadings(planId, content, { store: drills, askMany: readMany, log: (m) => console.log('readings', planId, m) })
+          .then((made) => console.log(`readings ${planId}: ${made} made, $${readMany.stats.cost.toFixed(4)}`));
       })
       .catch((error) => console.error('drills', planId, error.message));
   }
@@ -283,6 +290,57 @@ export function planRoutes(deps) {
     const value = await drills.get(id, topic ?? 'index');
     if (!value) return json(res, topic ? 404 : 200, topic ? { error: 'not_ready' } : { status: 'none', topics: {} });
     return json(res, 200, value);
+  }
+
+  /** The signed-in person's plan content, or null (answers 401 / 404 itself). */
+  async function ownPlan(req, res, id) {
+    const user = await currentUser(req.headers.authorization);
+    if (!user?.id) { json(res, 401, { error: 'unauthorized' }); return null; }
+    if (!UUID.test(id)) { json(res, 404, { error: 'not_found' }); return null; }
+    const [row] = await rest(`/rest/v1/plans?select=id,content&id=eq.${id}&user_id=eq.${user.id}&status=eq.ready`);
+    if (!row?.content) { json(res, 404, { error: 'not_found' }); return null; }
+    return { user, content: row.content };
+  }
+
+  const readingsBuilding = new Map();
+  /** GET /v1/plans/:id/reading/:topic — the topic's reading; 202 {status:'building'} while it is being written. */
+  async function getReading(req, res, id, topic) {
+    if (!/^[a-z0-9-]{1,60}$/.test(topic)) return json(res, 404, { error: 'not_found' });
+    const own = await ownPlan(req, res, id);
+    if (!own) return;
+    const stored = await drills.get(id, `reading-${topic}`);
+    if (stored) return json(res, 200, stored);
+    const key = `${id}/${topic}`;
+    if (readingsBuilding.has(key)) return json(res, 202, { status: 'building' });
+    if (!aiReady()) return json(res, 503, { error: 'ai_not_configured' });
+    const ask = makeAsk({ userId: own.user.id, reserve, logCall, maxTokens: 12_000, timeoutMs: 240_000 });
+    const job = buildReading(id, own.content, topic, { store: drills, ask })
+      .then((r) => { if (!r) console.error('reading', key, 'no valid reading'); })
+      .catch((error) => console.error('reading', key, error.message))
+      .finally(() => setTimeout(() => readingsBuilding.delete(key), 30_000));   // failures: retry after a pause
+    readingsBuilding.set(key, job);
+    return json(res, 202, { status: 'building' });
+  }
+
+  /** POST /v1/plans/:id/deepdive {weak:[…], day} — about 30 questions on today's weak points. */
+  async function deepDive(req, res, id) {
+    if (!aiReady()) return json(res, 503, { error: 'ai_not_configured' });
+    const own = await ownPlan(req, res, id);
+    if (!own) return;
+    const body = await readBody(req, 60_000);
+    const weak = parseWeak(body, own.content);
+    if (!weak.length) return json(res, 400, { error: 'bad_request' });
+    const day = /^\d{4}-\d{2}-\d{2}$/.test(body?.day ?? '') ? body.day : new Date().toISOString().slice(0, 10);
+    const ask = makeAsk({ userId: own.user.id, reserve, logCall, timeoutMs: 150_000, model: config.provider === 'anthropic' ? config.anthropicModelDeep : undefined });
+    try {
+      const result = await buildDeepDive(own.content, weak, { ask, day });
+      if (!result) return json(res, 502, { error: 'provider_error' });
+      console.log(`deepdive ${id}: ${weak.length} weak -> ${result.items.length} items; $${ask.stats.cost.toFixed(4)}`);
+      return json(res, 200, result);
+    } catch (error) {
+      if (error instanceof PlanError) return json(res, 429, { error: 'limit_reached' });
+      throw error;
+    }
   }
 
   /** POST /v1/plans */
@@ -383,6 +441,6 @@ export function planRoutes(deps) {
     return json(res, 200, { id, status: 'ready', step: 5, error: null, content });
   }
 
-  return { create, get, reschedule, interrupted, getDrills, buildDrills };
+  return { create, get, reschedule, interrupted, getDrills, buildDrills, getReading, deepDive };
 }
 

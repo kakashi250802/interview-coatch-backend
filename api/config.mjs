@@ -20,6 +20,8 @@ export const config = {
   anthropicModel: process.env.ANTHROPIC_MODEL || 'claude-opus-5-5',
   // Short interactive calls (scoring, follow-ups, description reading): the low-cost model.
   anthropicModelFast: process.env.ANTHROPIC_MODEL_FAST || 'claude-haiku-5-5',
+  // Deep-dive questions (built while the learner waits, once a day): good quality at a lower price than the plan model.
+  anthropicModelDeep: process.env.ANTHROPIC_MODEL_DEEP || 'claude-sonnet-5-5',
   // Background work (drill banks) through the Message Batches API at half price: "1" to turn on.
   anthropicBatch: process.env.ANTHROPIC_BATCH === '1',
   // Effort for short interactive calls (description reading, scoring, follow-ups) and for plan / drill steps.

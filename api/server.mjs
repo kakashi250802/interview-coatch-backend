@@ -205,6 +205,10 @@ export async function handler(req, res) {
     if (req.method === 'GET' && plan) return await plans.get(req, res, plan[1]);
     const drill = url.pathname.match(/^\/v1\/plans\/([^/]+)\/drills(?:\/([^/]+))?$/);
     if (req.method === 'GET' && drill) return await plans.getDrills(req, res, drill[1], drill[2]);
+    const reading = url.pathname.match(/^\/v1\/plans\/([^/]+)\/reading\/([^/]+)$/);
+    if (req.method === 'GET' && reading) return await plans.getReading(req, res, reading[1], reading[2]);
+    const deep = url.pathname.match(/^\/v1\/plans\/([^/]+)\/deepdive$/);
+    if (req.method === 'POST' && deep) return await plans.deepDive(req, res, deep[1]);
     const resched = url.pathname.match(/^\/v1\/plans\/([^/]+)\/reschedule$/);
     if (req.method === 'POST' && resched) return await plans.reschedule(req, res, resched[1]);
     if (req.method === 'POST' && url.pathname === '/v1/extract-link') return await extractRoute(req, res);

@@ -65,7 +65,7 @@ to the Claude API with `ANTHROPIC_API_KEY` (`llm.mjs`, official `@anthropic-ai/s
 in `~/interviewcoach-api` after deploying). Short calls (scoring, follow-ups, description reading) use `ANTHROPIC_MODEL_FAST` (default `claude-haiku-5-5`,
 the low-cost model, effort `low`); plan and drill steps use `ANTHROPIC_MODEL` (default `claude-opus-5-5`, effort
 `medium`, server-side refusal fallback on). `ANTHROPIC_BATCH=1` builds drill banks through the Message Batches API
-(half price; rounds of syllabi, questions and top-ups, each one batch). Text-to-speech stays on CKEY. `GET /health`
+(half price; rounds of syllabi, questions and top-ups, each one batch), then the 10–15 minute topic readings in one more batch. Deep-dive questions on a learner's weak points (`POST /v1/plans/:id/deepdive`, built while they wait) use `ANTHROPIC_MODEL_DEEP` (default `claude-sonnet-5-5`, about $0.11 for 30 questions). Text-to-speech stays on CKEY. `GET /health`
 shows the active provider. Set `LLM_PROVIDER=ckey` (or remove it) to go back.
 
 Schema changes later: copy the new file to `~/interviewcoach-supabase/migrations/`, apply it the same way

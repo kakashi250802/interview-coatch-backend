@@ -41,9 +41,10 @@ export function costOf(usage, { model = modelName(), batch = false } = {}) {
  * messages: [{role: 'system'|'user'|'assistant', content: string}] (OpenAI shape; system messages are joined).
  * long: plan / drill steps (bigger model, bigger replies, more thinking, longer timeout).
  */
-export async function chat(messages, { maxTokens = 900, temperature = 0.3, timeoutMs = 45_000, long = false, fetchImpl = fetch } = {}) {
+/** `model` (Claude only) overrides the model `long` picks. */
+export async function chat(messages, { maxTokens = 900, temperature = 0.3, timeoutMs = 45_000, long = false, model, fetchImpl = fetch } = {}) {
   return claudeOn()
-    ? claudeChat(messages, { long, timeoutMs })
+    ? claudeChat(messages, { long, timeoutMs, model })
     : ckeyChat(messages, { maxTokens, temperature, timeoutMs, fetchImpl });
 }
 
@@ -66,12 +67,12 @@ async function ckeyChat(messages, { maxTokens, temperature, timeoutMs, fetchImpl
 }
 
 /** Messages API parameters for one call (shared by streaming calls and batch requests). */
-function claudeParams(messages, long) {
+function claudeParams(messages, long, model) {
   const system = messages.filter((m) => m.role === 'system').map((m) => m.content).join('\n\n');
   const turns = messages.filter((m) => m.role !== 'system').map((m) => ({ role: m.role, content: m.content }));
   // Thinking is always on for these models; effort sets how much. Thinking tokens count toward max_tokens.
   return {
-    model: modelName(long),
+    model: model ?? modelName(long),
     max_tokens: long ? 64_000 : 16_000,
     system,
     messages: turns,
@@ -95,8 +96,8 @@ function apiError(error) {
   return error;
 }
 
-async function claudeChat(messages, { long, timeoutMs }) {
-  const params = claudeParams(messages, long);
+async function claudeChat(messages, { long, timeoutMs, model }) {
+  const params = claudeParams(messages, long, model);
   // Stream so large replies don't hit HTTP timeouts. On a safety decline the API re-runs on a fallback model.
   const request = hasFallback(params.model)
     ? client().beta.messages.stream({ ...params, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' },
