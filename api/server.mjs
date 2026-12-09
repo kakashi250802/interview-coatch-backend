@@ -8,6 +8,8 @@ import { extractLink, ExtractError } from './extract.mjs';
 import { speechStore, synthesize, normalize } from './speech.mjs';
 import { chat, parseJSON, aiReady, modelName, costOf } from './llm.mjs';
 import { sttReady, parseTranscribe, transcribe } from './stt.mjs';
+import { validLanguage, guessLanguage } from './plan-schema.mjs';
+import { languageName } from './plan-prompts.mjs';
 
 const MAX_BODY = 40_000;
 const limits = { goal_check: 2_000, jd: 12_000, follow_up: 6_000, score: 40_000 };
@@ -72,6 +74,11 @@ async function aiRoute(req, res, kind) {
     const fillers = Math.round(Number(input.fillers));
     if (Number.isFinite(fillers) && fillers > input.fluency.fillers) input.fluency.fillers = Math.min(fillers, 200);
     delete input.words; delete input.fillers;
+    // Name both languages so the model can't mix them up (the rewrite must be in the interview language).
+    const answer = validLanguage(input.answerLanguage) ? input.answerLanguage : guessLanguage(`${input.question ?? ''} ${input.transcript ?? ''}`);
+    const feedback = validLanguage(input.feedbackLanguage) ? input.feedbackLanguage : 'en';
+    input.answerLanguage = languageName(answer);
+    input.feedbackLanguage = languageName(feedback);
   }
   if (!(await reserve(user.id))) return json(res, 429, { error: 'limit_reached' });
   try {

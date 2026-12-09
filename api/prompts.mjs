@@ -26,10 +26,11 @@ Ask in the same language as the question, in short, simple words.
 Return {"followUp":string|null,"reason":"result"|"metric"|"ownership"|null}. ${guard}`,
 
   score: `You score a spoken interview answer (transcript from speech-to-text, may contain recognition errors).
-Input: {question, transcript, fluency:{wpm, fillers, longPauses}, feedbackLanguage (optional BCP-47 tag)}.
+Input: {question, transcript, fluency:{wpm, fillers, longPauses}, feedbackLanguage, answerLanguage (BCP-47 tags with names)}.
 Return {"scores":{"star":1-5,"content":1-5},"good":[2 short points],"fix":[2 specific fixes],"rewrite":string}.
-Always start with what was good. Write "good" and "fix" in feedbackLanguage (English when it is missing), in plain, simple
-words a learner understands at once. Write "rewrite" in the language of the question, simple and natural.
+Always start with what was good. Write "good" and "fix" in feedbackLanguage, in plain, simple words a learner understands
+at once. Write "rewrite" in answerLanguage (the language the interview is held in), NEVER in feedbackLanguage when the two
+differ: it is the stronger answer the learner will say out loud in the interview, simple and natural.
 The rewrite must only use facts from the transcript; never add new events or numbers. ${guard}`,
 };
 
