@@ -91,7 +91,8 @@ function request(url, signal) {
     const lib = url.protocol === 'https:' ? https : http;
     const req = lib.request(url, {
       method: 'GET', lookup: safeLookup, signal, autoSelectFamily: false,
-      headers: { 'user-agent': 'Mozilla/5.0 (compatible; InterviewCoachBot/1.0)', accept: 'text/html,text/plain;q=0.9', 'accept-encoding': 'gzip, deflate, br' },
+      headers: { 'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15',
+        accept: 'text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.8', 'accept-language': 'vi-VN,vi;q=0.9,en;q=0.8', 'accept-encoding': 'gzip, deflate, br' },
     }, resolve);
     req.on('error', reject);
     req.end();
@@ -141,7 +142,8 @@ export async function extractLink(raw, { timeoutMs = EXTRACT.timeoutMs, fetchOnc
       if (!html && !type.startsWith('text/plain')) { res.destroy(); throw new ExtractError('unsupported_type', 415); }
       const body = decode(await readCapped(res, EXTRACT.maxBytes), type);
       const title = html ? htmlToText(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(body)?.[1] ?? '').slice(0, 200) : '';
-      const text = (html ? htmlToText(body) : tidy(body)).slice(0, EXTRACT.maxChars);
+      // Job boards embed the posting as schema.org JobPosting data: cleaner than the page text when present.
+      const text = ((html && jobPostingText(body)) || (html ? htmlToText(body) : tidy(body))).slice(0, EXTRACT.maxChars);
       if (text.length < 40) throw new ExtractError('no_text', 422);
       return { text, title, url: url.toString() };
     }
@@ -180,4 +182,37 @@ export function htmlToText(html) {
     .replace(/<\/?(td|th)\b[^>]*>/gi, ' ')
     .replace(/<[^>]*>/g, ' ');
   return tidy(decodeEntities(s)).replace(/^- *$/gm, '').replace(/\n{3,}/g, '\n\n');
+}
+
+// schema.org JobPosting ----------------------------------------------------------------------------------------
+/** The JobPosting in a page's JSON-LD as readable text (title, company, place, salary, description…), or null. */
+export function jobPostingText(html) {
+  const blocks = [...String(html).matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
+  const find = (x) => {
+    if (Array.isArray(x)) { for (const y of x) { const f = find(y); if (f) return f; } return null; }
+    if (!x || typeof x !== 'object') return null;
+    if (x['@graph']) return find(x['@graph']);
+    const t = x['@type'];
+    return t === 'JobPosting' || (Array.isArray(t) && t.includes('JobPosting')) ? x : null;
+  };
+  const str = (v) => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : Array.isArray(v) ? v.map(str).filter(Boolean).join(', ')
+    : v && typeof v === 'object' ? str(v.name ?? v.value) : '');
+  for (const block of blocks) {
+    let job;
+    try { job = find(JSON.parse(block.trim())); } catch { continue; }
+    if (!job) continue;
+    const loc = (Array.isArray(job.jobLocation) ? job.jobLocation[0] : job.jobLocation)?.address;
+    const salary = job.baseSalary?.value;
+    const lines = [
+      str(job.title), str(job.hiringOrganization),
+      loc && typeof loc === 'object' ? [loc.addressLocality, loc.addressRegion, loc.addressCountry].map(str).filter(Boolean).join(', ') : str(loc),
+      str(job.employmentType),
+      salary && typeof salary === 'object' ? [[salary.minValue, salary.maxValue].filter((v) => v != null).join('–'), str(job.baseSalary.currency), str(salary.unitText)].filter(Boolean).join(' ') : '',
+      ...['description', 'responsibilities', 'qualifications', 'skills', 'experienceRequirements', 'educationRequirements', 'jobBenefits']
+        .map((k) => str(job[k])).filter(Boolean).map((v) => (/[<&]/.test(v) ? htmlToText(decodeEntities(v)) : v)),
+    ].filter(Boolean).map((line) => decodeEntities(line).trim());
+    const text = lines.join('\n\n');
+    if (text.length >= 200) return text;
+  }
+  return null;
 }

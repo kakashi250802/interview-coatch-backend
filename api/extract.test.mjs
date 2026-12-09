@@ -114,3 +114,17 @@ test('htmlToText strips scripts, styles, nav and tags and keeps structure', () =
   assert.equal(text, 'Customer Success Manager\n\nWe are hiring & growing.\nRemote OK\n\n- 3 years\' experience\n- SaaS – B2B');
   assert.equal(decodeEntities('&lt;b&gt; &unknown; &#128512;'), '<b> &unknown; 😀');
 });
+
+test('jobPostingText reads schema.org JobPosting data', async () => {
+  const { jobPostingText } = await import('./extract.mjs');
+  const desc = '<h2>Mô tả công việc</h2><ul><li>Analyze business requirements and design SAP FI solutions.</li><li>Support month-end closing and VAT reports for the finance team.</li></ul><p>Yêu cầu: 3 năm kinh nghiệm SAP FI, tiếng Anh tốt.</p>';
+  const html = `<html><head><script type="application/ld+json">{"@context":"https://schema.org","@type":"JobPosting","title":"SAP FI Consultant",
+    "hiringOrganization":{"@type":"Organization","name":"LG CNS Việt Nam"},"jobLocation":{"address":{"addressLocality":"Hà Nội","addressCountry":"VN"}},
+    "description":${JSON.stringify(desc)}}</script></head><body>menu menu</body></html>`;
+  const text = jobPostingText(html);
+  assert.match(text, /SAP FI Consultant/);
+  assert.match(text, /LG CNS Việt Nam/);
+  assert.match(text, /Hà Nội, VN/);
+  assert.match(text, /- Analyze business requirements/);
+  assert.equal(jobPostingText('<html><body>No data</body></html>'), null);
+});
