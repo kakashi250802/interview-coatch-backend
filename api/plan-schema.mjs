@@ -208,6 +208,34 @@ export function checkQuestions(list, language, topicIds, { min = 1, firstId = 1,
   return { value, errors: errors.slice(0, 30) };
 }
 
+/** One diagram the app draws (flow / compare / bars / formula), or null when it is not well formed. */
+export function checkVisual(v) {
+  if (!v || typeof v !== 'object') return null;
+  const title = str(v.title, 120);
+  switch (v.type) {
+    case 'flow': {
+      const steps = arr(v.steps).map((x) => ({ label: str(x?.label, 60), detail: str(x?.detail, 200) })).filter((x) => x.label).slice(0, 6);
+      return steps.length >= 3 ? { type: 'flow', title, steps, loop: v.loop === true } : null;
+    }
+    case 'compare': {
+      const columns = arr(v.columns).map((c) => str(c, 40)).filter(Boolean).slice(0, 2);
+      const rows = arr(v.rows).map((r) => ({ label: str(r?.label, 60), values: arr(r?.values).map((x) => str(x, 140)).slice(0, 2) }))
+        .filter((r) => r.label && r.values.length === 2).slice(0, 6);
+      return columns.length === 2 && rows.length >= 2 ? { type: 'compare', title, columns, rows } : null;
+    }
+    case 'bars': {
+      const items = arr(v.items).map((x) => ({ label: str(x?.label, 40), value: Number(x?.value) }))
+        .filter((x) => x.label && Number.isFinite(x.value)).slice(0, 7);
+      return items.length >= 2 ? { type: 'bars', title, unit: str(v.unit, 20), items, note: str(v.note, 200) } : null;
+    }
+    case 'formula': {
+      const expression = str(v.expression, 200);
+      return expression ? { type: 'formula', title, expression, example: str(v.example, 400) } : null;
+    }
+    default: return null;
+  }
+}
+
 // ④ Lessons + cheat sheet ---------------------------------------------------------------------------
 export function checkLessons(list, language, topicIds) {
   const c = ctx(language); const errors = []; const value = [];
@@ -252,6 +280,7 @@ export function checkLessons(list, language, topicIds) {
       ...(avoid.length ? { avoid } : {}),
       ...(spot ? { spot } : {}),
       ...(recapLines.length ? { recap: { lines: recapLines, memory: str(l.recap?.memory, 300) } } : {}),
+      ...(checkVisual(l.visual) ? { visual: checkVisual(l.visual) } : {}),
       phrases: arr(l.phrases).filter((p) => p && str(p.en)).slice(0, 6).map((p) => ({ en: str(p.en, 200), translation: c.tr(p.translation, 300) })),
       mistakes: items(l.mistakes, c, `lessons[${i}].mistakes`, e, { min: 1, max: 3 }),
       example: { question: str(l.example?.question, 300), answer, ...(parts.length >= 2 ? { parts } : {}) },

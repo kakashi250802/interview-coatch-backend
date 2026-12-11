@@ -7,7 +7,7 @@
 //   the server: the app keeps them for the day.
 import { header, guard, languageName } from './plan-prompts.mjs';
 import { checkDrillItems, drillTopics } from './drills.mjs';
-import { similar } from './plan-schema.mjs';
+import { similar, checkVisual } from './plan-schema.mjs';
 
 export const READING = { minWords: 1600, maxWords: 2400, wordsPerMinute: 200 };
 export const DEEP = { count: 30, maxWeak: 12, calls: 3 };
@@ -43,7 +43,15 @@ It teaches ${what}.
   common misconception and correct it. No filler, no motivational talk, no generic interview tips.
 - Be correct. Where an answer depends on country, version or company policy, say so. Do not invent facts about the organization.
 - Cover these areas (the learner's quiz is built from them): ${areas.length ? areas.join('; ') : 'choose the 5–7 most important ones'}.
-Return {"title":string,"intro":string,"sections":[{"heading":string,"body":string,"example":string}],"takeaways":[string],"terms":[{"term":string,"meaning":string}]}
+Return {"title":string,"intro":string,"sections":[{"heading":string,"body":string,"example":string,"visual":Visual|null}],"takeaways":[string],"terms":[{"term":string,"meaning":string}]}
+Visual = one of
+ {"type":"flow","title":string,"steps":[{"label":string,"detail":string}],"loop":bool}     a process, decision path or cycle (3-6 steps)
+ {"type":"compare","title":string,"columns":[string,string],"rows":[{"label":string,"values":[string,string]}]}   two things side by side (3-6 rows)
+ {"type":"bars","title":string,"unit":string,"items":[{"label":string,"value":number}],"note":string}   numbers to compare (3-7 bars)
+ {"type":"formula","title":string,"expression":string,"example":string}   a formula and a worked calculation
+- visual: give 3-5 sections a visual that makes the point easier to see and remember (the steps of a process, two options side by
+  side, how numbers compare, a formula with a worked calculation); null for the rest. Short labels in ${learner} (professional
+  terms in ${interview}). Numbers in bars are realistic examples; say so in note (e.g. "Example figures").
 - intro: 2–3 sentences on why this matters in this interview. sections: 5–8; body: 150–350 words, paragraphs separated by a blank
   line, lists as lines starting with "- "; example: a worked example, mini case or model sentence (may be "").
 - takeaways: 5–8 one-sentence points to remember. terms: 6–12 key terms with a one-line meaning in ${learner}.
@@ -57,7 +65,10 @@ const words = (s) => (s.match(/[\p{L}\p{N}]+/gu)?.length ?? 0) || Math.ceil(s.le
 /** A valid reading or null, with its minutes worked out from the length. */
 export function checkReading(raw, topicId) {
   if (!raw || typeof raw !== 'object') return null;
-  const sections = arr(raw.sections).map((s) => ({ heading: str(s?.heading, 160), body: str(s?.body, 6000), example: str(s?.example, 2000) }))
+  const sections = arr(raw.sections).map((s) => {
+    const visual = checkVisual(s?.visual);
+    return { heading: str(s?.heading, 160), body: str(s?.body, 6000), example: str(s?.example, 2000), ...(visual ? { visual } : {}) };
+  })
     .filter((s) => s.heading && s.body.length > 80).slice(0, 10);
   if (sections.length < 3) return null;
   const reading = {

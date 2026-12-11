@@ -144,8 +144,14 @@ Return
  "example":{"question":string,"answer":string,"parts":[{"point":int,"text":string}]},
  "spot":{"sentences":[string],"wrong":int,"fix":string,"why":string},
  "recap":{"lines":[Item],"memory":string},
+ "visual":Visual,
  "quiz":[{"prompt":string,"options":[string],"answer":int,"right":string,"wrong":string}]}]}
-where Item = {"text":string,"translation":string}.
+where Item = {"text":string,"translation":string} and
+Visual = one of
+ {"type":"flow","title":string,"steps":[{"label":string,"detail":string}],"loop":bool}     a process, decision path or cycle (3-6 steps)
+ {"type":"compare","title":string,"columns":[string,string],"rows":[{"label":string,"values":[string,string]}]}   two things side by side (3-6 rows)
+ {"type":"bars","title":string,"unit":string,"items":[{"label":string,"value":number}],"note":string}   numbers to compare (3-7 bars)
+ {"type":"formula","title":string,"expression":string,"example":string}   a formula and a worked calculation
 - title: a practical lesson title, e.g. "Tell your leadership story".
 - hook: one or two sentences on what the interviewer is really listening for in this topic.
 - points: 4–5 key ideas, in the order you would use them in an answer.
@@ -166,6 +172,9 @@ where Item = {"text":string,"translation":string}.
 - recap: lines are exactly 3 very short lines (max 10 words) to remember the lesson by;
   memory is a short memory hook (an acronym, a rhyme or an image), in the interview language, with a few words of
   explanation in ${learner} if the learner speaks another language.
+- visual: ONE diagram that makes this lesson easy to remember: usually a flow of how a strong answer moves (the key ideas in
+  order), or a compare of a weak vs a strong answer, or bars / a formula when the topic is about numbers. Short labels in the
+  interview language.
 - quiz: 3 checks of understanding (best phrase, best structure, what the interviewer listens for), 3–4 options in the
   interview language, answer = index of the right option (vary it).
   right / wrong are one simple sentence each in ${learner}: why it is right, and a hint that does not give the answer away.
