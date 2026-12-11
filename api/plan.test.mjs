@@ -45,9 +45,9 @@ test('the pipeline builds a valid plan from a fake LLM, reporting steps 1–5', 
   const kinds = calls.map((c) => c.kind);
   assert.equal(kinds.filter((k) => k === 'plan_brief').length, 1);
   assert.equal(kinds.filter((k) => k === 'plan_questions').length, 5);     // 10 topics → 5 batches of 2
-  assert.equal(kinds.filter((k) => k === 'plan_lessons').length, 3);       // ≤ 4 topics per batch
+  assert.equal(kinds.filter((k) => k === 'plan_lessons').length, 5);       // ≤ 2 topics per batch
   assert.equal(kinds.filter((k) => k === 'plan_cheatsheet').length, 1);
-  assert.equal(calls.length, 11);
+  assert.equal(calls.length, 13);
 });
 
 test('invalid JSON is repaired once with the problems listed', async () => {

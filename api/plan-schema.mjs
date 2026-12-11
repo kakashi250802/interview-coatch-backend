@@ -227,17 +227,41 @@ export function checkLessons(list, language, topicIds) {
       return item;
     });
     if (quiz.length < 2) e.push(`lessons[${i}].quiz: needs 2–3 items`);
+    const points = items(l.points, c, `lessons[${i}].points`, e, { min: 2, max: 5 });
+    arr(l.points).filter((it) => it && str(it.text)).slice(0, 5).forEach((it, j) => {
+      if (!points[j]) return;
+      points[j].title = str(it.title, 80);
+      points[j].titleTranslation = c.tr(it.titleTranslation, 120);
+      const weak = str(it.better?.weak, 300); const good = str(it.better?.good, 300);
+      if (weak && good && weak !== good) points[j].better = { weak, good, why: str(it.better?.why, 300) };
+    });
+    const avoid = arr(l.avoid).filter((a) => a && str(a.say) && str(a.instead)).slice(0, 6)
+      .map((a) => ({ say: str(a.say, 200), instead: str(a.instead, 240), why: str(a.why, 300) }));
+    const answer = str(l.example?.answer, 1400);
+    const parts = arr(l.example?.parts).filter((x) => x && str(x.text)).slice(0, 6)
+      .map((x) => ({ point: Number.isInteger(Number(x.point)) ? Math.max(0, Math.min(points.length - 1, Number(x.point))) : 0, text: str(x.text, 600) }));
+    const sentences = arr(l.spot?.sentences).map((x) => str(x, 300)).filter(Boolean).slice(0, 7);
+    const wrong = Number(l.spot?.wrong);
+    const spot = sentences.length >= 3 && Number.isInteger(wrong) && wrong >= 0 && wrong < sentences.length && str(l.spot?.fix)
+      ? { sentences, wrong, fix: str(l.spot.fix, 300), why: str(l.spot?.why, 300) } : null;
+    const recapLines = items(l.recap?.lines, c, `lessons[${i}].recap.lines`, [], { max: 3, need: false });
     const lesson = {
       id, topic: l.topic, title: str(l.title, 120), titleTranslation: c.tr(l.titleTranslation, 200),
-      points: items(l.points, c, `lessons[${i}].points`, e, { min: 2, max: 4 }),
+      ...(l.hook && str(l.hook.text) ? { hook: { text: str(l.hook.text, 400), translation: c.tr(l.hook.translation, 600) } } : {}),
+      points,
+      ...(avoid.length ? { avoid } : {}),
+      ...(spot ? { spot } : {}),
+      ...(recapLines.length ? { recap: { lines: recapLines, memory: str(l.recap?.memory, 300) } } : {}),
       phrases: arr(l.phrases).filter((p) => p && str(p.en)).slice(0, 6).map((p) => ({ en: str(p.en, 200), translation: c.tr(p.translation, 300) })),
       mistakes: items(l.mistakes, c, `lessons[${i}].mistakes`, e, { min: 1, max: 3 }),
-      example: { question: str(l.example?.question, 300), answer: str(l.example?.answer, 1000) },
+      example: { question: str(l.example?.question, 300), answer, ...(parts.length >= 2 ? { parts } : {}) },
       quiz,
     };
     if (!lesson.title) e.push(`lessons[${i}].title is required`);
     if (lesson.phrases.length < 3) e.push(`lessons[${i}].phrases: needs 4–6 {en, translation}`);
     if (!lesson.example.question || !lesson.example.answer) e.push(`lessons[${i}].example needs question and answer`);
+    if (avoid.length < 3) e.push(`lessons[${i}].avoid: needs 4–6 {say, instead, why}`);
+    if (points.filter((p) => p.title).length < points.length) e.push(`lessons[${i}].points[].title is required`);
     if (e.length) return errors.push(...e);
     done.add(l.topic); value.push(lesson);
   });

@@ -125,19 +125,50 @@ ${guard}`,
 }
 
 // ④ Lessons (one batch = a group of topics) -----------------------------------------------------------
+// A lesson is a 6–8 minute guided session, not a summary: every idea comes with something to do.
 export function lessonsPrompt(input, brief, topics) {
+  const learner = languageName(input.language);
   return {
     system: `${header(input)}
-Task: write one short lesson for EACH of these topics: ${topics.map((t) => t.id).join(', ')}. Return
-{"lessons":[{"topic":string,"title":string,"titleTranslation":string,"points":[Item],"phrases":[{"en":string,"translation":string}],
- "mistakes":[Item],"example":{"question":string,"answer":string},
+Task: write one quick lesson for EACH of these topics: ${topics.map((t) => t.id).join(', ')}.
+A lesson takes 6–8 minutes and must be memorable: concrete, specific to this ${input.kind} and description, with
+small examples the learner can reuse. Never vague advice like "be confident" or "show your passion".
+Return
+{"lessons":[{"topic":string,"title":string,"titleTranslation":string,
+ "hook":Item,
+ "points":[{"title":string,"titleTranslation":string,"text":string,"translation":string,
+            "better":{"weak":string,"good":string,"why":string}}],
+ "avoid":[{"say":string,"instead":string,"why":string}],
+ "phrases":[{"en":string,"translation":string}],
+ "mistakes":[Item],
+ "example":{"question":string,"answer":string,"parts":[{"point":int,"text":string}]},
+ "spot":{"sentences":[string],"wrong":int,"fix":string,"why":string},
+ "recap":{"lines":[Item],"memory":string},
  "quiz":[{"prompt":string,"options":[string],"answer":int,"right":string,"wrong":string}]}]}
 where Item = {"text":string,"translation":string}.
-- title: a practical lesson title, e.g. "Tell your leadership story". points: 3–4 key ideas specific to this ${input.kind} and description.
-- phrases: 4–6 useful phrases in the interview language to say in answers (the field is called "en" for history; it holds the phrase in the interview language). mistakes: 2–3 common mistakes.
-- example: a short worked example (answer 40–80 words) in the interview language, using CV facts or [placeholders].
-- quiz: 2–3 checks of understanding (best phrase, best structure, what the interviewer listens for), 3–4 options in the interview language, answer = index of the right option (vary it).
-  right / wrong are one simple sentence each in the learner's own language, ${languageName(input.language)}: why it is right, and a hint that does not give the answer away.
+- title: a practical lesson title, e.g. "Tell your leadership story".
+- hook: one or two sentences on what the interviewer is really listening for in this topic.
+- points: 4–5 key ideas, in the order you would use them in an answer.
+  title: 2–6 words, easy to remember (e.g. "Start with a number"). text: 2–3 short sentences: the idea, why it works,
+  and a tiny concrete example. better: two short versions of the same answer line in the interview language,
+  "weak" breaks this idea and "good" follows it; "why" is one sentence in ${learner}.
+- avoid: 4–6 things people often SAY in this kind of answer that hurt them (filler, blame, vague words, oversharing,
+  weak openers, negative words about past employers...). "say" is the exact words to avoid, "instead" the exact
+  better words to say, both in the interview language; "why" is one short sentence in ${learner}.
+- phrases: 4–6 useful phrases in the interview language to say in answers (the field is called "en" for history;
+  it holds the phrase in the interview language). Use [placeholders] for the learner's own details.
+- mistakes: 2–3 common mistakes in how the answer is built (structure, length, missing result).
+- example: a worked example answer of 90–140 words in the interview language, using CV facts or [placeholders].
+  parts splits the answer into 3–5 consecutive pieces; joined with spaces they give the answer exactly;
+  point is the index (0-based) of the key idea that piece shows.
+- spot: a short answer of 4–6 sentences in the interview language where exactly ONE sentence breaks a key idea
+  or uses something from avoid. wrong is its index (0-based); fix is the better sentence; why is one sentence in ${learner}.
+- recap: lines are exactly 3 very short lines (max 10 words) to remember the lesson by;
+  memory is a short memory hook (an acronym, a rhyme or an image), in the interview language, with a few words of
+  explanation in ${learner} if the learner speaks another language.
+- quiz: 3 checks of understanding (best phrase, best structure, what the interviewer listens for), 3–4 options in the
+  interview language, answer = index of the right option (vary it).
+  right / wrong are one simple sentence each in ${learner}: why it is right, and a hint that does not give the answer away.
 ${guard}`,
     user: JSON.stringify({ ...goalData(input), brief: { title: brief.title, organization: brief.organization, mustHave: brief.mustHave.map((i) => i.text), culture: brief.culture.map((i) => i.text), keywords: brief.keywords }, topics: topics.map(({ id, name, why }) => ({ id, name, why })), profileText: input.profileText }),
   };

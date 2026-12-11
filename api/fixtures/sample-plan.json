@@ -2452,561 +2452,1366 @@
     {
       "id": "l-tell-me-about-yourself",
       "topic": "tell-me-about-yourself",
-      "title": "Introduce yourself in 60 seconds",
-      "titleTranslation": "Giới thiệu bản thân trong 60 giây",
+      "title": "Your 60-second customer success story",
+      "titleTranslation": "Câu chuyện 60 giây về bạn trong vai trò Customer Success",
+      "hook": {
+        "text": "The interviewer is not asking for your life story. They want to hear quickly: what you do now, one result you are proud of, and why this customer success role fits you.",
+        "translation": "Người phỏng vấn không muốn nghe cả cuộc đời bạn. Họ muốn biết nhanh: bạn đang làm gì, một kết quả bạn tự hào, và vì sao vai trò Customer Success này hợp với bạn."
+      },
       "points": [
         {
-          "text": "Use a simple order: present, past, future. Say what you do now, one or two results from before, and why this CSM role is your next step.",
-          "translation": "Dùng thứ tự đơn giản: hiện tại, quá khứ, tương lai. Nói bạn đang làm gì, một hoặc hai kết quả trước đây, và vì sao vị trí CSM này là bước tiếp theo của bạn."
+          "text": "Open with your current role and years of experience. This gives the interviewer a clear picture in five seconds. For example: 'I'm a [your current role] with [number] years in customer-facing work.'",
+          "translation": "Mở đầu bằng vị trí hiện tại và số năm kinh nghiệm. Người phỏng vấn sẽ hình dung rõ về bạn chỉ trong năm giây. Ví dụ: 'Tôi là [vị trí hiện tại] với [số] năm làm việc trực tiếp với khách hàng.'",
+          "title": "Start with who you are now",
+          "titleTranslation": "Bắt đầu bằng con người bạn hiện tại",
+          "better": {
+            "weak": "So, I studied at university, and then I tried a few different jobs.",
+            "good": "I'm a [your current role] with [number] years of experience looking after customers in [your industry].",
+            "why": "Câu tốt nói ngay bạn là ai bây giờ, không bắt người nghe chờ đợi."
+          }
         },
         {
-          "text": "Include one number early, such as your retention rate or how many accounts you manage. It shows you think in results.",
-          "translation": "Đưa một con số ngay từ đầu, ví dụ tỷ lệ giữ chân khách hàng hoặc số tài khoản bạn đang phụ trách. Điều đó cho thấy bạn tư duy theo kết quả."
+          "text": "Give one result that matters in customer success, like renewals, churn or adoption. A number is easy to remember and easy to believe. For example: 'I helped raise our renewal rate from [X%] to [Y%].'",
+          "translation": "Nêu một kết quả quan trọng trong Customer Success, như tỷ lệ gia hạn, tỷ lệ khách rời đi (churn) hay mức độ sử dụng sản phẩm. Con số dễ nhớ và dễ tin. Ví dụ: 'Tôi đã giúp tăng tỷ lệ gia hạn từ [X%] lên [Y%].'",
+          "title": "Add one proof with a number",
+          "titleTranslation": "Thêm một bằng chứng có con số",
+          "better": {
+            "weak": "I'm really good at keeping customers happy.",
+            "good": "Last year, I kept [X] out of [Y] at-risk accounts, and they all renewed.",
+            "why": "Con số cụ thể chứng minh kết quả, còn lời tự khen thì không chứng minh được gì."
+          }
         },
         {
-          "text": "Use words from the job description: onboarding, adoption, renewal, health score. The interviewer will hear a match.",
-          "translation": "Dùng từ khóa trong mô tả công việc: onboarding, adoption, renewal, health score. Người phỏng vấn sẽ thấy bạn phù hợp."
+          "text": "Describe one habit that shows ownership and care for the customer. Habits show what you will do in your first month here. For example: 'I check usage every week and call customers early when numbers drop.'",
+          "translation": "Mô tả một thói quen cho thấy bạn chủ động và quan tâm đến khách hàng. Thói quen cho người phỏng vấn biết bạn sẽ làm gì trong tháng đầu tiên. Ví dụ: 'Tôi xem mức độ sử dụng mỗi tuần và gọi cho khách sớm khi con số giảm.'",
+          "title": "Show how you work",
+          "titleTranslation": "Cho thấy cách bạn làm việc",
+          "better": {
+            "weak": "I'm a hard-working person and a team player.",
+            "good": "I start every new account with a clear onboarding plan, and I follow up without waiting to be asked.",
+            "why": "Câu tốt mô tả hành động thật, còn câu yếu chỉ là tính từ chung chung ai cũng nói được."
+          }
         },
         {
-          "text": "Keep it to about 60 seconds and end with a clear link to this role, so the next question flows naturally.",
-          "translation": "Giữ trong khoảng 60 giây và kết thúc bằng một câu nối rõ ràng với vị trí này, để câu hỏi tiếp theo diễn ra tự nhiên."
+          "text": "End with one sentence on why this job fits you. Use words from the description, like 'customer outcome' or 'adoption'. Then stop, and let the interviewer ask the next question.",
+          "translation": "Kết thúc bằng một câu nói vì sao công việc này hợp với bạn. Dùng từ trong mô tả công việc, như 'kết quả của khách hàng' hay 'mức độ sử dụng'. Sau đó dừng lại để người phỏng vấn hỏi tiếp.",
+          "title": "Link it to this role",
+          "titleTranslation": "Nối với vị trí này",
+          "better": {
+            "weak": "And yeah, that's basically it, I think.",
+            "good": "That's why this role interests me: the company puts the customer's outcome first, and that's how I like to work.",
+            "why": "Câu tốt kết thúc rõ ràng và nối thẳng câu chuyện của bạn với công ty."
+          }
         }
       ],
+      "avoid": [
+        {
+          "say": "So, um, where do I start?",
+          "instead": "I'm a [your current role] with [number] years of experience in customer success.",
+          "why": "Câu mở đầu lưỡng lự làm bạn có vẻ chưa chuẩn bị."
+        },
+        {
+          "say": "I was born in [city], and I love travelling and cooking.",
+          "instead": "In my current role, I look after [number] accounts in [your industry].",
+          "why": "Chuyện đời tư làm mất thời gian; người phỏng vấn cần nghe về công việc."
+        },
+        {
+          "say": "I'm a people person.",
+          "instead": "I keep customers updated every week, even when the news is not good.",
+          "why": "Cụm từ sáo rỗng không cho thấy bạn thực sự làm gì."
+        },
+        {
+          "say": "My last manager didn't support me, so I want to leave.",
+          "instead": "I'm looking for a role where I can own the full customer journey, from onboarding to renewal.",
+          "why": "Nói xấu nơi làm cũ khiến bạn trông thiếu chuyên nghiệp."
+        },
+        {
+          "say": "I've done a bit of everything.",
+          "instead": "I've focused on onboarding and renewals for the last [number] years.",
+          "why": "Câu mơ hồ làm người nghe không biết thế mạnh thật của bạn."
+        }
+      ],
+      "spot": {
+        "sentences": [
+          "I'm a [your current role] with [number] years of experience in customer success.",
+          "I look after [number] accounts in [your industry].",
+          "Last year, I reduced churn in my accounts from [X%] to [Y%].",
+          "Honestly, my last company was badly managed, so I really need to leave.",
+          "I'd like to bring my onboarding experience to a customer-first team like yours."
+        ],
+        "wrong": 3,
+        "fix": "I'm now looking for a role where I can own the full customer journey, from onboarding to renewal.",
+        "why": "Câu này nói xấu công ty cũ; hãy nói về điều bạn muốn hướng tới thay vì điều bạn muốn rời bỏ."
+      },
+      "recap": {
+        "lines": [
+          {
+            "text": "Start with your role now.",
+            "translation": "Bắt đầu bằng vị trí hiện tại."
+          },
+          {
+            "text": "Give one result with a number.",
+            "translation": "Nêu một kết quả có con số."
+          },
+          {
+            "text": "End with why this role, then stop.",
+            "translation": "Kết bằng lý do chọn vị trí này, rồi dừng."
+          }
+        ],
+        "memory": "Now – Number – How – Why. (Bây giờ – Con số – Cách làm – Lý do: bốn bước, khoảng 60 giây.)"
+      },
       "phrases": [
         {
-          "en": "Right now I manage a portfolio of [40] B2B accounts.",
-          "translation": "Hiện tại tôi phụ trách một nhóm [40] khách hàng doanh nghiệp."
+          "en": "I'm a [your current role] with [number] years of experience in [your industry].",
+          "translation": "Tôi là [vị trí hiện tại] với [số] năm kinh nghiệm trong ngành [ngành của bạn]."
         },
         {
-          "en": "Before that, I worked in [support / account management] at [my last company].",
-          "translation": "Trước đó, tôi làm [hỗ trợ khách hàng / quản lý tài khoản] tại [công ty cũ của tôi]."
+          "en": "Right now, I look after [number] accounts, mostly [type of customers].",
+          "translation": "Hiện tại tôi phụ trách [số] khách hàng, chủ yếu là [loại khách hàng]."
         },
         {
-          "en": "One result I'm proud of is…",
-          "translation": "Một kết quả tôi tự hào là…"
+          "en": "One result I'm proud of is [result with a number].",
+          "translation": "Một kết quả tôi tự hào là [kết quả có con số]."
         },
         {
-          "en": "What I enjoy most is helping customers get real value from the product.",
-          "translation": "Điều tôi thích nhất là giúp khách hàng nhận được giá trị thật sự từ sản phẩm."
+          "en": "I like to start every account with a clear onboarding plan.",
+          "translation": "Tôi thích bắt đầu mỗi khách hàng bằng một kế hoạch hướng dẫn ban đầu rõ ràng."
         },
         {
-          "en": "That's why this role is a natural next step for me.",
-          "translation": "Đó là lý do vị trí này là bước tiếp theo tự nhiên với tôi."
+          "en": "That's why this role interests me: [reason from the description].",
+          "translation": "Đó là lý do vị trí này thu hút tôi: [lý do lấy từ mô tả công việc]."
         }
       ],
       "mistakes": [
         {
-          "text": "Reading your whole CV from the first job to today. It is long and the interviewer stops listening.",
-          "translation": "Đọc lại toàn bộ CV từ công việc đầu tiên đến hiện tại. Câu trả lời quá dài và người phỏng vấn sẽ mất tập trung."
+          "text": "Telling your story in time order, from school to today. The best part comes last, when the interviewer has stopped listening.",
+          "translation": "Kể theo thứ tự thời gian, từ thời đi học đến hôm nay. Phần hay nhất lại nằm cuối, khi người phỏng vấn đã hết chú ý."
         },
         {
-          "text": "Talking about personal life (hometown, hobbies) instead of your work and results.",
-          "translation": "Nói về đời tư (quê quán, sở thích) thay vì công việc và kết quả của bạn."
+          "text": "Talking for three or four minutes. Aim for about 60 seconds, then stop.",
+          "translation": "Nói ba bốn phút liền. Hãy nhắm khoảng 60 giây rồi dừng lại."
         },
         {
-          "text": "Ending without a link to this role, for example just stopping with \"…and that's it.\"",
-          "translation": "Kết thúc mà không nối với vị trí đang ứng tuyển, ví dụ dừng lại bằng câu \"…vậy thôi ạ.\""
+          "text": "No result at all, only tasks. Saying 'I managed accounts' without 'and renewals went up by [X%]'.",
+          "translation": "Không có kết quả, chỉ liệt kê việc làm. Nói 'tôi quản lý khách hàng' mà không nói 'và tỷ lệ gia hạn tăng [X%]'."
         }
       ],
       "example": {
         "question": "Tell me about yourself.",
-        "answer": "I'm a customer success specialist at [my last company], a B2B software company. I look after [35] mid-market accounts from onboarding to renewal. Last year I helped keep gross retention at [92%] by spotting at-risk accounts early. Before that, I spent [two years] in customer support, so I know the product side well. I'm now looking for a CSM role with more ownership of renewals and expansion, which is why this position caught my eye."
+        "answer": "I'm a [your current role] with [number] years of experience in customer-facing work, mostly in [your industry]. Right now, I look after [number] accounts at [your current company]. Last year, I helped raise our renewal rate from [X%] to [Y%]. I like to start every account with a clear onboarding plan. I check usage every week, and I call a customer early when their numbers drop, before it becomes a real problem. I'm interested in this role because the company puts the customer's outcome first, and I want to help more customers get value from the product quickly. That's why I'm excited to talk with you today.",
+        "parts": [
+          {
+            "point": 0,
+            "text": "I'm a [your current role] with [number] years of experience in customer-facing work, mostly in [your industry]."
+          },
+          {
+            "point": 1,
+            "text": "Right now, I look after [number] accounts at [your current company]. Last year, I helped raise our renewal rate from [X%] to [Y%]."
+          },
+          {
+            "point": 2,
+            "text": "I like to start every account with a clear onboarding plan. I check usage every week, and I call a customer early when their numbers drop, before it becomes a real problem."
+          },
+          {
+            "point": 3,
+            "text": "I'm interested in this role because the company puts the customer's outcome first, and I want to help more customers get value from the product quickly. That's why I'm excited to talk with you today."
+          }
+        ]
       },
       "quiz": [
         {
           "id": "l-tell-me-about-yourself-k1",
-          "prompt": "Which order works best for a short self-introduction?",
+          "prompt": "Which opening line is best?",
           "options": [
-            "Childhood, education, every job in order",
-            "Present role, a key result from the past, why this role is next",
-            "Salary expectations, then your experience",
-            "Your weaknesses first, then your strengths"
+            "So, where should I start? Maybe with school.",
+            "I'm a [your current role] with [number] years of experience in customer success.",
+            "I'm a people person and I love helping others."
           ],
           "answer": 1,
-          "right": "Đúng rồi, thứ tự hiện tại – quá khứ – tương lai giúp câu trả lời ngắn gọn và dẫn thẳng đến vị trí này.",
-          "wrong": "Hãy nghĩ đến cách giữ câu trả lời ngắn và kết thúc bằng lý do bạn phù hợp với vị trí này."
+          "right": "Đúng, câu này nói ngay bạn là ai và có bao nhiêu kinh nghiệm.",
+          "wrong": "Gợi ý: chọn câu cho người nghe biết vị trí hiện tại của bạn ngay lập tức."
         },
         {
           "id": "l-tell-me-about-yourself-k2",
-          "prompt": "Which sentence makes the strongest impression for a CSM role?",
+          "prompt": "Which order works best for this answer?",
           "options": [
-            "I am a hard-working and friendly person.",
-            "I like talking to people.",
-            "I have worked with many customers.",
-            "I manage [35] accounts and kept retention at [92%] last year."
+            "School, first job, second job, current job",
+            "Hobbies, family, then work",
+            "Current role, one result, how you work, why this role",
+            "Why this role, then your weaknesses"
           ],
-          "answer": 3,
-          "right": "Chính xác, câu này có con số cụ thể và đúng chỉ số mà vị trí CSM được đánh giá.",
-          "wrong": "Người phỏng vấn cho vị trí này luôn tìm kết quả đo lường được, hãy chọn câu có bằng chứng."
+          "answer": 2,
+          "right": "Đúng, bắt đầu từ hiện tại và kết thúc bằng lý do chọn vị trí giúp câu chuyện ngắn và rõ.",
+          "wrong": "Gợi ý: phần quan trọng nhất nên đến sớm, không để ở cuối."
+        },
+        {
+          "id": "l-tell-me-about-yourself-k3",
+          "prompt": "What is the interviewer mostly listening for?",
+          "options": [
+            "A short, clear picture of you, with proof that you fit the role",
+            "Every job you have ever had",
+            "Your personal hobbies",
+            "How much you dislike your current job"
+          ],
+          "answer": 0,
+          "right": "Đúng, họ muốn một bức tranh ngắn gọn về bạn và bằng chứng bạn phù hợp.",
+          "wrong": "Gợi ý: nghĩ xem điều gì giúp họ quyết định bạn có hợp với công việc không."
         }
       ]
     },
     {
       "id": "l-churn-retention",
       "topic": "churn-retention",
-      "title": "Tell your churn story with numbers",
-      "titleTranslation": "Kể câu chuyện về churn bằng con số",
+      "title": "Tell the story of a customer you saved",
+      "titleTranslation": "Kể câu chuyện về một khách hàng bạn đã giữ chân được",
+      "hook": {
+        "text": "The interviewer wants to hear that you see problems early, find the real reason, and act. They also want a clear result, ideally a number.",
+        "translation": "Người phỏng vấn muốn nghe rằng bạn phát hiện vấn đề sớm, tìm ra nguyên nhân thật sự và hành động. Họ cũng muốn nghe một kết quả rõ ràng, tốt nhất là một con số."
+      },
       "points": [
         {
-          "text": "Use STAR: Situation, Task, Action, Result. Spend most of your time on the Action: what you did, step by step.",
-          "translation": "Dùng mô hình STAR: Tình huống, Nhiệm vụ, Hành động, Kết quả. Dành phần lớn thời gian cho Hành động: bạn đã làm gì, từng bước một."
+          "text": "Open with the first sign that the customer might leave. Use data, like a lower health score (a number that shows how healthy the account is) or fewer logins. This shows you watch the numbers and act early.",
+          "translation": "Mở đầu bằng dấu hiệu đầu tiên cho thấy khách hàng có thể rời đi. Hãy dùng dữ liệu, ví dụ health score (điểm cho biết tài khoản đang \"khỏe\" thế nào) giảm hoặc số lần đăng nhập ít đi. Điều này cho thấy bạn theo dõi số liệu và hành động sớm.",
+          "title": "Start with the warning sign",
+          "titleTranslation": "Bắt đầu bằng dấu hiệu cảnh báo",
+          "better": {
+            "weak": "One customer was kind of unhappy, I think.",
+            "good": "The first warning sign was a drop in logins by [a number] percent in one month.",
+            "why": "Câu tốt dùng dữ liệu cụ thể, cho thấy bạn phát hiện vấn đề sớm chứ không đoán mò."
+          }
         },
         {
-          "text": "Show the early warning signs you noticed, such as falling logins, a lower health score or a champion who left.",
-          "translation": "Nêu các dấu hiệu cảnh báo sớm bạn nhận ra, như số lần đăng nhập giảm, điểm sức khỏe thấp đi, hoặc người ủng hộ chính bên khách hàng nghỉ việc."
+          "text": "Talk to the customer and find the real reason. The number tells you what happened, but people tell you why. For example, a new manager may never have been trained.",
+          "translation": "Hãy nói chuyện với khách hàng để tìm ra nguyên nhân thật sự. Con số cho bạn biết điều gì đã xảy ra, nhưng con người mới cho bạn biết vì sao. Ví dụ, có thể một quản lý mới chưa từng được đào tạo.",
+          "title": "Ask why before you act",
+          "titleTranslation": "Hỏi lý do trước khi hành động",
+          "better": {
+            "weak": "I sent them a discount right away.",
+            "good": "I called my main contact and asked what had changed on their side.",
+            "why": "Câu tốt cho thấy bạn tìm hiểu nguyên nhân trước, thay vì vội đưa ra giải pháp sai."
+          }
         },
         {
-          "text": "End with a number: the account renewed, usage went up by [X%], or retention for your portfolio reached [X%].",
-          "translation": "Kết thúc bằng một con số: khách hàng gia hạn, mức sử dụng tăng [X%], hoặc tỷ lệ giữ chân của nhóm khách hàng đạt [X%]."
+          "text": "Say the exact steps you took, and use \"I\", not only \"we\". Agree on the plan with the customer. For example: two training sessions and a check-in every two weeks.",
+          "translation": "Nói rõ từng bước bạn đã làm, và dùng \"I\" (tôi), không chỉ \"we\" (chúng tôi). Hãy thống nhất kế hoạch với khách hàng. Ví dụ: hai buổi đào tạo và một buổi trao đổi định kỳ mỗi hai tuần.",
+          "title": "Act with a clear plan",
+          "titleTranslation": "Hành động theo một kế hoạch rõ ràng",
+          "better": {
+            "weak": "We worked really hard to help them.",
+            "good": "I ran two short training sessions and set a check-in every two weeks.",
+            "why": "Câu tốt nêu hành động cụ thể của chính bạn, người nghe hiểu ngay bạn đã làm gì."
+          }
         },
         {
-          "text": "It is fine to talk about a customer you lost. Explain what you learned and what you now do differently.",
-          "translation": "Kể về một khách hàng bạn đã để mất cũng không sao. Hãy giải thích bạn học được gì và hiện nay bạn làm khác đi thế nào."
+          "text": "Retention is the main number in this job, so finish with a clear result. Say what happened to usage and to the renewal. For example: usage came back and they renewed for another year.",
+          "translation": "Giữ chân khách hàng là con số chính của công việc này, vì vậy hãy kết thúc bằng một kết quả rõ ràng. Nói điều gì đã xảy ra với mức sử dụng và việc gia hạn. Ví dụ: mức sử dụng tăng trở lại và họ gia hạn thêm một năm.",
+          "title": "End with a number",
+          "titleTranslation": "Kết thúc bằng một con số",
+          "better": {
+            "weak": "In the end, things got much better.",
+            "good": "After [a number] months, usage was back up and they renewed for [one year].",
+            "why": "Câu tốt có kết quả đo được, còn câu yếu quá mơ hồ, người phỏng vấn không biết bạn thành công đến đâu."
+          }
+        },
+        {
+          "text": "Finish with one lesson and how you use it now. This works even if you lost the customer. For example: \"Now I check for new stakeholders in every account.\"",
+          "translation": "Kết thúc bằng một bài học và cách bạn áp dụng nó bây giờ. Cách này hiệu quả ngay cả khi bạn đã mất khách hàng. Ví dụ: \"Giờ tôi luôn kiểm tra xem có người liên quan (stakeholder) mới nào trong mỗi tài khoản.\"",
+          "title": "Say what you learned",
+          "titleTranslation": "Nói điều bạn đã học được",
+          "better": {
+            "weak": "So yeah, that's it.",
+            "good": "What I learned is to watch for changes in people, not only in numbers.",
+            "why": "Câu tốt cho thấy bạn biết rút kinh nghiệm và chủ động cải thiện, đúng với tinh thần \"ownership\"."
+          }
         }
       ],
+      "avoid": [
+        {
+          "say": "The customer just didn't get it.",
+          "instead": "The customer had not seen the value yet, so I set up a short training.",
+          "why": "Đổ lỗi cho khách hàng đi ngược với văn hóa \"khách hàng là trên hết\"."
+        },
+        {
+          "say": "Sales oversold the product to them.",
+          "instead": "There was a gap between what they expected and what the product does, so I helped close it.",
+          "why": "Chê đồng nghiệp làm bạn trông khó hợp tác; hãy nói về vấn đề và cách bạn giải quyết."
+        },
+        {
+          "say": "It was out of my control.",
+          "instead": "Some things were out of my control, but here is what I did.",
+          "why": "Câu sửa vẫn trung thực nhưng tập trung vào hành động của bạn."
+        },
+        {
+          "say": "I never lose customers.",
+          "instead": "I don't save every customer, but I learn something from each one.",
+          "why": "Nói quá sẽ không đáng tin; thừa nhận và rút kinh nghiệm thì thuyết phục hơn."
+        },
+        {
+          "say": "Um, so basically, I just kept emailing them.",
+          "instead": "I reached out by phone and email and asked for a short call.",
+          "why": "Bỏ từ đệm và nói rõ cách liên hệ giúp bạn nghe chủ động và chuyên nghiệp."
+        }
+      ],
+      "spot": {
+        "sentences": [
+          "Last year, a customer's usage dropped by [a number] percent in two months.",
+          "I called them and asked what was not working for them.",
+          "They said the reports were too hard to build.",
+          "I set up a short training and made two report templates for them.",
+          "In the end, things got much better."
+        ],
+        "wrong": 4,
+        "fix": "After [a number] months, usage was back up and they renewed for [one year].",
+        "why": "Câu cuối quá mơ hồ, không có con số hay kết quả gia hạn, nên người phỏng vấn không thấy được thành công của bạn."
+      },
+      "recap": {
+        "lines": [
+          {
+            "text": "See the warning sign early, in the data.",
+            "translation": "Phát hiện dấu hiệu cảnh báo sớm, qua dữ liệu."
+          },
+          {
+            "text": "Ask why, then act with a clear plan.",
+            "translation": "Hỏi lý do, rồi hành động theo kế hoạch rõ ràng."
+          },
+          {
+            "text": "End with a number and a lesson.",
+            "translation": "Kết thúc bằng một con số và một bài học."
+          }
+        ],
+        "memory": "Be the customer's doctor: symptom → cause → treatment → check-up. (Hãy là \"bác sĩ\" của khách hàng: triệu chứng (dấu hiệu) → nguyên nhân → điều trị (kế hoạch) → tái khám (kết quả và bài học).)"
+      },
       "phrases": [
         {
-          "en": "The first warning sign was…",
-          "translation": "Dấu hiệu cảnh báo đầu tiên là…"
+          "en": "The first warning sign was [what you saw in the data].",
+          "translation": "Dấu hiệu cảnh báo đầu tiên là [điều bạn thấy trong dữ liệu]."
         },
         {
-          "en": "I set up a call to understand the root cause.",
-          "translation": "Tôi sắp xếp một cuộc gọi để tìm hiểu nguyên nhân gốc rễ."
+          "en": "I asked the customer what had changed on their side.",
+          "translation": "Tôi hỏi khách hàng xem phía họ đã có thay đổi gì."
         },
         {
-          "en": "Together we agreed on a recovery plan with clear goals.",
-          "translation": "Chúng tôi cùng thống nhất một kế hoạch khắc phục với mục tiêu rõ ràng."
+          "en": "The real reason was [the reason].",
+          "translation": "Nguyên nhân thật sự là [lý do]."
         },
         {
-          "en": "As a result, the customer renewed for [another year].",
-          "translation": "Kết quả là khách hàng đã gia hạn thêm [một năm]."
+          "en": "We agreed on a simple plan: [step one] and [step two].",
+          "translation": "Chúng tôi thống nhất một kế hoạch đơn giản: [bước một] và [bước hai]."
         },
         {
-          "en": "Looking back, I would have acted [two months] earlier.",
-          "translation": "Nhìn lại, lẽ ra tôi nên hành động sớm hơn [hai tháng]."
+          "en": "As a result, usage went up by [a number] percent and they renewed.",
+          "translation": "Kết quả là mức sử dụng tăng [một con số] phần trăm và họ đã gia hạn."
+        },
+        {
+          "en": "What I learned from it is [your lesson].",
+          "translation": "Điều tôi học được từ việc đó là [bài học của bạn]."
         }
       ],
       "mistakes": [
         {
-          "text": "Blaming the product, the price or another team for the churn.",
-          "translation": "Đổ lỗi cho sản phẩm, giá cả hoặc đội khác về việc khách hàng rời bỏ."
+          "text": "Spending most of the time on the problem and forgetting the result. Keep the problem short and give at least half the time to your actions and the result.",
+          "translation": "Dành phần lớn thời gian kể về vấn đề mà quên nói kết quả. Hãy kể vấn đề thật ngắn và dành ít nhất một nửa thời gian cho hành động và kết quả."
         },
         {
-          "text": "Saying \"we\" all the time, so the interviewer cannot see what you personally did.",
-          "translation": "Luôn nói \"chúng tôi\", khiến người phỏng vấn không biết bạn đã tự mình làm gì."
+          "text": "Saying \"we\" all the time. The interviewer cannot hear what you did yourself.",
+          "translation": "Lúc nào cũng nói \"chúng tôi\". Người phỏng vấn không nghe ra được bạn đã tự mình làm gì."
         },
         {
-          "text": "Finishing the story without a result or a lesson learned.",
-          "translation": "Kết thúc câu chuyện mà không có kết quả hay bài học rút ra."
+          "text": "Starting the story when the customer already wants to cancel. Start earlier, with the data sign you noticed.",
+          "translation": "Bắt đầu câu chuyện khi khách hàng đã muốn hủy. Hãy bắt đầu sớm hơn, từ dấu hiệu dữ liệu mà bạn đã nhận ra."
         }
       ],
       "example": {
-        "question": "Tell me about a time you saved an account from churning.",
-        "answer": "At [my last company], one of my larger accounts dropped from [80] to [30] active users in two months. Their main champion had left. I called the new manager, learned their team didn't see the value, and ran two short training sessions focused on their reporting needs. I also set monthly check-ins. Within [three months] usage was back to [70] users, and they renewed for [another year]."
+        "question": "Tell me about a time you saved a customer who was at risk of leaving.",
+        "answer": "At [company name], one of my bigger accounts showed a warning sign. Their health score dropped from [a number] to [a lower number], and logins fell by about half in one month. I called my main contact and asked what had changed. I learned they had a new team lead who was never trained on the product. So I ran two short training sessions for the new team and set a check-in every two weeks. I also shared a simple usage report with their manager. After [a number] months, usage was back to [a number] logins a week, and they renewed for [one year]. What I learned is to watch for changes in people, not only in numbers. Now I check for new stakeholders in every account.",
+        "parts": [
+          {
+            "point": 0,
+            "text": "At [company name], one of my bigger accounts showed a warning sign. Their health score dropped from [a number] to [a lower number], and logins fell by about half in one month."
+          },
+          {
+            "point": 1,
+            "text": "I called my main contact and asked what had changed. I learned they had a new team lead who was never trained on the product."
+          },
+          {
+            "point": 2,
+            "text": "So I ran two short training sessions for the new team and set a check-in every two weeks. I also shared a simple usage report with their manager."
+          },
+          {
+            "point": 3,
+            "text": "After [a number] months, usage was back to [a number] logins a week, and they renewed for [one year]."
+          },
+          {
+            "point": 4,
+            "text": "What I learned is to watch for changes in people, not only in numbers. Now I check for new stakeholders in every account."
+          }
+        ]
       },
       "quiz": [
         {
           "id": "l-churn-retention-k1",
-          "prompt": "In a churn story, which part should get the most time?",
+          "prompt": "Which sentence is the best way to start a story about a customer at risk?",
           "options": [
-            "The situation and company background",
-            "The actions you personally took",
-            "The product's weaknesses",
-            "How the customer felt"
+            "The customer was really difficult from day one.",
+            "Basically, it was a long and complicated situation.",
+            "The first warning sign was a [a number] percent drop in weekly logins.",
+            "I am very good at keeping customers happy."
           ],
-          "answer": 1,
-          "right": "Đúng, người phỏng vấn muốn nghe bạn đã làm gì cụ thể để giữ khách hàng.",
-          "wrong": "Hãy nghĩ xem phần nào cho thấy rõ nhất kỹ năng của chính bạn."
+          "answer": 2,
+          "right": "Đúng rồi, câu này bắt đầu bằng dấu hiệu cụ thể từ dữ liệu.",
+          "wrong": "Hãy chọn câu mở đầu có dữ liệu cụ thể và không đổ lỗi."
         },
         {
           "id": "l-churn-retention-k2",
-          "prompt": "You are asked about a customer you lost. What is the best approach?",
+          "prompt": "Which order is best for this answer?",
           "options": [
-            "Say you have never lost a customer.",
-            "Explain it was the Sales team's fault.",
-            "Change the topic to a success story.",
-            "Explain what happened, what you learned and what you do differently now."
+            "Warning sign → real reason → your plan → result → lesson",
+            "Your plan → result → warning sign → lesson",
+            "Lesson → warning sign → result",
+            "Result → your feelings → the team's plan"
           ],
-          "answer": 3,
-          "right": "Chính xác, thừa nhận thẳng thắn và cho thấy bài học là điều người phỏng vấn đánh giá cao.",
-          "wrong": "Câu hỏi này kiểm tra sự trung thực và khả năng học hỏi, không phải để bắt lỗi bạn."
+          "answer": 0,
+          "right": "Chính xác, thứ tự này giống như một bác sĩ: dấu hiệu, nguyên nhân, điều trị, kết quả.",
+          "wrong": "Hãy nghĩ đến hình ảnh bác sĩ: bắt đầu từ triệu chứng, kết thúc bằng tái khám."
         },
         {
           "id": "l-churn-retention-k3",
-          "prompt": "Which is the best final sentence for a retention story?",
+          "prompt": "What is the interviewer mainly listening for in a churn question?",
           "options": [
-            "As a result, they renewed and usage went up by [40%].",
-            "So everything was fine in the end.",
-            "The customer was very happy with me.",
-            "I worked really hard on it."
+            "How many customers you have talked to in total",
+            "That you noticed early, found the cause, acted and got a measurable result",
+            "That the problem was not your fault",
+            "How difficult the customer was"
           ],
-          "answer": 0,
-          "right": "Đúng rồi, câu kết có kết quả đo lường được làm câu chuyện thuyết phục hơn nhiều.",
-          "wrong": "Câu kết mạnh nhất là câu cho thấy kết quả rõ ràng, có thể đo được."
+          "answer": 1,
+          "right": "Đúng, họ muốn thấy bạn chủ động, hiểu nguyên nhân và có kết quả đo được.",
+          "wrong": "Hãy nhớ con số chính mà công việc này được đánh giá là gì."
         }
       ]
     },
     {
       "id": "l-difficult-customers",
       "topic": "difficult-customers",
-      "title": "Stay calm with an unhappy customer",
-      "titleTranslation": "Giữ bình tĩnh với khách hàng không hài lòng",
+      "title": "Turn an angry customer into a renewal",
+      "titleTranslation": "Biến một khách hàng đang tức giận thành một lần gia hạn hợp đồng",
+      "hook": {
+        "text": "The interviewer wants to hear that you stay calm, listen first, and fix the real problem. They also want proof that the customer stayed. A good story ends with a renewal or better usage, not only with 'they calmed down'.",
+        "translation": "Người phỏng vấn muốn nghe rằng bạn giữ bình tĩnh, lắng nghe trước và giải quyết đúng vấn đề thật sự. Họ cũng muốn có bằng chứng là khách hàng đã ở lại. Một câu chuyện hay kết thúc bằng việc khách gia hạn hợp đồng hoặc dùng sản phẩm nhiều hơn, chứ không chỉ là 'họ đã bình tĩnh lại'."
+      },
       "points": [
         {
-          "text": "Listen first. Let the customer explain fully, then repeat back what you heard so they feel understood.",
-          "translation": "Lắng nghe trước. Để khách hàng nói hết, sau đó nhắc lại điều bạn đã nghe để họ thấy được thấu hiểu."
+          "text": "Say who the customer was, what went wrong, and why it mattered, in one or two sentences. This shows you understand the business risk. Example: 'A key customer was angry about wrong reports, and their renewal was in three months.'",
+          "translation": "Hãy nói khách hàng là ai, chuyện gì không ổn và vì sao nó quan trọng, chỉ trong một hoặc hai câu. Cách này cho thấy bạn hiểu rủi ro đối với công ty. Ví dụ: 'Một khách hàng quan trọng đang tức giận vì báo cáo bị sai, và ba tháng nữa là đến hạn gia hạn hợp đồng.'",
+          "title": "Set the scene fast",
+          "titleTranslation": "Nêu bối cảnh thật nhanh",
+          "better": {
+            "weak": "So there was this customer, and it's a long story, they had lots of problems with lots of things.",
+            "good": "A key customer was angry because [the problem], and their renewal was in [a number] months.",
+            "why": "Câu tốt nói ngắn gọn vấn đề và cho thấy rủi ro: có thể mất lần gia hạn hợp đồng."
+          }
         },
         {
-          "text": "Acknowledge the impact without blaming anyone, then move to clear next steps with owners and dates.",
-          "translation": "Ghi nhận ảnh hưởng mà không đổ lỗi cho ai, sau đó chuyển sang các bước tiếp theo rõ ràng, có người phụ trách và thời hạn."
+          "text": "Show that you let the customer speak and that you repeated their problem back to them. People calm down when they feel heard. Example: 'I said: let me make sure I understand the impact on your team.'",
+          "translation": "Hãy cho thấy bạn để khách hàng nói hết và đã nhắc lại vấn đề của họ. Con người bình tĩnh lại khi họ cảm thấy được lắng nghe. Ví dụ: 'Tôi nói: để tôi chắc chắn là tôi hiểu vấn đề này ảnh hưởng đến đội của anh/chị thế nào.'",
+          "title": "Listen before you fix",
+          "titleTranslation": "Lắng nghe trước khi sửa",
+          "better": {
+            "weak": "I quickly explained to them how the product really works.",
+            "good": "I listened first, then repeated their main problem back to them to check I understood.",
+            "why": "Giải thích ngay làm khách thấy mình không được nghe; nhắc lại vấn đề cho thấy bạn thật sự lắng nghe."
+          }
         },
         {
-          "text": "Only promise what you can deliver. Say what you will check and when you will come back to them.",
-          "translation": "Chỉ hứa những gì bạn làm được. Nói rõ bạn sẽ kiểm tra điều gì và khi nào sẽ phản hồi lại."
+          "text": "After you listen, check the facts: usage, health score (a number that shows if a customer is likely to stay), or support tickets. The company says it uses data to decide where to act, so this point matters. Example: 'Only 5 of 40 users were active.'",
+          "translation": "Sau khi nghe, hãy kiểm tra dữ kiện: mức độ sử dụng, health score (một con số cho biết khách hàng có khả năng ở lại hay không) hoặc các yêu cầu hỗ trợ. Mô tả công việc nói công ty dùng dữ liệu để quyết định nên hành động ở đâu, nên ý này rất quan trọng. Ví dụ: 'Chỉ 5 trên 40 người dùng còn hoạt động.'",
+          "title": "Find the real problem in data",
+          "titleTranslation": "Tìm vấn đề thật trong dữ liệu",
+          "better": {
+            "weak": "I felt that maybe they were not using it very much.",
+            "good": "I checked their usage data and saw that only [a number] of [a number] users were active.",
+            "why": "Một con số cụ thể cho thấy bạn dựa vào dữ liệu, không phải cảm giác."
+          }
         },
         {
-          "text": "In a role-play, speak slowly and keep your voice calm. The interviewer watches your tone as much as your words.",
-          "translation": "Khi đóng vai, hãy nói chậm và giữ giọng bình tĩnh. Người phỏng vấn để ý giọng điệu của bạn không kém gì lời nói."
+          "text": "Tell the customer exactly what you will do and by when, then do it. This shows ownership: you follow through without being chased. Example: 'Three steps, a date for each, and an update every Friday.'",
+          "translation": "Hãy nói rõ cho khách hàng bạn sẽ làm gì và đến khi nào, rồi làm đúng như vậy. Điều này cho thấy tinh thần trách nhiệm: bạn tự theo đến cùng mà không cần ai nhắc. Ví dụ: 'Ba bước, mỗi bước có ngày cụ thể, và cập nhật mỗi thứ Sáu.'",
+          "title": "Give a plan with dates",
+          "titleTranslation": "Đưa ra kế hoạch có thời hạn",
+          "better": {
+            "weak": "I told them we would try to look into it soon.",
+            "good": "I agreed a three-step plan with dates and sent them an update every Friday.",
+            "why": "'Try' và 'soon' nghe mơ hồ; kế hoạch có ngày cụ thể cho thấy bạn chịu trách nhiệm."
+          }
+        },
+        {
+          "text": "Finish with what changed, ideally with a number. A renewal, more active users or a better NPS (a score of how happy customers are) is strong proof. Example: 'Active users went from 5 to 32, and they renewed for one year.'",
+          "translation": "Hãy kết thúc bằng điều đã thay đổi, tốt nhất là có con số. Việc gia hạn hợp đồng, có thêm người dùng hoạt động, hoặc điểm NPS (điểm đo mức độ hài lòng của khách hàng) cao hơn là bằng chứng mạnh. Ví dụ: 'Số người dùng hoạt động tăng từ 5 lên 32, và họ gia hạn thêm một năm.'",
+          "title": "End with a result",
+          "titleTranslation": "Kết thúc bằng kết quả",
+          "better": {
+            "weak": "In the end, they were okay with it.",
+            "good": "As a result, active users grew to [a number], and the customer renewed for [a number] year.",
+            "why": "'Okay' không chứng minh được gì; gia hạn và con số cho thấy kết quả thật."
+          }
         }
       ],
+      "avoid": [
+        {
+          "say": "Honestly, the customer was just crazy.",
+          "instead": "The customer was very frustrated, and I understood why.",
+          "why": "Chê khách hàng làm bạn trông thiếu tôn trọng và không lấy khách hàng làm trung tâm."
+        },
+        {
+          "say": "I told them they were wrong.",
+          "instead": "I showed them the data and we looked at it together.",
+          "why": "Nói khách sai sẽ tạo xung đột; cùng xem dữ liệu giúp hai bên hợp tác."
+        },
+        {
+          "say": "I escalated it to my manager and he solved it.",
+          "instead": "I brought in my manager for [one specific step], and I owned the plan.",
+          "why": "Câu đầu cho thấy bạn đẩy việc đi; câu sau cho thấy bạn vẫn chịu trách nhiệm."
+        },
+        {
+          "say": "We kind of fixed it, more or less.",
+          "instead": "We fixed [the issue] in [a number] days.",
+          "why": "Từ mơ hồ làm câu trả lời yếu; con số làm nó rõ và đáng tin."
+        },
+        {
+          "say": "Nothing ever bothers me, I'm always calm.",
+          "instead": "I stay calm by listening first and focusing on the next step.",
+          "why": "Lời khen bản thân không có bằng chứng; cách bạn làm cụ thể thì đáng tin hơn."
+        },
+        {
+          "say": "Our product was bad anyway, so I understood them.",
+          "instead": "The product had a gap in [area], so I worked on a short-term solution.",
+          "why": "Nói xấu sản phẩm của công ty cũ nghe tiêu cực; nêu vấn đề và giải pháp thì chuyên nghiệp hơn."
+        }
+      ],
+      "spot": {
+        "sentences": [
+          "A customer called me because their onboarding was taking too long.",
+          "Honestly, they were just being difficult and unreasonable.",
+          "I listened and repeated their main concern back to them.",
+          "I checked the data and saw that setup was stuck at [a step].",
+          "I set up two calls that week, and they went live in [a number] days."
+        ],
+        "wrong": 1,
+        "fix": "They were frustrated because they had a deadline, and I understood why.",
+        "why": "Câu này đổ lỗi cho khách hàng, trong khi công ty muốn người luôn đặt khách hàng lên trước."
+      },
+      "recap": {
+        "lines": [
+          {
+            "text": "Listen first, then repeat their problem back.",
+            "translation": "Nghe trước, rồi nhắc lại vấn đề của họ."
+          },
+          {
+            "text": "Check the data, then give a dated plan.",
+            "translation": "Kiểm tra dữ liệu, rồi đưa kế hoạch có ngày cụ thể."
+          },
+          {
+            "text": "End with a renewal or a number.",
+            "translation": "Kết thúc bằng việc gia hạn hợp đồng hoặc một con số."
+          }
+        ],
+        "memory": "Take a calm LEAP: Listen, Explore the data, Act with a plan, Prove the result. (Hãy \"nhảy một bước bình tĩnh\": Nghe – Xem dữ liệu – Hành động theo kế hoạch – Chứng minh kết quả.)"
+      },
       "phrases": [
         {
-          "en": "I completely understand why this is frustrating.",
-          "translation": "Tôi hoàn toàn hiểu vì sao việc này khiến anh/chị bực mình."
+          "en": "I understand why this is frustrating for you.",
+          "translation": "Tôi hiểu vì sao chuyện này làm anh/chị khó chịu."
         },
         {
-          "en": "Let me make sure I understand the impact on your team.",
-          "translation": "Để tôi chắc chắn rằng tôi hiểu đúng ảnh hưởng đến đội của anh/chị."
+          "en": "Let me make sure I understand: [short summary of their problem].",
+          "translation": "Để tôi chắc là mình hiểu đúng: [tóm tắt ngắn vấn đề của họ]."
         },
         {
-          "en": "Here's what I'm going to do next.",
-          "translation": "Đây là những gì tôi sẽ làm tiếp theo."
+          "en": "I checked their usage data and saw that [finding].",
+          "translation": "Tôi đã kiểm tra dữ liệu sử dụng của họ và thấy rằng [điều bạn phát hiện]."
         },
         {
-          "en": "I'll come back to you by [Thursday] with an update.",
-          "translation": "Tôi sẽ phản hồi lại anh/chị trước [thứ Năm] với thông tin cập nhật."
+          "en": "Here is what I will do, and by when: [step] by [day].",
+          "translation": "Đây là việc tôi sẽ làm và thời hạn: [bước] trước [ngày]."
         },
         {
-          "en": "I don't have the answer right now, but I'll find out.",
-          "translation": "Hiện tôi chưa có câu trả lời, nhưng tôi sẽ tìm hiểu."
+          "en": "I checked in every [week] until [the issue was solved].",
+          "translation": "Tôi liên hệ lại mỗi [tuần] cho đến khi [vấn đề được giải quyết]."
+        },
+        {
+          "en": "As a result, the customer renewed for [a number] years.",
+          "translation": "Kết quả là khách hàng đã gia hạn thêm [số] năm."
         }
       ],
       "mistakes": [
         {
-          "text": "Getting defensive or explaining why the customer is wrong.",
-          "translation": "Phản ứng phòng thủ hoặc giải thích vì sao khách hàng sai."
+          "text": "Spending most of the answer on how angry the customer was. Keep that to one sentence and spend most time on your actions.",
+          "translation": "Dành phần lớn câu trả lời để kể khách hàng tức giận thế nào. Chỉ nên nói điều đó trong một câu, và dành phần lớn thời gian cho những việc bạn đã làm."
         },
         {
-          "text": "Promising a fix or a discount you cannot guarantee.",
-          "translation": "Hứa sửa lỗi hoặc giảm giá khi bạn không chắc chắn làm được."
+          "text": "Stopping at 'they calmed down'. Always add a business result: renewal, usage or NPS.",
+          "translation": "Dừng lại ở câu 'họ đã bình tĩnh lại'. Luôn thêm một kết quả kinh doanh: gia hạn hợp đồng, mức độ sử dụng hoặc điểm NPS."
         },
         {
-          "text": "Ending the call without clear next steps.",
-          "translation": "Kết thúc cuộc gọi mà không có các bước tiếp theo rõ ràng."
+          "text": "Saying 'we' all the time. The interviewer needs to hear what YOU did, so use 'I' for your actions.",
+          "translation": "Lúc nào cũng nói 'chúng tôi'. Người phỏng vấn cần nghe BẠN đã làm gì, vì vậy hãy dùng 'tôi' khi kể hành động của mình."
         }
       ],
       "example": {
-        "question": "Tell me about a time you dealt with a very unhappy customer.",
-        "answer": "A customer at [my last company] emailed our CEO after a [two-day] outage. I called them the same day and mostly listened. I said I understood the impact on their month-end reporting, and promised a daily update until it was fixed. I worked with Support to get a clear timeline and shared it. After the fix, I ran a short review with them. They renewed [four months] later and their NPS went from [3] to [8]."
+        "question": "Tell me about a time you dealt with an unhappy customer.",
+        "answer": "At [your company], a key customer was angry because [the problem]. Their renewal was in [a number] months. I called the main contact and listened first. I said, \"I understand why this is frustrating. Let me make sure I understand the impact on your team.\" Then I checked their usage data and health score. I saw that only [a number] of [a number] users were active. I agreed on a clear plan with three steps and dates. I worked with Support to fix [the issue] and ran a short training. I sent an update every Friday. As a result, active users grew to [a number], and the customer renewed for [a number] year.",
+        "parts": [
+          {
+            "point": 0,
+            "text": "At [your company], a key customer was angry because [the problem]. Their renewal was in [a number] months."
+          },
+          {
+            "point": 1,
+            "text": "I called the main contact and listened first. I said, \"I understand why this is frustrating. Let me make sure I understand the impact on your team.\""
+          },
+          {
+            "point": 2,
+            "text": "Then I checked their usage data and health score. I saw that only [a number] of [a number] users were active."
+          },
+          {
+            "point": 3,
+            "text": "I agreed on a clear plan with three steps and dates. I worked with Support to fix [the issue] and ran a short training. I sent an update every Friday."
+          },
+          {
+            "point": 4,
+            "text": "As a result, active users grew to [a number], and the customer renewed for [a number] year."
+          }
+        ]
       },
       "quiz": [
         {
           "id": "l-difficult-customers-k1",
-          "prompt": "An angry customer calls you. What should you do first?",
+          "prompt": "A customer is angry on a call. Which phrase is best to start with?",
           "options": [
-            "Explain the technical reason for the problem",
-            "Offer a discount right away",
-            "Listen fully and repeat back what you heard",
-            "Transfer the call to Support"
+            "Actually, the product works fine if you use it correctly.",
+            "I understand why this is frustrating. Let me make sure I understand the impact on your team.",
+            "Please calm down so we can talk.",
+            "That's not my area, I'll pass it on."
           ],
-          "answer": 2,
-          "right": "Đúng, lắng nghe và nhắc lại giúp khách hàng bình tĩnh và cảm thấy được tôn trọng.",
-          "wrong": "Hãy nghĩ xem khách hàng đang bực bội cần điều gì trước khi nghe giải pháp."
+          "answer": 1,
+          "right": "Câu này cho thấy bạn thông cảm và muốn hiểu vấn đề trước khi giải quyết.",
+          "wrong": "Hãy chọn câu giúp khách hàng cảm thấy được lắng nghe, không bị phán xét hay bị chuyển đi."
         },
         {
           "id": "l-difficult-customers-k2",
-          "prompt": "You don't know when the bug will be fixed. Which reply is best?",
+          "prompt": "Which order is best for your story?",
           "options": [
-            "It will be fixed tomorrow, don't worry.",
-            "I don't have a date yet, but I'll update you by [Thursday].",
-            "That's a question for the engineering team.",
-            "Other customers haven't complained about it."
+            "Problem and risk → listen → check data → plan with dates → result",
+            "Result → how angry they were → what my manager did",
+            "How bad the product was → what the customer said → the end",
+            "Listen → result → problem → plan"
           ],
-          "answer": 1,
-          "right": "Chính xác, câu này trung thực và vẫn cho khách hàng một cam kết rõ ràng.",
-          "wrong": "Tránh hứa điều bạn không chắc chắn, nhưng cũng đừng để khách hàng không biết khi nào có tin."
+          "answer": 0,
+          "right": "Đúng thứ tự STAR: bối cảnh, hành động của bạn, rồi kết quả ở cuối.",
+          "wrong": "Hãy nghĩ: câu chuyện nên bắt đầu ở đâu và kết thúc bằng điều gì?"
+        },
+        {
+          "id": "l-difficult-customers-k3",
+          "prompt": "What is the interviewer really listening for?",
+          "options": [
+            "That you never meet difficult customers",
+            "That the customer finally stopped complaining",
+            "That you stayed calm, fixed the real problem and kept the customer",
+            "That your manager helped you a lot"
+          ],
+          "answer": 2,
+          "right": "Họ muốn thấy bạn bình tĩnh, giải quyết đúng gốc rễ và giữ chân được khách hàng.",
+          "wrong": "Hãy nghĩ đến điều công ty quan tâm nhất: giữ khách hàng và gia hạn hợp đồng."
         }
       ]
     },
     {
       "id": "l-onboarding-adoption",
       "topic": "onboarding-adoption",
-      "title": "Walk through your onboarding step by step",
-      "titleTranslation": "Trình bày quy trình onboarding từng bước",
+      "title": "Walk them through your onboarding, step by step",
+      "titleTranslation": "Dẫn người phỏng vấn đi qua quy trình onboarding của bạn, từng bước một",
+      "hook": {
+        "text": "The interviewer wants to hear a clear process. You start from the customer's goal, help them get value fast, and use data to check that people really use the product.",
+        "translation": "Người phỏng vấn muốn nghe một quy trình rõ ràng. Bạn bắt đầu từ mục tiêu của khách hàng, giúp họ thấy giá trị thật nhanh, rồi dùng dữ liệu để kiểm tra xem mọi người có thực sự dùng sản phẩm không."
+      },
       "points": [
         {
-          "text": "Start with goals: in the kickoff call, agree on what success looks like for the customer in the first [90] days.",
-          "translation": "Bắt đầu từ mục tiêu: trong buổi kickoff, thống nhất thế nào là thành công với khách hàng trong [90] ngày đầu."
+          "text": "Begin your answer with the customer's goal, not with the product. This shows you are customer-first. Example: \"I asked: what does success look like for you in 90 days?\"",
+          "translation": "Hãy mở đầu câu trả lời bằng mục tiêu của khách hàng, không phải bằng sản phẩm. Điều này cho thấy bạn đặt khách hàng lên trước. Ví dụ: \"Tôi hỏi: với anh/chị, thành công trong 90 ngày tới là như thế nào?\"",
+          "title": "Start with their goal",
+          "titleTranslation": "Bắt đầu từ mục tiêu của khách hàng",
+          "better": {
+            "weak": "First, I give them a full demo of every feature.",
+            "good": "First, I ask what success looks like for them in 90 days.",
+            "why": "Câu tốt cho thấy bạn quan tâm đến kết quả của khách hàng, không chỉ đến tính năng."
+          }
         },
         {
-          "text": "Describe clear steps: kickoff, setup, training, first value, then a review. Use \"first, then, after that\" to guide the listener.",
-          "translation": "Mô tả các bước rõ ràng: kickoff, cài đặt, đào tạo, đạt giá trị đầu tiên, rồi đánh giá lại. Dùng \"first, then, after that\" để dẫn dắt người nghe."
+          "text": "Say that you make a simple onboarding plan with steps and dates. Share it with all stakeholders, meaning everyone on the customer side who matters. This shows ownership. Example: \"three steps, each with a date and an owner.\"",
+          "translation": "Hãy nói rằng bạn lập một kế hoạch onboarding đơn giản, có các bước và ngày cụ thể. Bạn chia sẻ kế hoạch với tất cả các bên liên quan, tức là những người quan trọng ở phía khách hàng. Điều này cho thấy bạn có tinh thần làm chủ công việc. Ví dụ: \"ba bước, mỗi bước có ngày và người phụ trách.\"",
+          "title": "Make a plan with dates",
+          "titleTranslation": "Lập kế hoạch có mốc thời gian",
+          "better": {
+            "weak": "We just start and see how it goes.",
+            "good": "I share a three-step plan with dates and owners in the first call.",
+            "why": "Kế hoạch có ngày và người phụ trách nghe chuyên nghiệp và đáng tin hơn."
+          }
         },
         {
-          "text": "Talk about time to value: how fast the customer gets their first real result, and how you made it faster.",
-          "translation": "Nói về time to value: khách hàng đạt kết quả thật đầu tiên nhanh đến đâu, và bạn đã rút ngắn thời gian đó thế nào."
+          "text": "Talk about time to value, meaning how fast the customer gets something useful. A small win in week one keeps them motivated. Example: \"In week one, they sent their first report.\"",
+          "translation": "Hãy nói về time to value, tức là khách hàng nhận được điều hữu ích nhanh đến mức nào. Một thành công nhỏ trong tuần đầu giúp họ có động lực. Ví dụ: \"Trong tuần đầu, họ đã gửi báo cáo đầu tiên.\"",
+          "title": "Get a quick first win",
+          "titleTranslation": "Tạo một thành công nhỏ thật sớm",
+          "better": {
+            "weak": "After a few months they start to see the value.",
+            "good": "In week one, I helped them finish [one key task], so they saw value fast.",
+            "why": "Một kết quả cụ thể trong tuần đầu cho thấy bạn hiểu time to value."
+          }
         },
         {
-          "text": "Adoption is more than logins. Mention which key features or use cases you tracked.",
-          "translation": "Adoption không chỉ là số lần đăng nhập. Hãy nêu những tính năng chính hoặc tình huống sử dụng bạn đã theo dõi."
+          "text": "Say which data you check to see adoption, for example logins, active users or a health score. Then say what you did when the data looked bad. Example: \"One team did not log in, so I ran a short training for them.\"",
+          "translation": "Hãy nói bạn xem dữ liệu nào để đánh giá mức độ sử dụng, ví dụ số lần đăng nhập, số người dùng hoạt động hoặc health score. Sau đó nói bạn đã làm gì khi dữ liệu xấu. Ví dụ: \"Một nhóm không đăng nhập, nên tôi tổ chức một buổi đào tạo ngắn cho họ.\"",
+          "title": "Watch the usage data",
+          "titleTranslation": "Theo dõi dữ liệu sử dụng",
+          "better": {
+            "weak": "I check in with them from time to time.",
+            "good": "I check active users every week, and I act when a team drops.",
+            "why": "Câu tốt cho thấy bạn dựa vào dữ liệu và hành động kịp thời."
+          }
+        },
+        {
+          "text": "Finish with a clear result. A number is easy to remember. Example: \"After 60 days, 80% of users were active, and they renewed.\"",
+          "translation": "Hãy kết thúc bằng một kết quả rõ ràng. Con số thì dễ nhớ. Ví dụ: \"Sau 60 ngày, 80% người dùng hoạt động, và khách hàng đã gia hạn hợp đồng.\"",
+          "title": "End with a number",
+          "titleTranslation": "Kết thúc bằng một con số",
+          "better": {
+            "weak": "In the end, the customer was quite happy.",
+            "good": "After 60 days, [a number] percent of users were active, and they renewed.",
+            "why": "Con số và việc gia hạn cho thấy onboarding của bạn thực sự giúp giữ chân khách hàng."
+          }
         }
       ],
+      "avoid": [
+        {
+          "say": "I just show them the product.",
+          "instead": "I connect each step to the goal they told me.",
+          "why": "Chỉ giới thiệu sản phẩm nghe thụ động và không hướng đến khách hàng."
+        },
+        {
+          "say": "The customer didn't read our emails, so adoption was low.",
+          "instead": "Usage was low, so I changed my approach and booked short calls instead.",
+          "why": "Đổ lỗi cho khách hàng làm bạn mất tinh thần làm chủ."
+        },
+        {
+          "say": "We did a lot of onboarding stuff.",
+          "instead": "I ran three steps: a kickoff call, a setup session and a 30-day review.",
+          "why": "Từ mơ hồ như \"stuff\" không cho thấy quy trình của bạn."
+        },
+        {
+          "say": "Basically, I kind of help them get started.",
+          "instead": "I lead the customer from signing to their first result.",
+          "why": "Từ đệm như \"basically\", \"kind of\" làm bạn nghe thiếu chắc chắn."
+        },
+        {
+          "say": "Customers were pretty happy, I think.",
+          "instead": "[a number] percent of users were active after 60 days.",
+          "why": "Một con số rõ ràng thuyết phục hơn một cảm nhận."
+        }
+      ],
+      "spot": {
+        "sentences": [
+          "When a new customer signs, I first ask what success means for them.",
+          "Then I write a short plan with steps and dates.",
+          "Basically, I just show them all the features and hope they use it.",
+          "I check usage every week to see which teams are stuck.",
+          "In my last onboarding, [a number] percent of users were active after 30 days."
+        ],
+        "wrong": 2,
+        "fix": "In week one, I help them finish one important task, so they see value fast.",
+        "why": "Câu này dùng từ đệm và chỉ trông chờ may mắn, thay vì tạo một thành công nhỏ có chủ đích."
+      },
+      "recap": {
+        "lines": [
+          {
+            "text": "Start with the customer's goal, not the product.",
+            "translation": "Bắt đầu từ mục tiêu của khách hàng, không phải sản phẩm."
+          },
+          {
+            "text": "Plan with dates, then get a quick win.",
+            "translation": "Lập kế hoạch có mốc thời gian, rồi tạo thành công nhỏ sớm."
+          },
+          {
+            "text": "Watch usage data and end with a number.",
+            "translation": "Theo dõi dữ liệu sử dụng và kết thúc bằng con số."
+          }
+        ],
+        "memory": "Onboarding is a GPS: know the Goal, draw the Path, then Show the progress. (Onboarding giống như GPS: biết điểm đến, vẽ đường đi, rồi cho thấy mình đã đi được bao xa.)"
+      },
       "phrases": [
         {
-          "en": "First, I run a kickoff call to agree on goals.",
-          "translation": "Đầu tiên, tôi tổ chức buổi kickoff để thống nhất mục tiêu."
+          "en": "First, I ask what success looks like for them in [90 days].",
+          "translation": "Đầu tiên, tôi hỏi với họ thành công trong [90 ngày] là như thế nào."
         },
         {
-          "en": "What does success look like for you in the first 90 days?",
-          "translation": "Với anh/chị, thế nào là thành công trong 90 ngày đầu?"
+          "en": "I share a simple plan with steps, dates and owners.",
+          "translation": "Tôi chia sẻ một kế hoạch đơn giản, có các bước, mốc thời gian và người phụ trách."
         },
         {
-          "en": "Our goal is to get you to your first win within [30] days.",
-          "translation": "Mục tiêu của chúng ta là giúp anh/chị đạt kết quả đầu tiên trong vòng [30] ngày."
+          "en": "My aim is a quick first win in week one.",
+          "translation": "Mục tiêu của tôi là có một thành công nhỏ ngay trong tuần đầu."
         },
         {
-          "en": "I track adoption of the key features, not just logins.",
-          "translation": "Tôi theo dõi mức độ sử dụng các tính năng chính, không chỉ số lần đăng nhập."
+          "en": "I watch [active users / logins] every week to see adoption.",
+          "translation": "Tôi theo dõi [số người dùng hoạt động / lượt đăng nhập] mỗi tuần để xem mức độ sử dụng."
         },
         {
-          "en": "We cut time to value from [60] to [35] days.",
-          "translation": "Chúng tôi rút ngắn time to value từ [60] xuống [35] ngày."
+          "en": "When one team was stuck, I [ran a short training for them].",
+          "translation": "Khi một nhóm gặp khó khăn, tôi đã [tổ chức một buổi đào tạo ngắn cho họ]."
+        },
+        {
+          "en": "As a result, [a number] percent of users were active after [60 days].",
+          "translation": "Kết quả là [một con số] phần trăm người dùng đã hoạt động sau [60 ngày]."
         }
       ],
       "mistakes": [
         {
-          "text": "Describing onboarding as \"I show them the product\" with no goals or structure.",
-          "translation": "Mô tả onboarding chỉ là \"tôi giới thiệu sản phẩm cho họ\" mà không có mục tiêu hay cấu trúc."
+          "text": "Listing product features instead of describing your process step by step.",
+          "translation": "Liệt kê tính năng sản phẩm thay vì mô tả quy trình của bạn theo từng bước."
         },
         {
-          "text": "Forgetting the people side: who are the champions and decision makers on the customer side.",
-          "translation": "Quên yếu tố con người: ai là người ủng hộ chính và ai là người ra quyết định bên khách hàng."
+          "text": "Stopping at \"we finished onboarding\" without any adoption result or number.",
+          "translation": "Dừng lại ở câu \"chúng tôi đã xong onboarding\" mà không nêu kết quả sử dụng hay con số nào."
         },
         {
-          "text": "Stopping the story at go-live, without saying how you measured adoption afterwards.",
-          "translation": "Dừng câu chuyện ở lúc go-live mà không nói bạn đo lường mức độ sử dụng sau đó thế nào."
+          "text": "Talking about \"we\" the whole time, so the interviewer cannot hear what you did.",
+          "translation": "Nói \"chúng tôi\" suốt, khiến người phỏng vấn không biết chính bạn đã làm gì."
         }
       ],
       "example": {
-        "question": "How would you onboard a new customer?",
-        "answer": "First, I run a kickoff call to agree on goals and meet the key people. Then I build a simple plan with dates for setup, training and a first win. After that, I check usage every week and step in if key features aren't being used. At [my last company], this approach cut time to value from [60] to [35] days. At [90] days, I hold a review to confirm the goals were met."
+        "question": "Tell me how you onboard a new customer.",
+        "answer": "At [your company], I onboarded a new customer with [number] users. First, I asked their manager one question: what does success look like in 90 days? They wanted [their goal]. Then I made a simple plan with three steps and dates, and I shared it with all the stakeholders. In week one, I helped them finish [one key task], so they saw value fast. After that, I checked usage every week. When one team did not log in, I ran a short training just for them. After 60 days, [a number] percent of users were active, and the customer renewed.",
+        "parts": [
+          {
+            "point": 0,
+            "text": "At [your company], I onboarded a new customer with [number] users. First, I asked their manager one question: what does success look like in 90 days? They wanted [their goal]."
+          },
+          {
+            "point": 1,
+            "text": "Then I made a simple plan with three steps and dates, and I shared it with all the stakeholders."
+          },
+          {
+            "point": 2,
+            "text": "In week one, I helped them finish [one key task], so they saw value fast."
+          },
+          {
+            "point": 3,
+            "text": "After that, I checked usage every week. When one team did not log in, I ran a short training just for them."
+          },
+          {
+            "point": 4,
+            "text": "After 60 days, [a number] percent of users were active, and the customer renewed."
+          }
+        ]
       },
       "quiz": [
         {
           "id": "l-onboarding-adoption-k1",
-          "prompt": "What should happen in the kickoff call?",
+          "prompt": "Which is the best first sentence when you describe your onboarding?",
           "options": [
-            "A full demo of every feature",
-            "Agreeing on goals and what success looks like",
-            "Discussing the renewal price",
-            "Collecting feedback for the Product team"
+            "I always start with a long product demo.",
+            "First, I ask what success looks like for them in 90 days.",
+            "Onboarding is mostly about sending welcome emails.",
+            "I wait for the customer to tell me their problems."
           ],
           "answer": 1,
-          "right": "Đúng, thống nhất mục tiêu từ đầu giúp cả hai bên biết onboarding thành công trông như thế nào.",
-          "wrong": "Hãy nghĩ đến điều cần có trước tiên để đo được onboarding có thành công hay không."
+          "right": "Đúng, bạn bắt đầu từ mục tiêu của khách hàng, đúng tinh thần đặt khách hàng lên trước.",
+          "wrong": "Gợi ý: câu mở đầu tốt nhất nói về khách hàng, không phải về sản phẩm."
         },
         {
           "id": "l-onboarding-adoption-k2",
-          "prompt": "Which is the best sign of real adoption?",
+          "prompt": "Which order is the best structure for your answer?",
           "options": [
-            "The customer logged in once this week",
-            "The contract has been signed",
-            "The customer attended the training",
-            "The team uses the key features for their main use case every week"
+            "Result, features, goal",
+            "Features, demo, training",
+            "Goal, plan, quick win, usage data, result",
+            "Problem, blame, solution"
           ],
-          "answer": 3,
-          "right": "Chính xác, adoption thật là khi khách hàng dùng đều đặn các tính năng mang lại giá trị cho họ.",
-          "wrong": "Hãy phân biệt giữa việc chỉ có mặt và việc thực sự nhận được giá trị từ sản phẩm."
+          "answer": 2,
+          "right": "Đúng, đây là thứ tự rõ ràng từ mục tiêu đến kết quả.",
+          "wrong": "Gợi ý: hãy nghĩ một quy trình bắt đầu từ đâu và kết thúc bằng gì."
+        },
+        {
+          "id": "l-onboarding-adoption-k3",
+          "prompt": "What is the interviewer really listening for in this topic?",
+          "options": [
+            "A clear process that helps customers get value fast and keep using the product",
+            "How many features you can name",
+            "How many emails you send each day",
+            "How long your onboarding calls are"
+          ],
+          "answer": 0,
+          "right": "Đúng, họ muốn thấy onboarding của bạn dẫn đến việc khách hàng dùng sản phẩm và ở lại lâu dài.",
+          "wrong": "Gợi ý: hãy nghĩ vì sao onboarding tốt lại giúp giữ chân khách hàng."
         }
       ]
     },
     {
       "id": "l-motivation-fit",
       "topic": "motivation-fit",
-      "title": "Explain why you chose Customer Success",
-      "titleTranslation": "Giải thích vì sao bạn chọn Customer Success",
+      "title": "Explain why you chose customer success",
+      "titleTranslation": "Giải thích vì sao bạn chọn nghề Customer Success",
+      "hook": {
+        "text": "The interviewer wants to hear that you chose this work on purpose. They also want to know you will stay. One true moment from your work tells them more than big words.",
+        "translation": "Người phỏng vấn muốn nghe rằng bạn chọn công việc này có chủ đích và sẽ gắn bó lâu dài. Một khoảnh khắc có thật trong công việc của bạn thuyết phục hơn mọi lời nói to tát."
+      },
       "points": [
         {
-          "text": "Give a genuine reason backed by a moment from your work, for example the first time you helped a customer succeed.",
-          "translation": "Đưa ra lý do chân thật gắn với một khoảnh khắc trong công việc, ví dụ lần đầu bạn giúp một khách hàng thành công."
+          "text": "Begin with one short, true story from your work. A real moment shows your reason is genuine, not learned from a website. For example, a customer who almost cancelled, and what you did.",
+          "translation": "Hãy bắt đầu bằng một câu chuyện ngắn, có thật trong công việc. Một khoảnh khắc thật cho thấy lý do của bạn là thật lòng, không phải học thuộc từ trên mạng. Ví dụ: một khách hàng suýt hủy hợp đồng và bạn đã làm gì.",
+          "title": "Start with a real moment",
+          "titleTranslation": "Mở đầu bằng một khoảnh khắc có thật",
+          "better": {
+            "weak": "I have always loved helping people.",
+            "good": "At [your company], a customer almost cancelled, and I helped them start using the product again.",
+            "why": "Câu tốt kể một sự việc cụ thể, còn câu yếu thì ai cũng có thể nói."
+          }
         },
         {
-          "text": "Show you understand the role: it is about long-term outcomes and retention, not only being friendly or solving tickets.",
-          "translation": "Cho thấy bạn hiểu vai trò: đó là về kết quả lâu dài và giữ chân khách hàng, không chỉ là thân thiện hay xử lý yêu cầu hỗ trợ."
+          "text": "Say which tasks you enjoy, using the words of this job. Words like onboarding, adoption and renewals show you know what the work really is. For example: \"I enjoy the moment a new customer gets real value for the first time.\"",
+          "translation": "Hãy nói rõ bạn thích những việc nào, dùng đúng từ ngữ của công việc này. Những từ như onboarding (hướng dẫn khách mới bắt đầu dùng sản phẩm), adoption (khách dùng sản phẩm thường xuyên) và renewal (gia hạn hợp đồng) cho thấy bạn hiểu công việc thật sự. Ví dụ: \"Tôi thích khoảnh khắc khách hàng mới lần đầu thấy được giá trị thật.\"",
+          "title": "Name the part you enjoy",
+          "titleTranslation": "Nói rõ phần việc bạn thích",
+          "better": {
+            "weak": "I like talking to people all day.",
+            "good": "I enjoy onboarding new customers and seeing them use the product every week.",
+            "why": "Câu tốt gắn với nhiệm vụ thật của vị trí, còn câu yếu nghe giống công việc bán hàng hay tổng đài."
+          }
         },
         {
-          "text": "Link your reason to this company: their customers, product or values such as \"customer-first\" and \"ownership\".",
-          "translation": "Nối lý do của bạn với công ty này: khách hàng, sản phẩm hoặc giá trị của họ như \"customer-first\" và \"ownership\"."
+          "text": "Customer success is about the customer's result, not a quick sale. When you say this, you match the company's culture. For example: \"For me, success means the customer reaches their goal and renews.\"",
+          "translation": "Customer Success là giúp khách hàng đạt kết quả, không phải chốt một đơn hàng nhanh. Khi bạn nói điều này, bạn phù hợp với văn hóa của công ty. Ví dụ: \"Với tôi, thành công là khi khách hàng đạt được mục tiêu và gia hạn hợp đồng.\"",
+          "title": "Show you know the goal",
+          "titleTranslation": "Cho thấy bạn hiểu mục tiêu",
+          "better": {
+            "weak": "I want to sell more and hit my targets.",
+            "good": "I want customers to reach their goals, because then they stay and grow with us.",
+            "why": "Câu tốt đặt kết quả của khách hàng lên trước, đúng với văn hóa \"khách hàng là trên hết\"."
+          }
+        },
+        {
+          "text": "Connect your reason to something real about this role. The description says customer-first and data-informed, so use that. For example: \"I like that you use health scores to decide where to help.\"",
+          "translation": "Hãy kết nối lý do của bạn với một điều có thật về vị trí này. Mô tả công việc nói về \"khách hàng là trên hết\" và \"dựa trên dữ liệu\", vậy hãy dùng những ý đó. Ví dụ: \"Tôi thích việc công ty dùng health score (điểm sức khỏe khách hàng) để quyết định nên hỗ trợ ở đâu.\"",
+          "title": "Link it to this company",
+          "titleTranslation": "Kết nối với công ty này",
+          "better": {
+            "weak": "Your company seems really great.",
+            "good": "I like that the company puts the customer's outcome before the quick win.",
+            "why": "Câu tốt nhắc đúng một giá trị trong mô tả công việc, còn câu yếu quá chung chung."
+          }
+        },
+        {
+          "text": "Finish by saying what you want to learn and grow in. This tells them you plan to stay. For example: \"Over the next few years, I want to get stronger at renewals and expansion.\"",
+          "translation": "Hãy kết thúc bằng điều bạn muốn học hỏi và phát triển. Điều này cho họ biết bạn định gắn bó lâu dài. Ví dụ: \"Trong vài năm tới, tôi muốn giỏi hơn về gia hạn hợp đồng và mở rộng hợp đồng.\"",
+          "title": "End with your future here",
+          "titleTranslation": "Kết thúc bằng tương lai của bạn ở đây",
+          "better": {
+            "weak": "I'll see how it goes and maybe try something else later.",
+            "good": "I want to grow in this role and get better at renewals and expansion.",
+            "why": "Câu tốt cho thấy bạn muốn ở lại lâu dài, còn câu yếu làm họ lo bạn sẽ nghỉ sớm."
+          }
         }
       ],
+      "avoid": [
+        {
+          "say": "I'm a people person.",
+          "instead": "I enjoy helping customers get real value from the product.",
+          "why": "\"People person\" quá chung chung và không nói gì về công việc thật."
+        },
+        {
+          "say": "Honestly, I just need a stable job right now.",
+          "instead": "I want a role where I can grow and stay for the long term.",
+          "why": "Câu này nghe như bạn chỉ cần một công việc bất kỳ, không phải công việc này."
+        },
+        {
+          "say": "My last company didn't care about customers at all.",
+          "instead": "I want to work in a team that puts customers first.",
+          "why": "Nói xấu công ty cũ làm bạn trông tiêu cực và thiếu chuyên nghiệp."
+        },
+        {
+          "say": "I don't really know, I kind of fell into it.",
+          "instead": "I started by chance, but I stayed because I enjoy [onboarding / helping customers succeed].",
+          "why": "Câu gốc nghe như bạn không có lý do, câu mới vẫn thật lòng nhưng có chủ đích."
+        },
+        {
+          "say": "I hate selling, so this is easier than sales.",
+          "instead": "I prefer long-term relationships where I help customers reach their goals.",
+          "why": "Chọn nghề vì muốn tránh việc khác nghe tiêu cực, và Customer Success vẫn cần nói về gia hạn và mở rộng."
+        }
+      ],
+      "spot": {
+        "sentences": [
+          "I first worked with customers at [your company].",
+          "One client almost left, and I helped their team start using the product again.",
+          "Seeing them renew made me want to do this work full time.",
+          "Honestly, I just need a stable job right now.",
+          "I want to grow here and get better at onboarding and renewals."
+        ],
+        "wrong": 3,
+        "fix": "I want a role where I can grow and stay for the long term.",
+        "why": "Câu này nghe như bạn chỉ cần một công việc bất kỳ, không phải chọn nghề này có chủ đích."
+      },
+      "recap": {
+        "lines": [
+          {
+            "text": "Start with one true moment.",
+            "translation": "Mở đầu bằng một khoảnh khắc có thật."
+          },
+          {
+            "text": "Show you care about the customer's result.",
+            "translation": "Cho thấy bạn quan tâm đến kết quả của khách hàng."
+          },
+          {
+            "text": "End with your future in this role.",
+            "translation": "Kết thúc bằng tương lai của bạn ở vị trí này."
+          }
+        ],
+        "memory": "Past – Present – Future: a real moment, what you enjoy now, where you will grow. (Quá khứ – Hiện tại – Tương lai: một khoảnh khắc thật, điều bạn thích bây giờ, nơi bạn sẽ phát triển.)"
+      },
       "phrases": [
         {
-          "en": "What I enjoy most is seeing a customer reach their goals.",
-          "translation": "Điều tôi thích nhất là thấy khách hàng đạt được mục tiêu của họ."
+          "en": "I knew this was the right work for me when [short moment].",
+          "translation": "Tôi biết đây là công việc phù hợp với mình khi [khoảnh khắc ngắn]."
         },
         {
-          "en": "I realised I wanted to work on the whole customer journey, not just single tickets.",
-          "translation": "Tôi nhận ra mình muốn làm việc với toàn bộ hành trình khách hàng, không chỉ từng yêu cầu riêng lẻ."
+          "en": "What I enjoy most is helping customers reach time to value quickly.",
+          "translation": "Điều tôi thích nhất là giúp khách hàng nhanh chóng thấy được giá trị của sản phẩm (time to value)."
         },
         {
-          "en": "Customer success sits where people and data meet, and I like both.",
-          "translation": "Customer success nằm ở giao điểm giữa con người và dữ liệu, và tôi thích cả hai."
+          "en": "For me, customer success means the customer's outcome comes first.",
+          "translation": "Với tôi, Customer Success có nghĩa là kết quả của khách hàng được đặt lên trước."
         },
         {
-          "en": "Your focus on [customer-first culture] really matches how I work.",
-          "translation": "Sự chú trọng của công ty vào [văn hóa khách hàng là trên hết] rất phù hợp với cách tôi làm việc."
+          "en": "I like that this role uses data like health scores and NPS to decide where to act.",
+          "translation": "Tôi thích việc vị trí này dùng dữ liệu như health score và NPS (chỉ số mức độ khách hàng sẵn sàng giới thiệu) để quyết định nên hành động ở đâu."
         },
         {
-          "en": "I see myself growing in customer success for the long term.",
-          "translation": "Tôi thấy mình sẽ phát triển lâu dài trong lĩnh vực customer success."
+          "en": "Over the next few years, I want to grow in [renewals / expansion / leading QBRs].",
+          "translation": "Trong vài năm tới, tôi muốn phát triển về [gia hạn hợp đồng / mở rộng hợp đồng / dẫn dắt buổi họp đánh giá hằng quý (QBR)]."
         }
       ],
       "mistakes": [
         {
-          "text": "Saying \"I like talking to people\" with nothing more specific.",
-          "translation": "Chỉ nói \"tôi thích giao tiếp với mọi người\" mà không có gì cụ thể hơn."
+          "text": "Giving only general reasons, like \"I like people\", with no real story or example.",
+          "translation": "Chỉ nêu lý do chung chung, như \"Tôi thích con người\", mà không có câu chuyện hay ví dụ thật."
         },
         {
-          "text": "Talking only about what you will get (salary, title) instead of what you will bring.",
-          "translation": "Chỉ nói về điều bạn nhận được (lương, chức danh) thay vì điều bạn sẽ đóng góp."
+          "text": "Talking too long about your whole career history instead of one clear reason.",
+          "translation": "Kể quá dài về cả quá trình làm việc thay vì nói một lý do rõ ràng."
         },
         {
-          "text": "Sounding like CS is a backup plan, for example \"I couldn't find a sales job.\"",
-          "translation": "Khiến CS nghe như một lựa chọn dự phòng, ví dụ \"tôi không tìm được việc bán hàng.\""
+          "text": "Talking only about the past and forgetting to say why you want THIS role and your future in it.",
+          "translation": "Chỉ nói về quá khứ mà quên nói vì sao bạn muốn CHÍNH vị trí này và tương lai của bạn ở đó."
         }
       ],
       "example": {
-        "question": "Why do you want to work in Customer Success?",
-        "answer": "In my [support] role at [my last company], I noticed that the same customers kept coming back with problems that better onboarding could have prevented. I started running short training calls for them, and their tickets dropped by [half]. That's when I knew I wanted to own the whole customer journey. I also like that your team values ownership, because I like following things through to the end."
+        "question": "Why do you want to work in customer success?",
+        "answer": "At [your company], a customer was about to cancel because their team was not using the product. I set up short weekly calls and showed them two features that saved time. Within [a number] weeks, usage went up and they renewed. That is when I knew I enjoy this work most. For me, customer success means helping customers reach their goals, not just closing a quick sale. I like that the company puts the customer's outcome first and uses data like health scores to decide where to act. I want to grow here and get better at renewals and expansion over the next few years.",
+        "parts": [
+          {
+            "point": 0,
+            "text": "At [your company], a customer was about to cancel because their team was not using the product."
+          },
+          {
+            "point": 1,
+            "text": "I set up short weekly calls and showed them two features that saved time. Within [a number] weeks, usage went up and they renewed. That is when I knew I enjoy this work most."
+          },
+          {
+            "point": 2,
+            "text": "For me, customer success means helping customers reach their goals, not just closing a quick sale."
+          },
+          {
+            "point": 3,
+            "text": "I like that the company puts the customer's outcome first and uses data like health scores to decide where to act."
+          },
+          {
+            "point": 4,
+            "text": "I want to grow here and get better at renewals and expansion over the next few years."
+          }
+        ]
       },
       "quiz": [
         {
           "id": "l-motivation-fit-k1",
-          "prompt": "Which answer to \"Why Customer Success?\" is strongest?",
+          "prompt": "Which opening line is best for \"Why customer success?\"",
           "options": [
-            "I like talking to people and helping them.",
-            "It pays better than support.",
-            "I saw how much better onboarding reduced tickets, and I want to own that journey.",
-            "I'm not sure yet, I want to try it."
+            "I'm a people person and I love to chat.",
+            "At [your company], I helped a customer who almost cancelled, and they renewed.",
+            "I didn't get a sales job, so I tried this.",
+            "Customer success is a growing field with good pay."
           ],
-          "answer": 2,
-          "right": "Đúng, câu trả lời này có lý do thật, có ví dụ cụ thể và cho thấy bạn hiểu vai trò.",
-          "wrong": "Hãy chọn câu có trải nghiệm thật và cho thấy bạn hiểu CSM thực sự làm gì."
+          "answer": 1,
+          "right": "Đúng, câu này mở đầu bằng một khoảnh khắc có thật và có kết quả.",
+          "wrong": "Hãy chọn câu kể một sự việc cụ thể trong công việc thật."
         },
         {
           "id": "l-motivation-fit-k2",
-          "prompt": "What is the interviewer mainly checking with this question?",
+          "prompt": "What is the best order for your answer?",
           "options": [
-            "That you chose this career on purpose and will stay",
-            "Your salary expectations",
-            "Your technical skills",
-            "How many companies you applied to"
+            "Your salary needs, then your skills, then the company",
+            "A real moment, what you enjoy, the customer's goal, this company, your future",
+            "Your whole career from school to today",
+            "The company's history, then your hobbies"
           ],
-          "answer": 0,
-          "right": "Chính xác, họ muốn biết bạn chọn nghề này có chủ đích và sẽ gắn bó lâu dài.",
-          "wrong": "Hãy nhớ lại phần \"why\" của chủ đề này: điều gì khiến nhà tuyển dụng lo lắng khi tuyển người?"
+          "answer": 1,
+          "right": "Đúng, thứ tự này đi từ câu chuyện thật đến tương lai của bạn ở công ty.",
+          "wrong": "Hãy nghĩ: bắt đầu bằng gì, và kết thúc bằng điều gì cho thấy bạn sẽ ở lại?"
+        },
+        {
+          "id": "l-motivation-fit-k3",
+          "prompt": "What is the interviewer really listening for?",
+          "options": [
+            "That you know every product feature already",
+            "That you chose this work on purpose and plan to stay",
+            "That you never had problems with customers",
+            "That you can talk for a long time"
+          ],
+          "answer": 1,
+          "right": "Đúng, họ muốn biết bạn chọn nghề có chủ đích và sẽ gắn bó.",
+          "wrong": "Hãy nhớ lại câu mở đầu của bài học về điều người phỏng vấn thật sự muốn nghe."
         }
       ]
     },
     {
       "id": "l-health-metrics",
       "topic": "health-metrics",
-      "title": "Turn health data into action",
-      "titleTranslation": "Biến dữ liệu sức khỏe khách hàng thành hành động",
+      "title": "Read the data, then act on it",
+      "titleTranslation": "Đọc dữ liệu, rồi hành động",
+      "hook": {
+        "text": "The interviewer wants to hear that you don't just watch numbers. They listen for this: you notice a warning sign, find the reason, talk to the customer, and change the result.",
+        "translation": "Người phỏng vấn muốn biết bạn không chỉ nhìn con số. Họ lắng nghe điều này: bạn nhận ra dấu hiệu cảnh báo, tìm ra lý do, nói chuyện với khách hàng và thay đổi được kết quả."
+      },
       "points": [
         {
-          "text": "Name the signals you watch: product usage, health score, NPS, support tickets, and changes in key contacts.",
-          "translation": "Nêu tên các tín hiệu bạn theo dõi: mức sử dụng sản phẩm, health score, NPS, số yêu cầu hỗ trợ và thay đổi người liên hệ chính."
+          "text": "Say exactly which data you watched: health score, logins, feature usage or NPS (a score showing how likely customers are to recommend you). Clear names show you really use data. For example: 'Logins dropped by [X%] in two weeks.'",
+          "translation": "Nói rõ bạn đã theo dõi dữ liệu nào: điểm sức khỏe khách hàng (health score), số lần đăng nhập, mức dùng tính năng hay NPS (điểm cho biết khách có muốn giới thiệu bạn không). Gọi tên rõ cho thấy bạn thật sự dùng dữ liệu. Ví dụ: 'Số lần đăng nhập giảm [X%] trong hai tuần.'",
+          "title": "Name the signal",
+          "titleTranslation": "Gọi tên tín hiệu",
+          "better": {
+            "weak": "I noticed the customer seemed a bit unhappy.",
+            "good": "Their health score dropped from [score] to [score], and weekly logins fell by [X%].",
+            "why": "Câu tốt chỉ ra đúng con số bạn thấy, nên người nghe tin bạn dựa vào dữ liệu."
+          }
         },
         {
-          "text": "Always connect data to an action: \"I saw X, so I did Y, and the result was Z.\"",
-          "translation": "Luôn nối dữ liệu với hành động: \"Tôi thấy X, nên tôi làm Y, và kết quả là Z.\""
+          "text": "A number tells you what happened, not why. Explain how you found the real cause. For example: 'Their main user had left, so nobody used the reports.'",
+          "translation": "Con số cho bạn biết điều gì đã xảy ra, không cho biết vì sao. Hãy giải thích bạn đã tìm ra nguyên nhân thật như thế nào. Ví dụ: 'Người dùng chính của họ đã nghỉ việc, nên không ai dùng báo cáo nữa.'",
+          "title": "Find the why",
+          "titleTranslation": "Tìm ra lý do",
+          "better": {
+            "weak": "The score was low, so I knew they would churn.",
+            "good": "I looked at who was logging in and saw that their main user had left the company.",
+            "why": "Câu tốt cho thấy bạn đào sâu tìm nguyên nhân, không vội kết luận."
+          }
         },
         {
-          "text": "Say that data is a starting point. You still call the customer to understand the real story behind the number.",
-          "translation": "Nói rằng dữ liệu chỉ là điểm khởi đầu. Bạn vẫn gọi cho khách hàng để hiểu câu chuyện thật đằng sau con số."
+          "text": "Show a clear action, done soon, with a real person. The role wants data-informed work, but a human way of talking. For example: 'I called the new manager the same day.'",
+          "translation": "Cho thấy một hành động rõ ràng, làm sớm, với một người cụ thể. Vị trí này cần làm việc dựa trên dữ liệu nhưng giao tiếp có tình người. Ví dụ: 'Tôi gọi cho quản lý mới ngay trong ngày.'",
+          "title": "Act fast and personally",
+          "titleTranslation": "Hành động nhanh và trực tiếp",
+          "better": {
+            "weak": "I sent them an automatic email about our features.",
+            "good": "I called their new manager that day and booked a 30-minute training for the team.",
+            "why": "Câu tốt cho thấy bạn chủ động và nói chuyện trực tiếp, không chỉ gửi thư tự động."
+          }
         },
         {
-          "text": "If you used a CRM or CS platform (Salesforce, HubSpot, Gainsight), mention it briefly. If not, say how you tracked it, e.g. in a spreadsheet.",
-          "translation": "Nếu bạn đã dùng CRM hoặc nền tảng CS (Salesforce, HubSpot, Gainsight), hãy nhắc ngắn gọn. Nếu chưa, hãy nói bạn đã theo dõi bằng cách nào, ví dụ bằng bảng tính."
+          "text": "Finish the story with a number that changed. Use words like renewal, adoption or churn. For example: 'Usage was back to [X%], and they renewed for [one year].'",
+          "translation": "Kết thúc câu chuyện bằng một con số đã thay đổi. Dùng các từ như gia hạn, mức độ sử dụng hay khách rời đi. Ví dụ: 'Mức sử dụng trở lại [X%] và họ gia hạn thêm [một năm].'",
+          "title": "Show the result",
+          "titleTranslation": "Nêu kết quả",
+          "better": {
+            "weak": "In the end, things got better.",
+            "good": "After one month, usage was back to [X%], and they renewed for [one more year].",
+            "why": "Câu tốt chứng minh hành động của bạn có kết quả đo được."
+          }
+        },
+        {
+          "text": "Add what you changed so it happens less often. This shows ownership, which the company values. For example: 'Now I get an alert when a key user stops logging in.'",
+          "translation": "Nói thêm bạn đã thay đổi gì để việc này ít xảy ra hơn. Điều này cho thấy tinh thần chủ động, điều công ty coi trọng. Ví dụ: 'Bây giờ tôi nhận cảnh báo khi một người dùng chính ngừng đăng nhập.'",
+          "title": "Prevent it next time",
+          "titleTranslation": "Phòng ngừa cho lần sau",
+          "better": {
+            "weak": "After that, I just went back to my normal work.",
+            "good": "After that, I set up an alert for when a key user stops logging in, so I can act earlier.",
+            "why": "Câu tốt cho thấy bạn học được từ sự việc và cải thiện cách làm."
+          }
         }
       ],
+      "avoid": [
+        {
+          "say": "I look at lots of metrics.",
+          "instead": "I watch three signals every week: health score, logins and NPS.",
+          "why": "'Rất nhiều chỉ số' nghe mơ hồ; nêu tên cụ thể thì đáng tin hơn."
+        },
+        {
+          "say": "The data said everything was fine.",
+          "instead": "The health score looked fine, but I also asked the customer how things were going.",
+          "why": "Tin hoàn toàn vào con số mà không hỏi khách cho thấy bạn thiếu sự quan tâm thật."
+        },
+        {
+          "say": "The customer was just difficult.",
+          "instead": "The customer was frustrated because the setup took longer than we promised.",
+          "why": "Đổ lỗi cho khách hàng đi ngược tinh thần 'khách hàng là trên hết'."
+        },
+        {
+          "say": "The score was low, so I waited to see what happened.",
+          "instead": "The score was low, so I called them the same week.",
+          "why": "Chờ đợi cho thấy bạn thiếu chủ động, trong khi vị trí này cần hành động sớm."
+        },
+        {
+          "say": "Our NPS was good.",
+          "instead": "Our NPS went from [X] to [Y] in [number] months.",
+          "why": "'Tốt' không chứng minh được gì; con số trước và sau mới thuyết phục."
+        },
+        {
+          "say": "Renewals are the sales team's job.",
+          "instead": "I worked with the sales team to prepare the renewal early.",
+          "why": "Đẩy trách nhiệm cho bộ phận khác làm bạn trông thiếu tinh thần làm chủ công việc."
+        }
+      ],
+      "spot": {
+        "sentences": [
+          "Last quarter, one customer's NPS dropped from [X] to [Y].",
+          "I read their comments and saw that support replies were too slow for them.",
+          "The numbers looked bad, so I waited a few weeks to see if they got better.",
+          "Later, we set up a weekly call and a faster support channel for them.",
+          "Their NPS went back up to [Z], and they renewed."
+        ],
+        "wrong": 2,
+        "fix": "I called their main contact that week and asked what we could do better.",
+        "why": "Câu này cho thấy bạn chờ đợi thay vì hành động sớm và trực tiếp với khách hàng."
+      },
+      "recap": {
+        "lines": [
+          {
+            "text": "Name the exact signal you saw.",
+            "translation": "Gọi tên đúng tín hiệu bạn thấy."
+          },
+          {
+            "text": "Find the why, then act fast.",
+            "translation": "Tìm lý do, rồi hành động nhanh."
+          },
+          {
+            "text": "End with a number that changed.",
+            "translation": "Kết bằng một con số đã thay đổi."
+          }
+        ],
+        "memory": "See it, ask why, act, prove it. (Thấy – Hỏi vì sao – Hành động – Chứng minh bằng con số.)"
+      },
       "phrases": [
         {
-          "en": "I review my accounts' health scores every [Monday].",
-          "translation": "Tôi xem lại health score của các tài khoản vào mỗi [thứ Hai]."
+          "en": "I noticed that [metric] dropped from [X] to [Y] in [time].",
+          "translation": "Tôi nhận thấy [chỉ số] giảm từ [X] xuống [Y] trong [khoảng thời gian]."
         },
         {
-          "en": "The data told me something had changed, so I reached out.",
-          "translation": "Dữ liệu cho tôi biết có điều gì đó đã thay đổi, nên tôi đã liên hệ khách hàng."
+          "en": "I looked closer and found that [real cause].",
+          "translation": "Tôi xem kỹ hơn và phát hiện ra rằng [nguyên nhân thật]."
         },
         {
-          "en": "A drop in usage is usually my first warning sign.",
-          "translation": "Mức sử dụng giảm thường là dấu hiệu cảnh báo đầu tiên của tôi."
+          "en": "I reached out to [person] the same day to understand what was going on.",
+          "translation": "Tôi liên hệ với [người] ngay trong ngày để hiểu chuyện gì đang xảy ra."
         },
         {
-          "en": "I combine the numbers with what I hear from the customer.",
-          "translation": "Tôi kết hợp con số với những gì tôi nghe được từ khách hàng."
+          "en": "Together, we agreed on a [number]-day plan to [goal].",
+          "translation": "Chúng tôi cùng thống nhất một kế hoạch [số] ngày để [mục tiêu]."
         },
         {
-          "en": "I tracked this in [HubSpot / a shared spreadsheet].",
-          "translation": "Tôi theo dõi việc này trên [HubSpot / một bảng tính dùng chung]."
+          "en": "As a result, [metric] went back to [X], and they renewed.",
+          "translation": "Kết quả là [chỉ số] trở lại mức [X], và họ đã gia hạn."
+        },
+        {
+          "en": "Since then, I [new habit] so I can spot this earlier.",
+          "translation": "Từ đó, tôi [thói quen mới] để phát hiện vấn đề sớm hơn."
         }
       ],
       "mistakes": [
         {
-          "text": "Listing metrics without saying what you did with them.",
-          "translation": "Liệt kê các chỉ số mà không nói bạn đã làm gì với chúng."
+          "text": "Only talking about the numbers and never saying what you did. The interviewer hears a report, not an action.",
+          "translation": "Chỉ nói về con số mà không nói bạn đã làm gì. Người phỏng vấn nghe như một bản báo cáo, không phải một hành động."
         },
         {
-          "text": "Trusting the health score completely and never checking with the customer.",
-          "translation": "Tin hoàn toàn vào health score mà không bao giờ hỏi lại khách hàng."
+          "text": "Missing the result. The story stops at 'I called them' and never says if the customer renewed.",
+          "translation": "Thiếu kết quả. Câu chuyện dừng ở 'tôi đã gọi cho họ' mà không nói khách có gia hạn hay không."
         },
         {
-          "text": "Pretending to know a tool you have never used.",
-          "translation": "Giả vờ biết một công cụ mà bạn chưa từng dùng."
+          "text": "Speaking in general, like 'I usually check data', instead of telling one real example with STAR.",
+          "translation": "Nói chung chung kiểu 'tôi thường xem dữ liệu' thay vì kể một ví dụ thật theo cấu trúc STAR."
         }
       ],
       "example": {
-        "question": "How do you use data to manage your accounts?",
-        "answer": "Every [Monday] I check usage and health scores for my [35] accounts in [HubSpot]. If an account drops into red, I look at what changed, like fewer active users or more tickets, and then I call the main contact. Once, a low NPS score of [4] led me to find a reporting problem. We fixed it together, and their score went up to [8] the next quarter."
+        "question": "Tell me about a time you used data to help a customer who was at risk.",
+        "answer": "At [your company], I checked our health scores every Monday. One account dropped from [score] to [score] in two weeks, and logins fell by [X%]. I looked closer and saw that their main user had left, so nobody was using the new reports. I called their new manager the same day, booked a short training for the team, and we agreed on a 30-day plan together. After one month, usage was back to [X%], and they renewed for [one more year]. Since then, I set an alert when a key user stops logging in, so I can act even earlier.",
+        "parts": [
+          {
+            "point": 0,
+            "text": "At [your company], I checked our health scores every Monday. One account dropped from [score] to [score] in two weeks, and logins fell by [X%]."
+          },
+          {
+            "point": 1,
+            "text": "I looked closer and saw that their main user had left, so nobody was using the new reports."
+          },
+          {
+            "point": 2,
+            "text": "I called their new manager the same day, booked a short training for the team, and we agreed on a 30-day plan together."
+          },
+          {
+            "point": 3,
+            "text": "After one month, usage was back to [X%], and they renewed for [one more year]."
+          },
+          {
+            "point": 4,
+            "text": "Since then, I set an alert when a key user stops logging in, so I can act even earlier."
+          }
+        ]
       },
       "quiz": [
         {
           "id": "l-health-metrics-k1",
-          "prompt": "Which structure best shows you are data-informed?",
+          "prompt": "Which sentence best shows you use data well?",
           "options": [
-            "I know many metrics like NPS, CSAT and DAU.",
-            "I saw usage drop, so I called the customer, and usage recovered.",
-            "I always trust the health score.",
-            "Our company had a very good dashboard."
+            "I look at lots of metrics every day.",
+            "I'm very good with numbers.",
+            "The data usually tells me everything.",
+            "Weekly logins fell by [X%], so I called the customer to find out why."
           ],
-          "answer": 1,
-          "right": "Đúng, cấu trúc \"thấy – làm – kết quả\" cho thấy bạn biến dữ liệu thành hành động.",
-          "wrong": "Biết tên chỉ số chưa đủ, hãy chọn câu cho thấy bạn đã làm gì với dữ liệu."
+          "answer": 3,
+          "right": "Đúng, câu này nêu tín hiệu cụ thể và cho thấy bạn hành động ngay.",
+          "wrong": "Gợi ý: chọn câu có cả một con số cụ thể và một hành động."
         },
         {
           "id": "l-health-metrics-k2",
-          "prompt": "An account's health score is green, but the customer sounds unhappy on a call. What do you do?",
+          "prompt": "Which structure works best for a data story?",
           "options": [
-            "Trust the score, it is green",
-            "Wait for the next QBR",
-            "Ask Sales to call them",
-            "Dig deeper with the customer and update your risk view"
+            "Signal, cause, action, result, prevention",
+            "Result first, then nothing else",
+            "A list of all the tools you use",
+            "Signal, then blame the customer"
           ],
-          "answer": 3,
-          "right": "Chính xác, dữ liệu chỉ là điểm khởi đầu, điều khách hàng nói cũng là một tín hiệu quan trọng.",
-          "wrong": "Hãy nhớ văn hóa \"data-informed, but human\": con số không phải lúc nào cũng nói hết."
+          "answer": 0,
+          "right": "Đúng, đi từ tín hiệu đến lý do, hành động, kết quả và phòng ngừa là câu chuyện đầy đủ.",
+          "wrong": "Gợi ý: một câu chuyện tốt cần có đầu, giữa và một kết quả rõ ràng."
+        },
+        {
+          "id": "l-health-metrics-k3",
+          "prompt": "What is the interviewer really listening for here?",
+          "options": [
+            "How many dashboards you know",
+            "That you turn data into action and a better result for the customer",
+            "That you prefer data over talking to people",
+            "That you never had an at-risk customer"
+          ],
+          "answer": 1,
+          "right": "Đúng, họ muốn thấy bạn biến dữ liệu thành hành động và kết quả tốt cho khách hàng.",
+          "wrong": "Gợi ý: nhớ rằng vị trí này cần cả dữ liệu lẫn cách giao tiếp có tình người."
         }
       ]
     },
@@ -3014,380 +3819,919 @@
       "id": "l-renewals-expansion",
       "topic": "renewals-expansion",
       "title": "Grow accounts without being pushy",
-      "titleTranslation": "Phát triển tài khoản mà không gây áp lực",
+      "titleTranslation": "Phát triển tài khoản mà không ép khách hàng",
+      "hook": {
+        "text": "The interviewer wants to hear that you plan renewals early and grow accounts from a real customer need. They also listen for good teamwork with Sales.",
+        "translation": "Người phỏng vấn muốn nghe rằng bạn chuẩn bị gia hạn từ sớm và phát triển tài khoản dựa trên nhu cầu thật của khách hàng. Họ cũng chú ý xem bạn có phối hợp tốt với đội Sales không."
+      },
       "points": [
         {
-          "text": "Start renewal work early, around [90–120] days before the date, by reviewing value delivered and risks.",
-          "translation": "Bắt đầu chuẩn bị gia hạn sớm, khoảng [90–120] ngày trước hạn, bằng cách xem lại giá trị đã mang lại và các rủi ro."
+          "text": "Say when you start working on a renewal, for example about 90 days before the date. This shows ownership: you plan ahead and don't wait to be chased. Late surprises are the main reason renewals fail.",
+          "translation": "Hãy nói bạn bắt đầu chuẩn bị gia hạn khi nào, ví dụ khoảng 90 ngày trước hạn. Điều này thể hiện tinh thần trách nhiệm: bạn lên kế hoạch trước, không đợi bị nhắc. Những bất ngờ vào phút chót là lý do chính khiến việc gia hạn thất bại.",
+          "title": "Prepare the renewal early",
+          "titleTranslation": "Chuẩn bị gia hạn từ sớm",
+          "better": {
+            "weak": "I usually send the contract a week before it ends.",
+            "good": "I start preparing for a renewal about [90] days before the date.",
+            "why": "Câu tốt cho thấy bạn chủ động và có kế hoạch, không để nước đến chân mới nhảy."
+          }
         },
         {
-          "text": "Find expansion through customer needs: new teams, new goals or users hitting limits. Upsell should solve a real problem.",
-          "translation": "Tìm cơ hội mở rộng từ nhu cầu của khách hàng: đội mới, mục tiêu mới hoặc người dùng chạm giới hạn. Upsell phải giải quyết một vấn đề thật."
+          "text": "Before you talk about price, show what the customer gained. A good place is the QBR (a business review meeting every three months). For example: \"Your team saves [a number] hours a week.\"",
+          "translation": "Trước khi nói về giá, hãy cho khách hàng thấy họ đã đạt được gì. Một dịp tốt là buổi QBR (buổi họp đánh giá kinh doanh mỗi quý). Ví dụ: \"Đội của anh/chị tiết kiệm được [một con số] giờ mỗi tuần.\"",
+          "title": "Show value in their numbers",
+          "titleTranslation": "Cho thấy giá trị bằng con số của họ",
+          "better": {
+            "weak": "I told them our product is great value for money.",
+            "good": "In the QBR, I showed them they saved [a number] hours a week.",
+            "why": "Câu tốt dùng kết quả thật của khách hàng, đáng tin hơn nhiều so với lời khen chung chung."
+          }
         },
         {
-          "text": "Explain how you bring Sales in at the right moment and who owns what, so the customer has a smooth experience.",
-          "translation": "Giải thích cách bạn mời đội Sales tham gia đúng lúc và ai phụ trách phần nào, để khách hàng có trải nghiệm liền mạch."
+          "text": "Suggest more only when the customer has a clear need. Good signs are a user limit they keep hitting, or a new team that wants access. Ask questions first, then suggest.",
+          "translation": "Chỉ đề xuất thêm khi khách hàng có nhu cầu rõ ràng. Dấu hiệu tốt là họ liên tục chạm giới hạn số người dùng, hoặc có một đội mới muốn được sử dụng. Hãy hỏi trước, rồi mới đề xuất.",
+          "title": "Sell from a real need",
+          "titleTranslation": "Đề xuất dựa trên nhu cầu thật",
+          "better": {
+            "weak": "I told them they had to buy the bigger plan.",
+            "good": "I noticed they were close to their user limit, so I asked if more people needed access.",
+            "why": "Câu tốt bắt đầu từ nhu cầu của khách hàng, nên không bị xem là ép mua."
+          }
         },
         {
-          "text": "Even without sales experience, prepare one example of spotting a need and passing a good lead to Sales.",
-          "translation": "Dù chưa có kinh nghiệm bán hàng, hãy chuẩn bị một ví dụ về việc phát hiện nhu cầu và chuyển một cơ hội tốt cho đội Sales."
+          "text": "Show that you work as a team with Sales. You build trust and find the need; Sales helps with pricing and the contract. For example: \"When the customer was ready, I brought in our sales rep.\"",
+          "translation": "Hãy cho thấy bạn làm việc cùng đội Sales như một đội. Bạn xây dựng niềm tin và tìm ra nhu cầu; Sales hỗ trợ về giá và hợp đồng. Ví dụ: \"Khi khách hàng đã sẵn sàng, tôi mời bạn phụ trách bán hàng cùng tham gia.\"",
+          "title": "Bring in Sales at the right time",
+          "titleTranslation": "Mời đội Sales vào đúng lúc",
+          "better": {
+            "weak": "Pricing isn't my job, so I left it to Sales.",
+            "good": "Once the customer was ready, I brought in our sales rep to talk about pricing.",
+            "why": "Câu tốt cho thấy bạn phối hợp chủ động với Sales, không đẩy việc cho người khác."
+          }
+        },
+        {
+          "text": "End with the renewal and the growth, in numbers. Add one line about how the customer felt. For example: \"They added [a number] users, and they asked for it themselves.\"",
+          "translation": "Kết thúc bằng kết quả gia hạn và mức tăng trưởng, bằng con số. Thêm một câu về cảm nhận của khách hàng. Ví dụ: \"Họ thêm [một con số] người dùng, và chính họ là người đề nghị.\"",
+          "title": "Give the result in numbers",
+          "titleTranslation": "Nêu kết quả bằng con số",
+          "better": {
+            "weak": "The renewal went fine.",
+            "good": "They renewed for [one year] and the account grew by [a number] percent.",
+            "why": "Câu tốt có số liệu rõ ràng, cho thấy đóng góp thực sự của bạn."
+          }
         }
       ],
+      "avoid": [
+        {
+          "say": "I upsold them.",
+          "instead": "I helped them see a need for [more users], and they chose to grow.",
+          "why": "\"Upsold\" nghe như ép bán; câu sửa đặt khách hàng ở vị trí người tự quyết định."
+        },
+        {
+          "say": "I'm not a salesperson, so money isn't my job.",
+          "instead": "I work with Sales so the customer gets the right plan at the right time.",
+          "why": "Công việc này cần phối hợp với Sales về gia hạn; câu sửa cho thấy bạn sẵn sàng làm việc nhóm."
+        },
+        {
+          "say": "I gave them a big discount so they would stay.",
+          "instead": "I showed them the value they got, so price became a smaller question.",
+          "why": "Giảm giá lớn không giải quyết vấn đề gốc; cho thấy giá trị mới là cách bền vững."
+        },
+        {
+          "say": "I just send the renewal contract a week before.",
+          "instead": "I start preparing renewals about [90] days before the date.",
+          "why": "Chuẩn bị muộn cho thấy thiếu chủ động, trái với tinh thần \"ownership\"."
+        },
+        {
+          "say": "I always hit my upsell target.",
+          "instead": "Last year, I helped grow [a number] accounts by [a number] percent.",
+          "why": "Lời khẳng định chung chung khó tin; con số cụ thể thuyết phục hơn."
+        }
+      ],
+      "spot": {
+        "sentences": [
+          "One customer was close to their renewal date.",
+          "Two months before, I reviewed their usage and health score.",
+          "I saw they used the product every day and were close to their user limit.",
+          "So I told them they had to buy the bigger plan before the renewal.",
+          "They renewed and added [a number] users."
+        ],
+        "wrong": 3,
+        "fix": "So I asked if more people needed access, and showed what the bigger plan could give them.",
+        "why": "Câu này nghe như ép khách hàng mua, trái với nguyên tắc đề xuất dựa trên nhu cầu thật."
+      },
+      "recap": {
+        "lines": [
+          {
+            "text": "Start renewals early, about 90 days before.",
+            "translation": "Bắt đầu gia hạn sớm, khoảng 90 ngày trước."
+          },
+          {
+            "text": "Show value first, then suggest more.",
+            "translation": "Cho thấy giá trị trước, rồi mới đề xuất thêm."
+          },
+          {
+            "text": "Grow from their need, together with Sales.",
+            "translation": "Mở rộng từ nhu cầu của họ, cùng với Sales."
+          }
+        ],
+        "memory": "Value before volume. (Giá trị trước, số lượng sau: luôn cho khách hàng thấy giá trị trước khi đề xuất mua thêm.)"
+      },
       "phrases": [
         {
-          "en": "I start preparing for renewals about [three months] ahead.",
-          "translation": "Tôi bắt đầu chuẩn bị cho việc gia hạn trước khoảng [ba tháng]."
+          "en": "I start preparing for a renewal about [90] days before the date.",
+          "translation": "Tôi bắt đầu chuẩn bị gia hạn khoảng [90] ngày trước hạn."
         },
         {
-          "en": "I noticed they were close to their user limit.",
-          "translation": "Tôi nhận thấy họ sắp chạm giới hạn số người dùng."
+          "en": "In the QBR, I showed them [a clear result].",
+          "translation": "Trong buổi QBR, tôi cho họ thấy [một kết quả rõ ràng]."
         },
         {
-          "en": "It made sense to bring in our Account Executive at that point.",
-          "translation": "Vào thời điểm đó, việc mời Account Executive của chúng tôi tham gia là hợp lý."
+          "en": "I noticed they were close to [a limit], so I asked what they needed.",
+          "translation": "Tôi nhận thấy họ sắp chạm [một giới hạn], nên tôi hỏi họ cần gì."
         },
         {
-          "en": "Expansion should follow value, not the other way around.",
-          "translation": "Mở rộng hợp đồng phải đến sau giá trị, chứ không phải ngược lại."
+          "en": "Once the customer was ready, I brought in our sales team.",
+          "translation": "Khi khách hàng đã sẵn sàng, tôi mời đội Sales cùng tham gia."
         },
         {
-          "en": "That conversation led to a [20%] increase in their contract.",
-          "translation": "Cuộc trao đổi đó giúp hợp đồng của họ tăng [20%]."
+          "en": "The account grew by [a number] percent.",
+          "translation": "Tài khoản đã tăng trưởng [một con số] phần trăm."
+        },
+        {
+          "en": "My goal is for the customer to want to grow, not to feel pushed.",
+          "translation": "Mục tiêu của tôi là để khách hàng muốn mở rộng, chứ không cảm thấy bị ép."
         }
       ],
       "mistakes": [
         {
-          "text": "Sounding like a salesperson pushing products the customer doesn't need.",
-          "translation": "Nghe như người bán hàng ép khách mua sản phẩm họ không cần."
+          "text": "Talking only about the deal and the money. Always connect the growth to the customer's own goal or result.",
+          "translation": "Chỉ nói về hợp đồng và tiền. Hãy luôn gắn việc mở rộng với mục tiêu hoặc kết quả của chính khách hàng."
         },
         {
-          "text": "Saying \"renewals are Sales' job\" and showing no interest in the commercial side.",
-          "translation": "Nói \"gia hạn là việc của Sales\" và không quan tâm đến mặt thương mại của vai trò."
+          "text": "Saying the renewal \"just happened\". Explain the steps you took before the date.",
+          "translation": "Nói rằng việc gia hạn \"tự nhiên diễn ra\". Hãy giải thích các bước bạn đã làm trước hạn."
         },
         {
-          "text": "Starting the renewal conversation only a few weeks before the contract ends.",
-          "translation": "Chỉ bắt đầu nói chuyện gia hạn vài tuần trước khi hợp đồng hết hạn."
+          "text": "Leaving Sales out of the story, or taking all the credit. Show clearly who did what.",
+          "translation": "Không nhắc đến đội Sales, hoặc nhận hết công về mình. Hãy cho thấy rõ ai đã làm gì."
         }
       ],
       "example": {
-        "question": "Tell me about a time you found an upsell opportunity.",
-        "answer": "During a QBR at [my last company], a customer mentioned their [marketing] team was still using spreadsheets for reporting. I asked a few questions and saw our [analytics add-on] could save them hours each week. I shared a short summary with our Account Executive and set up a joint call. They added [15] seats and the add-on, about a [25%] increase in contract value."
+        "question": "Tell me about a time you renewed or grew a customer account.",
+        "answer": "At [company name], I managed a customer whose renewal was in [three] months. I started early. In our QBR, I showed them what they had gained, for example [a result, like hours saved each week]. During the meeting, their manager said two other teams wanted to use the product too. I didn't push a bigger plan right away. First, I asked what those teams needed and set up a short trial for one team. When the trial went well, I brought in our sales rep to talk about pricing. The customer renewed for [one year] and added [a number] new users. That grew the account by [a number] percent. The best part was that the customer asked for it themselves.",
+        "parts": [
+          {
+            "point": 0,
+            "text": "At [company name], I managed a customer whose renewal was in [three] months. I started early."
+          },
+          {
+            "point": 1,
+            "text": "In our QBR, I showed them what they had gained, for example [a result, like hours saved each week]."
+          },
+          {
+            "point": 2,
+            "text": "During the meeting, their manager said two other teams wanted to use the product too. I didn't push a bigger plan right away. First, I asked what those teams needed and set up a short trial for one team."
+          },
+          {
+            "point": 3,
+            "text": "When the trial went well, I brought in our sales rep to talk about pricing."
+          },
+          {
+            "point": 4,
+            "text": "The customer renewed for [one year] and added [a number] new users. That grew the account by [a number] percent. The best part was that the customer asked for it themselves."
+          }
+        ]
       },
       "quiz": [
         {
           "id": "l-renewals-expansion-k1",
-          "prompt": "What is the best basis for an upsell conversation?",
+          "prompt": "Which sentence best shows you grow accounts without being pushy?",
           "options": [
-            "The sales team's quarterly target",
-            "A real need the customer has shared",
-            "A new feature that just launched",
-            "The customer's large budget"
+            "I always push the biggest plan first.",
+            "I upsold them as fast as I could.",
+            "I gave them a big discount to buy more.",
+            "I noticed they were close to their user limit, so I asked what they needed."
           ],
-          "answer": 1,
-          "right": "Đúng, upsell bền vững luôn bắt đầu từ nhu cầu thật của khách hàng.",
-          "wrong": "Hãy nhớ văn hóa customer-first: điều gì khiến khách hàng thấy việc mua thêm là hợp lý?"
+          "answer": 3,
+          "right": "Đúng rồi, câu này bắt đầu từ nhu cầu thật và đặt câu hỏi trước.",
+          "wrong": "Hãy tìm câu bắt đầu từ điều khách hàng cần, không phải điều bạn muốn bán."
         },
         {
           "id": "l-renewals-expansion-k2",
-          "prompt": "When should a CSM start preparing for a renewal?",
+          "prompt": "Which order is best for a renewal and expansion story?",
           "options": [
-            "One week before the end date",
-            "Only when the customer asks",
-            "After the contract ends",
-            "About three to four months before the end date"
+            "Price → contract → customer need",
+            "Prepare early → show value → find a need → bring in Sales → result",
+            "Result → discount → contract",
+            "Bring in Sales → price → show value"
           ],
-          "answer": 3,
-          "right": "Chính xác, bắt đầu sớm giúp bạn có thời gian xử lý rủi ro trước khi quá muộn.",
-          "wrong": "Hãy nghĩ xem nếu phát hiện rủi ro thì bạn cần bao nhiêu thời gian để khắc phục."
+          "answer": 1,
+          "right": "Chính xác, giá trị và nhu cầu đến trước, giá cả và Sales đến sau.",
+          "wrong": "Hãy nhớ câu \"Value before volume\" và xem thứ tự nào đặt giá trị lên đầu."
         },
         {
           "id": "l-renewals-expansion-k3",
-          "prompt": "You have never worked in sales. Which answer is best?",
+          "prompt": "What is the interviewer mainly listening for in this topic?",
           "options": [
-            "I haven't sold, but I spotted a need and brought Sales in, which led to [15] more seats.",
-            "Sales is not really my area.",
-            "I would learn sales if I had to.",
-            "I prefer not to talk about money with customers."
+            "How much you know about contract law",
+            "How many products you sold last month",
+            "That you plan ahead, grow from real needs and work well with Sales",
+            "That you can close deals without help from anyone"
           ],
-          "answer": 0,
-          "right": "Đúng rồi, câu này cho thấy bạn hiểu mặt thương mại dù chưa từng làm bán hàng.",
-          "wrong": "Hãy chọn câu biến điểm yếu thành một ví dụ cụ thể có kết quả."
+          "answer": 2,
+          "right": "Đúng, họ muốn một người chủ động, đặt khách hàng lên trước và làm việc nhóm tốt.",
+          "wrong": "Hãy nghĩ đến văn hóa của công ty: khách hàng trên hết và tinh thần trách nhiệm."
         }
       ]
     },
     {
       "id": "l-cross-team",
       "topic": "cross-team",
-      "title": "Be the bridge between teams",
-      "titleTranslation": "Làm cầu nối giữa các phòng ban",
+      "title": "Show you can work across Sales, Product and Support",
+      "titleTranslation": "Cho thấy bạn làm việc tốt với Sales, Product và Support",
+      "hook": {
+        "text": "The interviewer wants to see that you connect teams instead of blaming them. They listen for a shared goal, real data, and a clear agreement on who does what.",
+        "translation": "Người phỏng vấn muốn thấy bạn là người kết nối các đội, chứ không đổ lỗi cho họ. Họ chú ý xem bạn có nêu mục tiêu chung, dữ liệu thật, và một thỏa thuận rõ ràng về việc ai làm gì hay không."
+      },
       "points": [
         {
-          "text": "Show you understand each team's goals: Sales needs revenue, Product needs clear feedback, Support needs good context.",
-          "translation": "Cho thấy bạn hiểu mục tiêu của từng đội: Sales cần doanh thu, Product cần phản hồi rõ ràng, Support cần đủ thông tin bối cảnh."
+          "text": "Start by saying which teams were involved and what you all wanted. A shared goal turns a fight into teamwork. Example: 'Sales, Product and I all wanted this customer to renew.'",
+          "translation": "Hãy bắt đầu bằng việc nói những đội nào tham gia và tất cả mọi người cùng muốn điều gì. Một mục tiêu chung biến cuộc tranh cãi thành làm việc nhóm. Ví dụ: 'Sales, Product và tôi đều muốn khách hàng này gia hạn hợp đồng.'",
+          "title": "Name the shared goal",
+          "titleTranslation": "Nêu mục tiêu chung",
+          "better": {
+            "weak": "Sales and I had a big problem with each other.",
+            "good": "Sales and I had the same goal: a happy customer who renews.",
+            "why": "Bắt đầu bằng mục tiêu chung cho thấy bạn là người kết nối, không phải người gây xung đột."
+          }
         },
         {
-          "text": "When you share feedback with Product, bring evidence: how many customers, how much revenue, and the business impact.",
-          "translation": "Khi chuyển phản hồi cho Product, hãy kèm bằng chứng: bao nhiêu khách hàng, bao nhiêu doanh thu và ảnh hưởng đến kinh doanh."
+          "text": "Other teams listen when you bring numbers. Say how many customers are affected or how much revenue is at risk. Example: 'Twelve customers asked for this feature, worth about 80,000 a year.'",
+          "translation": "Các đội khác sẽ lắng nghe khi bạn đưa ra con số. Hãy nói bao nhiêu khách hàng bị ảnh hưởng hoặc bao nhiêu doanh thu có thể bị mất. Ví dụ: 'Mười hai khách hàng đã yêu cầu tính năng này, trị giá khoảng 80.000 mỗi năm.'",
+          "title": "Bring data, not opinions",
+          "titleTranslation": "Mang dữ liệu, không phải ý kiến",
+          "better": {
+            "weak": "I told Product that customers really want this.",
+            "good": "I showed Product that [a number] customers asked for it, worth about [a number] a year.",
+            "why": "Con số cụ thể giúp đội Product dễ ưu tiên hơn nhiều so với một ý kiến chung chung."
+          }
         },
         {
-          "text": "For disagreements, describe how you listened, found a shared goal and agreed on a next step, without drama.",
-          "translation": "Với bất đồng, hãy mô tả cách bạn lắng nghe, tìm mục tiêu chung và thống nhất bước tiếp theo, một cách nhẹ nhàng."
+          "text": "Each team has its own pressure. Sales has targets, Product has a plan for new features, and Support has a long queue. Example: 'I asked the product manager what was already planned this quarter.'",
+          "translation": "Mỗi đội đều có áp lực riêng. Sales có chỉ tiêu, Product có kế hoạch cho tính năng mới, còn Support có rất nhiều yêu cầu đang chờ. Ví dụ: 'Tôi hỏi quản lý sản phẩm xem quý này đã có những việc gì được lên kế hoạch.'",
+          "title": "Ask about their side",
+          "titleTranslation": "Hỏi về phía họ",
+          "better": {
+            "weak": "I told Support they had to fix it right away.",
+            "good": "I asked Support what was in their queue, and we agreed on a priority together.",
+            "why": "Hỏi về áp lực của họ cho thấy bạn tôn trọng đồng nghiệp, nên họ dễ hợp tác hơn."
+          }
         },
         {
-          "text": "Close the loop: tell the customer what happened with their feedback, even when the answer is \"not now\".",
-          "translation": "Khép lại vòng phản hồi: báo cho khách hàng biết phản hồi của họ được xử lý thế nào, kể cả khi câu trả lời là \"chưa phải lúc này\"."
+          "text": "End the meeting with names and dates. This shows ownership, and nothing gets lost between teams. Example: 'Product gave a date, Sales joined the call, and I sent the customer an update.'",
+          "translation": "Hãy kết thúc cuộc họp với tên người phụ trách và ngày cụ thể. Điều này cho thấy tinh thần trách nhiệm, và không có việc gì bị bỏ sót giữa các đội. Ví dụ: 'Product đưa ra ngày cụ thể, Sales tham gia cuộc gọi, còn tôi gửi thông tin cập nhật cho khách hàng.'",
+          "title": "Agree who does what",
+          "titleTranslation": "Thống nhất ai làm việc gì",
+          "better": {
+            "weak": "We all said we would help.",
+            "good": "We agreed that [person] would [task] by [date], and I would update the customer.",
+            "why": "'Mọi người sẽ giúp' rất mơ hồ; tên người và ngày cụ thể cho thấy bạn tổ chức công việc tốt."
+          }
+        },
+        {
+          "text": "Finish with the customer result and one thing you improved between teams. This shows you fix the process, not only the problem. Example: 'The customer renewed, and we started a handover call for every new deal.'",
+          "translation": "Hãy kết thúc bằng kết quả với khách hàng và một điều bạn đã cải thiện giữa các đội. Điều này cho thấy bạn sửa cả quy trình, chứ không chỉ sửa một vấn đề. Ví dụ: 'Khách hàng đã gia hạn, và chúng tôi bắt đầu có một cuộc gọi bàn giao cho mỗi hợp đồng mới.'",
+          "title": "Close the loop",
+          "titleTranslation": "Khép lại vòng việc",
+          "better": {
+            "weak": "So it worked out in the end.",
+            "good": "The customer renewed, and we added a short handover call between Sales and CS for every new deal.",
+            "why": "Câu tốt có cả kết quả lẫn một cải tiến lâu dài, nên mạnh hơn nhiều."
+          }
         }
       ],
+      "avoid": [
+        {
+          "say": "Sales always overpromises.",
+          "instead": "Sometimes what Sales promised and what we could deliver did not match, so I worked on that.",
+          "why": "Chê cả một đội nghe như đổ lỗi; người phỏng vấn có thể chính là người bên Sales."
+        },
+        {
+          "say": "Product never listens to us.",
+          "instead": "I learned that Product listens best when I bring numbers.",
+          "why": "Câu đầu nghe tiêu cực; câu sau cho thấy bạn học được cách làm việc hiệu quả."
+        },
+        {
+          "say": "I just did it myself because it was faster.",
+          "instead": "I asked [team] for help, so the fix would last.",
+          "why": "Tự làm hết cho thấy bạn không biết làm việc nhóm và giải pháp không bền."
+        },
+        {
+          "say": "That's not my job.",
+          "instead": "It was not my area, but I made sure the right person owned it.",
+          "why": "Công ty muốn người có tinh thần trách nhiệm, theo việc đến cùng."
+        },
+        {
+          "say": "We all worked together and it was fine.",
+          "instead": "I set up a meeting, shared the data, and we agreed on [plan].",
+          "why": "Câu quá chung chung không cho thấy vai trò cụ thể của bạn."
+        }
+      ],
+      "spot": {
+        "sentences": [
+          "A customer had many open tickets, and their health score was dropping.",
+          "Honestly, the Support team was just too slow.",
+          "I asked the Support lead what was in their queue that week.",
+          "We agreed that Support would fix the top two issues by Friday, and I would update the customer.",
+          "The health score went back up to [a number] the next month."
+        ],
+        "wrong": 1,
+        "fix": "Support had a long queue that month, so I asked how I could help them prioritize.",
+        "why": "Câu này đổ lỗi cho đội khác, trong khi người phỏng vấn muốn thấy bạn biết kết nối các đội."
+      },
+      "recap": {
+        "lines": [
+          {
+            "text": "Start with the goal you all share.",
+            "translation": "Bắt đầu bằng mục tiêu chung của mọi người."
+          },
+          {
+            "text": "Bring numbers and ask about their side.",
+            "translation": "Mang con số đến và hỏi về phía họ."
+          },
+          {
+            "text": "Agree on names and dates, then close the loop.",
+            "translation": "Thống nhất tên người, ngày cụ thể, rồi khép lại vòng việc."
+          }
+        ],
+        "memory": "Goal, Data, Deal, Loop. (Mục tiêu chung – Dữ liệu – Thỏa thuận ai làm gì – Khép lại vòng việc. Hãy tưởng tượng bạn là cây cầu nối các đội.)"
+      },
       "phrases": [
         {
-          "en": "I brought data to the Product team: [six] accounts worth [$200k] were asking for it.",
-          "translation": "Tôi mang dữ liệu đến đội Product: [sáu] tài khoản trị giá [$200k] đang yêu cầu tính năng này."
+          "en": "Our shared goal was [goal, e.g. keeping the customer].",
+          "translation": "Mục tiêu chung của chúng tôi là [mục tiêu, ví dụ: giữ khách hàng]."
         },
         {
-          "en": "We had different priorities, so I focused on our shared goal.",
-          "translation": "Chúng tôi có ưu tiên khác nhau, nên tôi tập trung vào mục tiêu chung."
+          "en": "I brought data: [a number] customers asked for [feature].",
+          "translation": "Tôi đưa ra dữ liệu: [số] khách hàng đã yêu cầu [tính năng]."
         },
         {
-          "en": "I made sure Support had the full context before the call.",
-          "translation": "Tôi đảm bảo đội Support có đầy đủ thông tin bối cảnh trước cuộc gọi."
+          "en": "I asked what mattered most to their team right now.",
+          "translation": "Tôi hỏi điều gì đang quan trọng nhất với đội của họ lúc này."
         },
         {
-          "en": "I always close the loop with the customer.",
-          "translation": "Tôi luôn phản hồi lại cho khách hàng để khép lại vấn đề."
+          "en": "We agreed that [person] would [task] by [date].",
+          "translation": "Chúng tôi thống nhất rằng [người] sẽ làm [việc] trước [ngày]."
         },
         {
-          "en": "We agreed on who owns each part of the account.",
-          "translation": "Chúng tôi thống nhất ai phụ trách phần nào của tài khoản."
+          "en": "I shared the update with the customer and with [team].",
+          "translation": "Tôi đã gửi thông tin cập nhật cho khách hàng và cho [đội]."
+        },
+        {
+          "en": "To stop this happening again, we started [a short process].",
+          "translation": "Để chuyện này không lặp lại, chúng tôi bắt đầu [một quy trình ngắn]."
         }
       ],
       "mistakes": [
         {
-          "text": "Complaining about other teams, for example \"Product never listens.\"",
-          "translation": "Phàn nàn về đội khác, ví dụ \"Product chẳng bao giờ lắng nghe.\""
+          "text": "Telling the story as a fight about who was right. Focus on the shared goal and how you solved it together.",
+          "translation": "Kể câu chuyện như một cuộc tranh cãi xem ai đúng. Hãy tập trung vào mục tiêu chung và cách các bên cùng giải quyết."
         },
         {
-          "text": "Passing on every customer request without filtering or adding context.",
-          "translation": "Chuyển mọi yêu cầu của khách hàng mà không chọn lọc hay bổ sung bối cảnh."
+          "text": "Hiding your part behind 'we'. Say clearly what you did: you collected the data, set up the meeting, updated the customer.",
+          "translation": "Giấu vai trò của mình sau chữ 'chúng tôi'. Hãy nói rõ bạn đã làm gì: thu thập dữ liệu, sắp xếp cuộc họp, cập nhật cho khách hàng."
         },
         {
-          "text": "Forgetting to tell the customer what happened after you shared their feedback.",
-          "translation": "Quên báo lại cho khách hàng sau khi bạn đã chuyển phản hồi của họ."
+          "text": "Ending without a result or a lesson. Add the customer result and one process you improved.",
+          "translation": "Kết thúc mà không có kết quả hay bài học. Hãy thêm kết quả với khách hàng và một quy trình bạn đã cải thiện."
         }
       ],
       "example": {
-        "question": "Tell me about a time you worked with the Product team.",
-        "answer": "Several customers at [my last company] asked for a [bulk export] feature. Instead of sending single requests, I collected them in one document: [six] accounts, about [$200k] in yearly revenue, and the main use case. I presented it in a short meeting with the Product manager. It was added to the next quarter's roadmap, and I updated each customer personally. Two of them mentioned it as a reason to renew."
+        "question": "Tell me about a time you worked with Sales or Product to help a customer.",
+        "answer": "At [your company], Sales promised a new customer [a feature] by [a date]. After the deal, I saw it was not possible in time. Our shared goal was a happy customer who renews. I collected data first. [A number] other customers also asked for this, worth about [a number] in yearly revenue. I met the sales rep and the product manager. I asked about their priorities and the plan for new features. We agreed on a plan. Product gave a realistic date. Sales and I called the customer together, and I offered a temporary solution until then. The customer stayed and renewed. We also added a short handover call between Sales and CS for every new deal.",
+        "parts": [
+          {
+            "point": 0,
+            "text": "At [your company], Sales promised a new customer [a feature] by [a date]. After the deal, I saw it was not possible in time. Our shared goal was a happy customer who renews."
+          },
+          {
+            "point": 1,
+            "text": "I collected data first. [A number] other customers also asked for this, worth about [a number] in yearly revenue."
+          },
+          {
+            "point": 2,
+            "text": "I met the sales rep and the product manager. I asked about their priorities and the plan for new features."
+          },
+          {
+            "point": 3,
+            "text": "We agreed on a plan. Product gave a realistic date. Sales and I called the customer together, and I offered a temporary solution until then."
+          },
+          {
+            "point": 4,
+            "text": "The customer stayed and renewed. We also added a short handover call between Sales and CS for every new deal."
+          }
+        ]
       },
       "quiz": [
         {
           "id": "l-cross-team-k1",
-          "prompt": "What makes customer feedback most useful for the Product team?",
+          "prompt": "Product says your feature request is not a priority. What is the best thing to say?",
           "options": [
-            "Sending every request as soon as you get it",
-            "Marking everything as urgent",
-            "Grouping requests with numbers on accounts, revenue and impact",
-            "Asking the customer to contact Product directly"
+            "Product never listens to Customer Success.",
+            "Fine, I'll tell the customer it's impossible.",
+            "I'll ask my manager to force you.",
+            "Can I show you the data? [A number] customers asked for it, worth about [a number] a year."
           ],
-          "answer": 2,
-          "right": "Đúng, phản hồi có số liệu giúp đội Product hiểu mức độ quan trọng và ra quyết định nhanh hơn.",
-          "wrong": "Hãy nghĩ xem đội Product cần gì để ưu tiên giữa rất nhiều yêu cầu."
+          "answer": 3,
+          "right": "Dữ liệu cụ thể giúp đội Product hiểu tác động và dễ ưu tiên hơn.",
+          "wrong": "Hãy chọn câu dùng con số thay vì cảm xúc hoặc áp lực."
         },
         {
           "id": "l-cross-team-k2",
-          "prompt": "Which phrase sounds best when describing a disagreement with Sales?",
+          "prompt": "Which structure is best for a cross-team story?",
           "options": [
-            "Sales was wrong, so I went to my manager.",
-            "We had different priorities, so I focused on our shared goal.",
-            "I just did what Sales wanted.",
-            "I ignored it and talked to the customer myself."
+            "Who was wrong → what I said to them → the end",
+            "Shared goal → data → their side → who does what → result",
+            "My manager's decision → what other teams did → result",
+            "Result → long history of the problem"
           ],
           "answer": 1,
-          "right": "Chính xác, câu này cho thấy bạn hợp tác tốt và không đổ lỗi.",
-          "wrong": "Người phỏng vấn muốn thấy bạn giải quyết bất đồng một cách chuyên nghiệp, không đổ lỗi."
+          "right": "Thứ tự này đi từ mục tiêu chung đến kết quả, và thể hiện rõ vai trò của bạn.",
+          "wrong": "Hãy chọn thứ tự cho thấy hợp tác, không phải tranh cãi, và có kết quả ở cuối."
+        },
+        {
+          "id": "l-cross-team-k3",
+          "prompt": "In a round with Sales and Support colleagues, what are they really listening for?",
+          "options": [
+            "That you can do every job alone",
+            "That you connect teams, use data and follow through",
+            "That you know who to blame when things go wrong",
+            "That you agree with everything other teams say"
+          ],
+          "answer": 1,
+          "right": "Họ muốn một đồng nghiệp biết kết nối các đội, dựa vào dữ liệu và làm đến cùng.",
+          "wrong": "Hãy nghĩ xem chính bạn muốn làm việc với một đồng nghiệp như thế nào."
         }
       ]
     },
     {
       "id": "l-prioritization",
       "topic": "prioritization",
-      "title": "Show how you prioritize your accounts",
-      "titleTranslation": "Cho thấy cách bạn ưu tiên các tài khoản",
+      "title": "Show how you decide which accounts come first",
+      "titleTranslation": "Cho thấy cách bạn quyết định khách hàng nào được ưu tiên",
+      "hook": {
+        "text": "With many accounts, you cannot give everyone the same time. The interviewer wants to hear a clear system based on data, and how you still look after the quiet accounts.",
+        "translation": "Khi có nhiều khách hàng, bạn không thể dành thời gian bằng nhau cho tất cả. Người phỏng vấn muốn nghe một cách làm rõ ràng, dựa trên dữ liệu, và cách bạn vẫn chăm sóc những khách hàng ít lên tiếng."
+      },
       "points": [
         {
-          "text": "Explain a simple system: segment accounts by value and risk, then decide how much time each group gets.",
-          "translation": "Giải thích một hệ thống đơn giản: phân nhóm tài khoản theo giá trị và rủi ro, rồi quyết định mỗi nhóm được bao nhiêu thời gian."
+          "text": "Start by saying how you group your accounts, for example by size and risk. A clear system shows you are organized. Example: \"I sort my accounts into three groups.\"",
+          "translation": "Hãy bắt đầu bằng việc nói bạn chia nhóm khách hàng như thế nào, ví dụ theo quy mô và mức độ rủi ro. Một hệ thống rõ ràng cho thấy bạn làm việc có tổ chức. Ví dụ: \"Tôi chia khách hàng thành ba nhóm.\"",
+          "title": "Name your system",
+          "titleTranslation": "Nêu rõ cách bạn phân nhóm",
+          "better": {
+            "weak": "I try to help everyone as much as I can.",
+            "good": "I sort my [number] accounts into three groups by size and risk.",
+            "why": "Câu tốt cho thấy bạn có phương pháp, không chỉ cố gắng chung chung."
+          }
         },
         {
-          "text": "High-value or at-risk accounts get regular calls; healthy smaller accounts get a lighter, scaled touch like emails or webinars.",
-          "translation": "Tài khoản giá trị cao hoặc có rủi ro được gọi định kỳ; tài khoản nhỏ và ổn định được chăm sóc nhẹ hơn, theo quy mô, như email hoặc webinar."
+          "text": "Say which data you look at and how often. Good signals are health score, usage, NPS and renewal date. Example: \"Every Monday, I check health score, usage and renewal date.\"",
+          "translation": "Hãy nói bạn xem dữ liệu nào và bao lâu một lần. Các tín hiệu tốt là health score, mức độ sử dụng, NPS và ngày gia hạn. Ví dụ: \"Mỗi thứ Hai, tôi xem health score, mức độ sử dụng và ngày gia hạn.\"",
+          "title": "Check the same signals",
+          "titleTranslation": "Kiểm tra cùng các tín hiệu",
+          "better": {
+            "weak": "I just have a feeling about which customers need me.",
+            "good": "Every Monday, I check health score, usage and renewal date.",
+            "why": "Công ty muốn người ra quyết định dựa trên dữ liệu, không chỉ dựa vào cảm giác."
+          }
         },
         {
-          "text": "Mention upcoming renewal dates as a key input to your weekly plan.",
-          "translation": "Nhắc đến ngày gia hạn sắp tới như một yếu tố quan trọng trong kế hoạch hằng tuần của bạn."
+          "text": "Explain that at-risk accounts get your time first, especially when renewal is close. This protects renewals and reduces churn, meaning customers who leave. Example: \"Low score plus renewal in 90 days means I call this week.\"",
+          "translation": "Hãy giải thích rằng khách hàng có rủi ro được bạn ưu tiên trước, nhất là khi sắp đến hạn gia hạn. Điều này giúp bảo vệ việc gia hạn và giảm churn, tức là số khách hàng rời đi. Ví dụ: \"Điểm thấp cộng với hạn gia hạn trong 90 ngày nghĩa là tôi gọi ngay trong tuần.\"",
+          "title": "Risk first, then growth",
+          "titleTranslation": "Rủi ro trước, tăng trưởng sau",
+          "better": {
+            "weak": "I usually focus on the biggest and friendliest customers.",
+            "good": "A low health score and a renewal in 90 days come first.",
+            "why": "Câu tốt cho thấy bạn bảo vệ việc gia hạn, đúng yêu cầu của vị trí."
+          }
         },
         {
-          "text": "Give a real example of a busy week and what you chose to do first, and why.",
-          "translation": "Đưa một ví dụ thật về một tuần bận rộn, bạn đã chọn làm gì trước và vì sao."
+          "text": "Say how you still help healthy or small accounts with less time. This shows you care about every customer. Example: \"For small accounts, I send a monthly tips email and run group webinars.\"",
+          "translation": "Hãy nói bạn vẫn hỗ trợ khách hàng nhỏ hoặc đang ổn định như thế nào, dù dành ít thời gian hơn. Điều này cho thấy bạn quan tâm đến mọi khách hàng. Ví dụ: \"Với khách hàng nhỏ, tôi gửi email mẹo hằng tháng và tổ chức webinar theo nhóm.\"",
+          "title": "Don't forget quiet accounts",
+          "titleTranslation": "Đừng quên khách hàng ít lên tiếng",
+          "better": {
+            "weak": "Small accounts don't really get much from me.",
+            "good": "For smaller, healthy accounts, I send a monthly tips email.",
+            "why": "Câu tốt cho thấy không khách hàng nào bị bỏ quên."
+          }
+        },
+        {
+          "text": "End with a result from your system. Churn, renewal rate or time saved are good numbers. Example: \"My churn went down from 8% to 5% that year.\"",
+          "translation": "Hãy kết thúc bằng kết quả mà cách làm của bạn mang lại. Churn, tỷ lệ gia hạn hoặc thời gian tiết kiệm được là những con số tốt. Ví dụ: \"Tỷ lệ churn của tôi giảm từ 8% xuống 5% trong năm đó.\"",
+          "title": "Prove it with a number",
+          "titleTranslation": "Chứng minh bằng con số",
+          "better": {
+            "weak": "It worked well for me.",
+            "good": "That year, my churn went down from [a number] percent to [a number] percent.",
+            "why": "Con số chứng minh cách ưu tiên của bạn thực sự hiệu quả."
+          }
         }
       ],
+      "avoid": [
+        {
+          "say": "I just answer whoever emails me first.",
+          "instead": "I decide by health score and renewal date, not by who is loudest.",
+          "why": "Câu này cho thấy bạn bị động và không có hệ thống ưu tiên."
+        },
+        {
+          "say": "I treat all customers exactly the same.",
+          "instead": "Every customer gets help, but at-risk accounts get more of my time.",
+          "why": "Với nhiều khách hàng, đối xử y hệt nhau nghe không thực tế."
+        },
+        {
+          "say": "My manager gave me way too many accounts.",
+          "instead": "I managed [number] accounts, so I needed a clear system.",
+          "why": "Phàn nàn về quản lý cũ tạo ấn tượng tiêu cực."
+        },
+        {
+          "say": "I'm always super busy, so some things slip.",
+          "instead": "I block time every Monday to review my accounts.",
+          "why": "Thừa nhận để sót việc làm bạn mất tinh thần làm chủ."
+        },
+        {
+          "say": "I go with my gut feeling.",
+          "instead": "I start with the data, then I talk to the customer to understand why.",
+          "why": "Vị trí này cần dựa trên dữ liệu nhưng vẫn giao tiếp có tính con người."
+        }
+      ],
+      "spot": {
+        "sentences": [
+          "I group my accounts by size and risk.",
+          "Each week, I look at health scores, usage and renewal dates.",
+          "Honestly, I just answer whoever emails me first.",
+          "For healthy accounts, I send a monthly tips email.",
+          "This helped me keep [a number] percent of my customers."
+        ],
+        "wrong": 2,
+        "fix": "Customers with a low health score and a renewal soon get my time first.",
+        "why": "Câu này cho thấy bạn không ưu tiên theo rủi ro mà chỉ phản ứng theo ai liên hệ trước."
+      },
+      "recap": {
+        "lines": [
+          {
+            "text": "Group accounts by size and risk.",
+            "translation": "Chia nhóm khách hàng theo quy mô và rủi ro."
+          },
+          {
+            "text": "Check data weekly; at-risk renewals come first.",
+            "translation": "Xem dữ liệu hằng tuần; khách hàng có rủi ro sắp gia hạn được ưu tiên."
+          },
+          {
+            "text": "Help quiet accounts too, then share a number.",
+            "translation": "Vẫn chăm sóc khách hàng ít lên tiếng, rồi nêu con số."
+          }
+        ],
+        "memory": "Sort, Score, Save: sort your accounts, check the score, save the at-risk ones first. (Chia nhóm, xem điểm, cứu khách hàng có rủi ro trước.)"
+      },
       "phrases": [
         {
-          "en": "I segment my accounts by value and risk.",
-          "translation": "Tôi phân nhóm tài khoản theo giá trị và mức độ rủi ro."
+          "en": "I sort my [number] accounts into [three] groups by size and risk.",
+          "translation": "Tôi chia [số lượng] khách hàng của mình thành [ba] nhóm theo quy mô và mức độ rủi ro."
         },
         {
-          "en": "At-risk accounts with renewals coming up always come first.",
-          "translation": "Các tài khoản có rủi ro và sắp đến hạn gia hạn luôn được ưu tiên trước."
+          "en": "Every [Monday], I check health score, usage and renewal date.",
+          "translation": "Mỗi [thứ Hai], tôi kiểm tra health score, mức độ sử dụng và ngày gia hạn."
         },
         {
-          "en": "For smaller, healthy accounts, I use a lighter touch.",
-          "translation": "Với các tài khoản nhỏ và ổn định, tôi chăm sóc ở mức nhẹ hơn."
+          "en": "A low score and a renewal in the next [90 days] come first.",
+          "translation": "Khách hàng có điểm thấp và sắp gia hạn trong [90 ngày] tới được ưu tiên trước."
         },
         {
-          "en": "I plan my week every [Monday] based on health and renewal dates.",
-          "translation": "Tôi lên kế hoạch tuần vào mỗi [thứ Hai] dựa trên health score và ngày gia hạn."
+          "en": "For smaller, healthy accounts, I use [a monthly email / group webinars].",
+          "translation": "Với khách hàng nhỏ và đang ổn định, tôi dùng [email hằng tháng / webinar theo nhóm]."
         },
         {
-          "en": "I let the customer know when they can expect an answer.",
-          "translation": "Tôi cho khách hàng biết khi nào họ sẽ nhận được câu trả lời."
+          "en": "When the data looks bad, I call the customer to understand why.",
+          "translation": "Khi dữ liệu xấu, tôi gọi cho khách hàng để hiểu lý do."
+        },
+        {
+          "en": "That year, my churn went down from [a number] to [a number] percent.",
+          "translation": "Năm đó, tỷ lệ churn của tôi giảm từ [con số] xuống [con số] phần trăm."
         }
       ],
       "mistakes": [
         {
-          "text": "Saying \"I treat all customers the same\". It sounds fair but shows no strategy.",
-          "translation": "Nói \"tôi đối xử với mọi khách hàng như nhau\". Nghe công bằng nhưng cho thấy bạn không có chiến lược."
+          "text": "Only describing the system in theory, with no real example of one account.",
+          "translation": "Chỉ mô tả hệ thống trên lý thuyết, không có ví dụ thật về một khách hàng cụ thể."
         },
         {
-          "text": "Always helping whoever shouts loudest instead of whoever needs it most.",
-          "translation": "Luôn giúp người phàn nàn to nhất thay vì người cần nhất."
+          "text": "Talking only about at-risk accounts and forgetting how you handle healthy ones.",
+          "translation": "Chỉ nói về khách hàng có rủi ro mà quên nói cách bạn chăm sóc khách hàng đang ổn định."
         },
         {
-          "text": "Describing your system only in theory with no real example.",
-          "translation": "Chỉ mô tả hệ thống trên lý thuyết mà không có ví dụ thực tế."
+          "text": "Giving no result at the end, so the interviewer cannot see if your system works.",
+          "translation": "Không nêu kết quả ở cuối, khiến người phỏng vấn không biết cách làm của bạn có hiệu quả không."
         }
       ],
       "example": {
-        "question": "You have 50 accounts. How do you decide where to spend your time?",
-        "answer": "I group them by value and risk. My top [10] accounts and anything at risk get regular calls and QBRs. Healthy smaller accounts get monthly emails, webinars and a quick check if their usage changes. Every [Monday] I review health scores and renewals in the next [90] days, and plan my week from that. At [my last company], this helped me manage [50] accounts and keep retention at [90%]."
+        "question": "You have 60 accounts. How do you decide where to spend your time?",
+        "answer": "In my role at [your company], I managed [number] accounts. I could not give everyone the same time, so I sorted them into three groups by size and risk. Every Monday, I checked three things: health score, usage and renewal date. Accounts with a low score and a renewal in the next 90 days came first. For example, one customer's usage dropped by [a number] percent, so I called them that week and fixed a setup problem. For healthy, smaller accounts, I sent a monthly email with tips and ran group webinars. That year, my churn went down from [a number] percent to [a number] percent.",
+        "parts": [
+          {
+            "point": 0,
+            "text": "In my role at [your company], I managed [number] accounts. I could not give everyone the same time, so I sorted them into three groups by size and risk."
+          },
+          {
+            "point": 1,
+            "text": "Every Monday, I checked three things: health score, usage and renewal date."
+          },
+          {
+            "point": 2,
+            "text": "Accounts with a low score and a renewal in the next 90 days came first. For example, one customer's usage dropped by [a number] percent, so I called them that week and fixed a setup problem."
+          },
+          {
+            "point": 3,
+            "text": "For healthy, smaller accounts, I sent a monthly email with tips and ran group webinars."
+          },
+          {
+            "point": 4,
+            "text": "That year, my churn went down from [a number] percent to [a number] percent."
+          }
+        ]
       },
       "quiz": [
         {
           "id": "l-prioritization-k1",
-          "prompt": "Which answer shows the best prioritization?",
+          "prompt": "Which phrase best shows a data-informed way to prioritize?",
           "options": [
-            "I give every customer the same amount of time.",
-            "I answer whoever emails me first.",
-            "I group accounts by value and risk, and focus on at-risk renewals first.",
-            "I let my manager decide."
+            "I help whoever is the friendliest.",
+            "I go with my gut feeling.",
+            "Every Monday, I check health score, usage and renewal date.",
+            "I answer emails in the order they arrive."
           ],
           "answer": 2,
-          "right": "Đúng, câu này cho thấy bạn có hệ thống rõ ràng dựa trên giá trị và rủi ro.",
-          "wrong": "Hãy chọn câu cho thấy bạn tự quyết định dựa trên tiêu chí rõ ràng."
+          "right": "Đúng, câu này nêu rõ dữ liệu bạn xem và tần suất xem.",
+          "wrong": "Gợi ý: hãy tìm câu có nhắc đến dữ liệu cụ thể."
         },
         {
           "id": "l-prioritization-k2",
-          "prompt": "Two requests arrive at once: a small healthy account wants a training, and a large account renewing next month reports a serious issue. What first?",
+          "prompt": "Which structure works best for this answer?",
           "options": [
-            "The large account with the serious issue and close renewal",
-            "The training, because it was booked first",
-            "Both at the same time",
-            "Neither, wait until next week"
+            "Your system, the signals you check, risk first, quiet accounts, result",
+            "A list of all your customers' names",
+            "Complaints about your workload, then the solution",
+            "Only the result, with no method"
           ],
           "answer": 0,
-          "right": "Chính xác, rủi ro cao và gia hạn gần là lý do rõ ràng để ưu tiên, và bạn vẫn hẹn lại lịch đào tạo.",
-          "wrong": "Hãy cân nhắc tác động đến doanh thu và mức độ khẩn cấp của từng yêu cầu."
+          "right": "Đúng, thứ tự này đi từ phương pháp đến kết quả một cách rõ ràng.",
+          "wrong": "Gợi ý: câu trả lời tốt giải thích cách bạn quyết định, rồi mới đến kết quả."
+        },
+        {
+          "id": "l-prioritization-k3",
+          "prompt": "What is the interviewer really listening for?",
+          "options": [
+            "That you work very long hours",
+            "A clear way to decide where to act, so renewals are protected",
+            "That you give every customer exactly the same time",
+            "How many tools you know"
+          ],
+          "answer": 1,
+          "right": "Đúng, họ muốn thấy bạn ưu tiên thông minh để giữ chân khách hàng.",
+          "wrong": "Gợi ý: hãy nghĩ đến mục tiêu chính của vị trí này là gì."
         }
       ]
     },
     {
       "id": "l-closing-questions",
       "topic": "closing-questions",
-      "title": "Finish strong with smart questions",
-      "titleTranslation": "Kết thúc ấn tượng bằng những câu hỏi hay",
+      "title": "Ask smart questions and close well",
+      "titleTranslation": "Đặt câu hỏi thông minh và kết thúc buổi phỏng vấn thật tốt",
+      "hook": {
+        "text": "The last five minutes stay in their memory. Good questions show you already think like someone on the customer success team.",
+        "translation": "Năm phút cuối cùng là phần họ nhớ lâu nhất. Những câu hỏi tốt cho thấy bạn đã suy nghĩ như một thành viên của đội Customer Success."
+      },
       "points": [
         {
-          "text": "Always have two or three questions ready. \"No questions\" can sound like low interest.",
-          "translation": "Luôn chuẩn bị sẵn hai hoặc ba câu hỏi. Trả lời \"không có câu hỏi\" có thể khiến bạn trông thiếu quan tâm."
+          "text": "Prepare three questions before the interview and write them down. Saying \"no questions\" can sound like you are not interested. If one question was already answered, you still have two more.",
+          "translation": "Hãy chuẩn bị sẵn ba câu hỏi trước buổi phỏng vấn và ghi lại. Nói \"không có câu hỏi\" có thể khiến bạn trông như không quan tâm. Nếu một câu đã được trả lời rồi, bạn vẫn còn hai câu nữa.",
+          "title": "Always have three questions",
+          "titleTranslation": "Luôn chuẩn bị ba câu hỏi",
+          "better": {
+            "weak": "No, I think you covered everything.",
+            "good": "Yes, thank you. I prepared a few questions.",
+            "why": "Câu tốt cho thấy bạn đã chuẩn bị và thật sự quan tâm đến vị trí này."
+          }
         },
         {
-          "text": "Ask about how success is measured, the customers, and the team. These show you already think like a CSM.",
-          "translation": "Hỏi về cách đo lường thành công, về khách hàng và về đội nhóm. Những câu này cho thấy bạn đã suy nghĩ như một CSM."
+          "text": "Ask what a good result looks like in this role. It shows you care about results, like an owner. For example, ask about the first 90 days or which numbers matter, like churn or renewals.",
+          "translation": "Hãy hỏi một kết quả tốt ở vị trí này trông như thế nào. Điều đó cho thấy bạn quan tâm đến kết quả, như người chịu trách nhiệm thật sự. Ví dụ: hỏi về 90 ngày đầu tiên hoặc những con số quan trọng, như churn (tỷ lệ khách hàng rời bỏ) hay tỷ lệ gia hạn.",
+          "title": "Ask how success is measured",
+          "titleTranslation": "Hỏi thành công được đo như thế nào",
+          "better": {
+            "weak": "What will I do every day?",
+            "good": "What does success look like in the first 90 days, and how do you measure it?",
+            "why": "Câu tốt tập trung vào kết quả, đúng với tinh thần \"tự chịu trách nhiệm\" của công ty."
+          }
         },
         {
-          "text": "Keep salary and holiday questions for the recruiter or a later stage.",
-          "translation": "Để dành câu hỏi về lương và ngày nghỉ cho nhà tuyển dụng hoặc vòng sau."
+          "text": "Ask about the customers and their problems. This shows you think customer-first. For example: \"What is the most common reason customers leave today?\"",
+          "translation": "Hãy hỏi về khách hàng và những vấn đề của họ. Điều này cho thấy bạn đặt khách hàng lên trên hết. Ví dụ: \"Hiện nay, lý do phổ biến nhất khiến khách hàng rời bỏ là gì?\"",
+          "title": "Ask about the customers",
+          "titleTranslation": "Hỏi về khách hàng",
+          "better": {
+            "weak": "Are the customers easy to work with?",
+            "good": "What is the most common reason customers leave, and what is the team doing about it?",
+            "why": "Câu tốt cho thấy bạn muốn giải quyết vấn đề, còn câu yếu nghe như bạn muốn việc nhẹ nhàng."
+          }
         },
         {
-          "text": "End with a short, warm summary of why you are a good fit and thank them for their time.",
-          "translation": "Kết thúc bằng một câu tóm tắt ngắn, chân thành về lý do bạn phù hợp và cảm ơn họ đã dành thời gian."
+          "text": "Ask how customer success works with other teams, like sales and product. This shows you understand that renewals and escalations need teamwork. An escalation is when a customer problem goes to a higher level.",
+          "translation": "Hãy hỏi đội Customer Success làm việc với các nhóm khác như bán hàng và sản phẩm như thế nào. Điều này cho thấy bạn hiểu rằng gia hạn hợp đồng và xử lý escalation cần sự phối hợp. Escalation là khi vấn đề của khách hàng được chuyển lên cấp cao hơn.",
+          "title": "Ask how the team works",
+          "titleTranslation": "Hỏi đội nhóm làm việc ra sao",
+          "better": {
+            "weak": "How big is the office?",
+            "good": "How does the team work with sales and product when a customer has an escalation?",
+            "why": "Câu tốt hỏi về cách làm việc thật hằng ngày, còn câu yếu không liên quan đến công việc."
+          }
+        },
+        {
+          "text": "End with a short thank-you and one sentence about why you fit. Keep it to two or three sentences. For example: \"My experience with [onboarding] fits this role, and I am excited about the next step.\"",
+          "translation": "Hãy kết thúc bằng một lời cảm ơn ngắn và một câu về lý do bạn phù hợp. Chỉ cần hai hoặc ba câu. Ví dụ: \"Kinh nghiệm của tôi về [onboarding] phù hợp với vị trí này, và tôi rất mong chờ bước tiếp theo.\"",
+          "title": "Close with thanks and fit",
+          "titleTranslation": "Kết thúc bằng lời cảm ơn và sự phù hợp",
+          "better": {
+            "weak": "So... did I get the job?",
+            "good": "Thank you for your time. I feel my experience with [renewals] fits this role well.",
+            "why": "Câu tốt kết thúc lịch sự và tự tin, còn câu yếu tạo áp lực cho người phỏng vấn."
+          }
         }
       ],
+      "avoid": [
+        {
+          "say": "No, I think you covered everything.",
+          "instead": "Yes, thank you. I have a few questions about the role.",
+          "why": "Không có câu hỏi nào khiến bạn trông như không quan tâm."
+        },
+        {
+          "say": "How many holidays do I get?",
+          "instead": "What does a typical week look like for someone in this role?",
+          "why": "Hỏi về ngày nghỉ quá sớm khiến bạn trông chỉ quan tâm đến quyền lợi."
+        },
+        {
+          "say": "So, what does the company actually do?",
+          "instead": "I read that the team is customer-first. How does that show in daily work?",
+          "why": "Câu gốc cho thấy bạn chưa tìm hiểu gì trước buổi phỏng vấn."
+        },
+        {
+          "say": "Sorry, this is probably a stupid question, but...",
+          "instead": "I'd like to understand one more thing.",
+          "why": "Xin lỗi trước khi hỏi làm bạn trông thiếu tự tin."
+        },
+        {
+          "say": "Did I get the job?",
+          "instead": "What are the next steps in the process?",
+          "why": "Hỏi thẳng kết quả tạo áp lực, còn hỏi bước tiếp theo thì lịch sự và chuyên nghiệp."
+        }
+      ],
+      "spot": {
+        "sentences": [
+          "Thank you, I have a few questions.",
+          "What would success look like in my first 90 days?",
+          "How many holidays do I get in the first year?",
+          "How does the team work with sales on renewals?",
+          "Thank you for your time, I'm excited about this role."
+        ],
+        "wrong": 2,
+        "fix": "What is the most common reason customers leave today?",
+        "why": "Hỏi về ngày nghỉ lúc này khiến bạn trông chỉ quan tâm đến quyền lợi, không phải khách hàng."
+      },
+      "recap": {
+        "lines": [
+          {
+            "text": "Bring three questions, always.",
+            "translation": "Luôn mang theo ba câu hỏi."
+          },
+          {
+            "text": "Ask about results, customers and the team.",
+            "translation": "Hỏi về kết quả, khách hàng và đội nhóm."
+          },
+          {
+            "text": "Close with thanks and one fit sentence.",
+            "translation": "Kết thúc bằng lời cảm ơn và một câu về sự phù hợp."
+          }
+        ],
+        "memory": "R-C-T + Thanks: Results, Customers, Team, then say thank you. (Kết quả, Khách hàng, Đội nhóm, rồi nói lời cảm ơn.)"
+      },
       "phrases": [
         {
-          "en": "How do you measure success for a CSM in the first six months?",
-          "translation": "Anh/chị đánh giá thành công của một CSM trong sáu tháng đầu như thế nào?"
+          "en": "What does success look like in this role after the first 90 days?",
+          "translation": "Sau 90 ngày đầu tiên, thành công ở vị trí này trông như thế nào?"
         },
         {
-          "en": "What are the biggest challenges your customers face right now?",
-          "translation": "Hiện tại khách hàng của công ty đang gặp những thách thức lớn nhất nào?"
+          "en": "What is the most common reason customers leave today?",
+          "translation": "Hiện nay, lý do phổ biến nhất khiến khách hàng rời bỏ là gì?"
         },
         {
-          "en": "How does the CS team work with Sales on renewals?",
-          "translation": "Đội CS phối hợp với Sales trong việc gia hạn như thế nào?"
+          "en": "How do you use health scores to decide which customers need help first?",
+          "translation": "Anh/chị dùng health score như thế nào để quyết định khách hàng nào cần được hỗ trợ trước?"
         },
         {
-          "en": "Thank you for your time. I'm even more excited about this role now.",
-          "translation": "Cảm ơn anh/chị đã dành thời gian. Giờ tôi còn hứng thú với vị trí này hơn nữa."
+          "en": "How does the team work with sales on renewals and expansion?",
+          "translation": "Đội làm việc với bộ phận bán hàng như thế nào trong việc gia hạn và mở rộng hợp đồng?"
         },
         {
-          "en": "Is there anything about my experience you'd like me to explain further?",
-          "translation": "Anh/chị có muốn tôi giải thích thêm điều gì về kinh nghiệm của tôi không?"
+          "en": "Thank you for your time. I feel my experience with [your strength] fits this role well.",
+          "translation": "Cảm ơn anh/chị đã dành thời gian. Tôi thấy kinh nghiệm về [điểm mạnh của bạn] rất phù hợp với vị trí này."
+        },
+        {
+          "en": "What are the next steps in the process?",
+          "translation": "Các bước tiếp theo trong quy trình là gì?"
         }
       ],
       "mistakes": [
         {
-          "text": "Saying \"No, I think you covered everything.\"",
-          "translation": "Nói \"Không ạ, tôi nghĩ anh/chị đã nói hết rồi.\""
+          "text": "Asking only about salary, holidays or benefits, and nothing about the work or the customers.",
+          "translation": "Chỉ hỏi về lương, ngày nghỉ hay phúc lợi mà không hỏi gì về công việc hay khách hàng."
         },
         {
-          "text": "Asking questions you could answer by reading the company website.",
-          "translation": "Hỏi những câu mà bạn có thể tự tìm thấy trên website của công ty."
+          "text": "Asking a long list of questions with no time left for a short closing.",
+          "translation": "Hỏi quá nhiều câu đến mức không còn thời gian để kết thúc ngắn gọn."
         },
         {
-          "text": "Asking first about salary, bonuses or working from home in the hiring manager round.",
-          "translation": "Hỏi ngay về lương, thưởng hoặc làm việc tại nhà trong vòng phỏng vấn với quản lý tuyển dụng."
+          "text": "Ending suddenly after the last question, with no thank-you and no sentence about your fit.",
+          "translation": "Kết thúc đột ngột sau câu hỏi cuối, không cảm ơn và không nói câu nào về sự phù hợp của bạn."
         }
       ],
       "example": {
         "question": "Do you have any questions for us?",
-        "answer": "Yes, thank you. First, how do you measure success for a CSM in the first six months? And second, what are the most common reasons customers churn here today? I'm asking because I'd like to know where I could help most. Thank you again for your time. From what I've heard today, I think my experience with [onboarding and renewals] fits well with what the team needs."
+        "answer": "Yes, thank you. I prepared a few questions, because I want to understand the role well. First, what does success look like in the first 90 days for this role, and how do you measure it? Second, what is the most common reason customers leave today, and what is the team doing about it? And how does the customer success team work with sales and product when there is an escalation? Thank you for your time. From our talk, I feel my experience with [onboarding / renewals] fits this role well, and I am excited about the next step.",
+        "parts": [
+          {
+            "point": 0,
+            "text": "Yes, thank you. I prepared a few questions, because I want to understand the role well."
+          },
+          {
+            "point": 1,
+            "text": "First, what does success look like in the first 90 days for this role, and how do you measure it?"
+          },
+          {
+            "point": 2,
+            "text": "Second, what is the most common reason customers leave today, and what is the team doing about it?"
+          },
+          {
+            "point": 3,
+            "text": "And how does the customer success team work with sales and product when there is an escalation?"
+          },
+          {
+            "point": 4,
+            "text": "Thank you for your time. From our talk, I feel my experience with [onboarding / renewals] fits this role well, and I am excited about the next step."
+          }
+        ]
       },
       "quiz": [
         {
           "id": "l-closing-questions-k1",
-          "prompt": "Which question is best to ask the hiring manager?",
+          "prompt": "Which question is best to ask at the end?",
           "options": [
-            "How many days of holiday do I get?",
-            "What does your company do?",
-            "How do you measure success for a CSM in the first six months?",
+            "How many holidays do I get?",
+            "What does the company do?",
+            "What is the most common reason customers leave today?",
             "Can I work from home every day?"
           ],
           "answer": 2,
-          "right": "Đúng, câu hỏi này cho thấy bạn tập trung vào kết quả và đã suy nghĩ như một thành viên của đội.",
-          "wrong": "Hãy chọn câu cho thấy bạn quan tâm đến việc làm tốt công việc, không chỉ quyền lợi."
+          "right": "Đúng, câu này cho thấy bạn đặt khách hàng lên trên hết và muốn giải quyết vấn đề.",
+          "wrong": "Hãy chọn câu hỏi cho thấy bạn đã suy nghĩ như người trong đội Customer Success."
         },
         {
           "id": "l-closing-questions-k2",
-          "prompt": "The interviewer asks, \"Any questions for us?\" and you have none left. What is the best reply?",
+          "prompt": "What is the best way to end the interview?",
           "options": [
-            "No, I'm fine.",
-            "No, you covered everything.",
-            "Not really, when will I hear back?",
-            "You answered most of them, but I'd love to know more about the biggest challenge for the team this year."
+            "Ask if you got the job",
+            "Say a short thank-you and one sentence about why you fit",
+            "Ask ten more questions",
+            "Leave right after the last answer"
           ],
-          "answer": 3,
-          "right": "Chính xác, bạn vẫn cho thấy sự quan tâm dù nhiều câu hỏi đã được trả lời.",
-          "wrong": "Một câu trả lời \"không\" đơn thuần có thể khiến bạn trông thiếu quan tâm, hãy luôn có một câu dự phòng."
+          "answer": 1,
+          "right": "Đúng, một lời cảm ơn ngắn và một câu về sự phù hợp giúp họ nhớ đến bạn.",
+          "wrong": "Hãy nghĩ cách kết thúc vừa lịch sự vừa nhắc họ vì sao bạn phù hợp."
+        },
+        {
+          "id": "l-closing-questions-k3",
+          "prompt": "What do your questions tell the interviewer?",
+          "options": [
+            "How well you already think like someone on the team",
+            "How much salary you want",
+            "How long you can talk",
+            "How many companies you applied to"
+          ],
+          "answer": 0,
+          "right": "Đúng, câu hỏi tốt cho thấy bạn đã suy nghĩ như một thành viên của đội.",
+          "wrong": "Hãy nhớ lại câu mở đầu bài học về năm phút cuối cùng."
         }
       ]
     }
@@ -3539,7 +4883,7 @@
         "index": 0,
         "date": "2026-12-08",
         "stage": "foundation",
-        "title": "Introduce yourself in 60 seconds",
+        "title": "Your 60-second customer success story",
         "focus": [
           "tell-me-about-yourself"
         ],
@@ -3548,7 +4892,7 @@
           {
             "id": "0-lesson",
             "kind": "lesson",
-            "title": "Introduce yourself in 60 seconds",
+            "title": "Your 60-second customer success story",
             "minutes": 4,
             "required": true,
             "lesson": "l-tell-me-about-yourself"
@@ -3572,7 +4916,7 @@
         "index": 1,
         "date": "2026-12-09",
         "stage": "foundation",
-        "title": "Tell your churn story with numbers",
+        "title": "Tell the story of a customer you saved",
         "focus": [
           "churn-retention"
         ],
@@ -3581,7 +4925,7 @@
           {
             "id": "1-lesson",
             "kind": "lesson",
-            "title": "Tell your churn story with numbers",
+            "title": "Tell the story of a customer you saved",
             "minutes": 4,
             "required": true,
             "lesson": "l-churn-retention"
@@ -3621,7 +4965,7 @@
         "index": 2,
         "date": "2026-12-10",
         "stage": "foundation",
-        "title": "Mock interview + Stay calm with an unhappy customer",
+        "title": "Mock interview + Turn an angry customer into a renewal",
         "focus": [
           "difficult-customers"
         ],
@@ -3642,7 +4986,7 @@
           {
             "id": "2-lesson",
             "kind": "lesson",
-            "title": "Stay calm with an unhappy customer",
+            "title": "Turn an angry customer into a renewal",
             "minutes": 4,
             "required": true,
             "lesson": "l-difficult-customers"
@@ -3663,7 +5007,7 @@
         "index": 3,
         "date": "2026-12-11",
         "stage": "foundation",
-        "title": "Walk through your onboarding step by step",
+        "title": "Walk them through your onboarding, step by step",
         "focus": [
           "onboarding-adoption"
         ],
@@ -3672,7 +5016,7 @@
           {
             "id": "3-lesson",
             "kind": "lesson",
-            "title": "Walk through your onboarding step by step",
+            "title": "Walk them through your onboarding, step by step",
             "minutes": 4,
             "required": true,
             "lesson": "l-onboarding-adoption"
@@ -3712,7 +5056,7 @@
         "index": 4,
         "date": "2026-12-12",
         "stage": "foundation",
-        "title": "Explain why you chose Customer Success",
+        "title": "Explain why you chose customer success",
         "focus": [
           "motivation-fit"
         ],
@@ -3721,7 +5065,7 @@
           {
             "id": "4-lesson",
             "kind": "lesson",
-            "title": "Explain why you chose Customer Success",
+            "title": "Explain why you chose customer success",
             "minutes": 4,
             "required": true,
             "lesson": "l-motivation-fit"
@@ -3759,7 +5103,7 @@
         "index": 5,
         "date": "2026-12-13",
         "stage": "core",
-        "title": "Mock interview + Turn health data into action",
+        "title": "Mock interview + Read the data, then act on it",
         "focus": [
           "health-metrics"
         ],
@@ -3780,7 +5124,7 @@
           {
             "id": "5-lesson",
             "kind": "lesson",
-            "title": "Turn health data into action",
+            "title": "Read the data, then act on it",
             "minutes": 4,
             "required": true,
             "lesson": "l-health-metrics"
@@ -3850,7 +5194,7 @@
         "index": 7,
         "date": "2026-12-15",
         "stage": "core",
-        "title": "Be the bridge between teams",
+        "title": "Show you can work across Sales, Product and Support",
         "focus": [
           "cross-team"
         ],
@@ -3859,7 +5203,7 @@
           {
             "id": "7-lesson",
             "kind": "lesson",
-            "title": "Be the bridge between teams",
+            "title": "Show you can work across Sales, Product and Support",
             "minutes": 4,
             "required": true,
             "lesson": "l-cross-team"
@@ -3897,7 +5241,7 @@
         "index": 8,
         "date": "2026-12-16",
         "stage": "core",
-        "title": "Mock interview + Show how you prioritize your accounts",
+        "title": "Mock interview + Show how you decide which accounts come first",
         "focus": [
           "prioritization"
         ],
@@ -3918,7 +5262,7 @@
           {
             "id": "8-lesson",
             "kind": "lesson",
-            "title": "Show how you prioritize your accounts",
+            "title": "Show how you decide which accounts come first",
             "minutes": 4,
             "required": true,
             "lesson": "l-prioritization"
@@ -3939,7 +5283,7 @@
         "index": 9,
         "date": "2026-12-17",
         "stage": "core",
-        "title": "Finish strong with smart questions",
+        "title": "Ask smart questions and close well",
         "focus": [
           "closing-questions"
         ],
@@ -3948,7 +5292,7 @@
           {
             "id": "9-lesson",
             "kind": "lesson",
-            "title": "Finish strong with smart questions",
+            "title": "Ask smart questions and close well",
             "minutes": 4,
             "required": true,
             "lesson": "l-closing-questions"

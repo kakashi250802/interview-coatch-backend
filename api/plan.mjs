@@ -129,7 +129,8 @@ export async function buildPlanContent(input, { ask, onStep = async () => {}, no
   // Two topics (~10 questions, ~4–5k output tokens with translations) per call: a 25-question batch needs ~11k
   // tokens and takes longer than the timeout at the provider's speed, so more, smaller calls run in parallel.
   const questionGroups = groupTopics(topics, Math.ceil(topics.length / TOPICS_PER_QUESTION_CALL));
-  const lessonGroups = groupTopics(topics, Math.ceil(topics.length / 4));
+  // Lessons are long now (6–8 minutes each), so two topics per call keep each reply well under the token limit.
+  const lessonGroups = groupTopics(topics, Math.ceil(topics.length / 2));
   const lessonsDone = Promise.all(lessonGroups.map((group) => runStep(ask, 'plan_lessons', lessonsPrompt(input, brief, group),
     (x) => checkLessons(x, language, group.map((t) => t.id)))));
   lessonsDone.catch(() => {});                                       // awaited below; avoid an unhandled rejection
