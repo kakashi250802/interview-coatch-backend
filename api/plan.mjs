@@ -180,9 +180,11 @@ export function assemblePlan({ input, brief, topics, questions, lessons, cheatSh
  * OpenAI-compatible endpoint with the plan token/time limits, logs tokens and cost in ai_calls.
  */
 export function makeAsk({ userId, reserve, logCall, reserved = 0, fetchImpl = fetch, stats = { calls: 0, input: 0, output: 0, cost: 0 },
-                         maxTokens = config.planMaxTokens, timeoutMs = config.planTimeoutMs, model }) {
+                         maxTokens = config.planMaxTokens, timeoutMs = config.planTimeoutMs, model: base }) {
   let free = reserved;
   const ask = async (kind, messages) => {
+    // Lessons are long, structured writing: Sonnet does them as well as Opus at about a third of the price.
+    const model = kind === 'plan_lessons' && !base && config.provider === 'anthropic' ? config.anthropicModelDeep : base;
     if (free > 0) free--;
     else if (!(await reserve(userId))) throw new PlanError('You have reached today’s AI limit. Please try again tomorrow.', { fatal: true });
     stats.calls++;
