@@ -12,7 +12,7 @@ import { validLanguage, guessLanguage } from './plan-schema.mjs';
 import { languageName } from './plan-prompts.mjs';
 
 const MAX_BODY = 40_000;
-const limits = { goal_check: 2_000, jd: 12_000, follow_up: 14_000, score: 40_000 };
+const limits = { goal_check: 2_000, jd: 12_000, follow_up: 14_000, probe: 14_000, score: 40_000 };
 
 // Email template Supabase Auth fetches for sign-in codes (GOTRUE_MAILER_TEMPLATES_*). Public, no secrets.
 const codeEmail = readFileSync(new URL('./email/code.html', import.meta.url));
@@ -56,7 +56,7 @@ async function logCall(row) {
 
 async function ask(kind, input) {
   const reply = await chat([{ role: 'system', content: prompts[kind] }, { role: 'user', content: JSON.stringify(input) }],
-    { temperature: kind === 'score' ? 0 : 0.3, maxTokens: 900 }).catch((error) => { throw Object.assign(error, { status: 502 }); });
+    { temperature: kind === 'score' ? 0 : 0.3, maxTokens: kind === 'probe' ? 220 : 900 }).catch((error) => { throw Object.assign(error, { status: 502 }); });
   if (reply.finish !== 'stop') throw Object.assign(Error('provider_error'), { status: 502 });
   return { parsed: parseJSON(reply.text), usage: reply.usage };
 }
@@ -87,6 +87,12 @@ async function aiRoute(req, res, kind) {
   if (!(await reserve(user.id))) return json(res, 429, { error: 'limit_reached' });
   try {
     const { parsed, usage } = await ask(kind, input);
+    if (kind === 'probe') {
+      // At most two follow-ups per question, except a conduct warning, which a real interviewer always gives.
+      if ((Array.isArray(input.asked) ? input.asked.length : 0) >= 2 && parsed.reason !== 'conduct') parsed.followUp = null;
+      if (typeof parsed.followUp !== 'string' || !parsed.followUp.trim()) parsed.followUp = null;
+      else parsed.followUp = parsed.followUp.trim().slice(0, 400);
+    }
     if (kind === 'follow_up') {
       // At most two follow-ups per question, whatever the model says; gaps kept short.
       if ((Array.isArray(input.asked) ? input.asked.length : 0) >= 2) parsed.followUp = null;
